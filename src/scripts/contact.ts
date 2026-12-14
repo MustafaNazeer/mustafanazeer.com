@@ -1,0 +1,98 @@
+/** Sends the contact form through /api/contact, with a Turnstile token loaded on first use. */
+
+type Turnstile = {
+  render(el: HTMLElement, opts: Record<string, unknown>): string;
+  reset(id?: string): void;
+};
+declare global {
+  interface Window {
+    turnstile?: Turnstile;
+    onTurnstileLoad?: () => void;
+  }
+}
+
+export function initContact(): void {
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (!form) return;
+  const status = form.querySelector<HTMLElement>('.status')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const box = form.querySelector<HTMLElement>('.turnstile')!;
+  let token = '';
+  let widget: string | undefined;
+  let loading: Promise<void> | null = null;
+
+  function load(): Promise<void> {
+    loading ??= new Promise<void>((resolve) => {
+      window.onTurnstileLoad = () => {
+        widget = window.turnstile!.render(box, {
+          sitekey: form!.dataset.sitekey,
+          appearance: 'interaction-only',
+          callback: (t: string) => (token = t),
+          'expired-callback': () => (token = ''),
+          'error-callback': () => (token = ''),
+        });
+        resolve();
+      };
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+      s.async = true;
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+
+  function say(text: string, error = false) {
+    status.textContent = text;
+    status.classList.toggle('error', error);
+  }
+
+  async function waitForToken(ms: number) {
+    const end = Date.now() + ms;
+    while (!token && Date.now() < end) await new Promise((r) => setTimeout(r, 200));
+    return token;
+  }
+
+  form.addEventListener('focusin', () => void load());
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (!data.name?.trim() || !data.email?.trim() || !data.message?.trim()) {
+      say('Please fill in your name, email and message.', true);
+      return;
+    }
+    if (!form.querySelector<HTMLInputElement>('input[name=email]')!.checkValidity()) {
+      say('Please enter a valid email address.', true);
+      return;
+    }
+    button.disabled = true;
+    say('Sending...');
+    try {
+      await load();
+      const t = await waitForToken(15000);
+      if (!t) {
+        say('The spam check did not finish. Please try again.', true);
+        return;
+      }
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...data, token: t }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (res.ok && body.ok) {
+        form.reset();
+        say('Thanks, your message was sent. I will get back to you soon.');
+      } else {
+        say(body.error ?? 'Something went wrong. Please email me directly.', true);
+      }
+    } catch {
+      say('Something went wrong. Please email me directly.', true);
+    } finally {
+      // A token works once, so get a fresh one for any next message.
+      token = '';
+      if (widget !== undefined) window.turnstile?.reset(widget);
+      button.disabled = false;
+    }
+  });
+}

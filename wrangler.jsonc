@@ -1,9 +1,17 @@
 {
   "name": "mustafanazeer-com",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-06-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [{ "name": "EMAIL", "destination_address": "Mustafa.nazeer06@gmail.com" }],
+  "vars": {
+    "CONTACT_TO": "Mustafa.nazeer06@gmail.com",
+    "CONTACT_FROM": "contact@mustafanazeer.com"
   }
 }

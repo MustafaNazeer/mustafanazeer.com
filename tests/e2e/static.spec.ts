@@ -37,7 +37,8 @@ test('contact shows details without a phone', async ({ page }) => {
   expect(text).toContain(profile.contact.email);
   expect(text).toContain('LinkedIn');
   expect(text).toContain(profile.contact.location);
-  await expect(page.locator('#contact a[href="/resume/Mustafa-Nazeer-Resume.pdf"]')).toHaveCount(1);
+  await expect(page.locator('#contact a[href="/resume/Mustafa-Nazeer-Resume.pdf"]:not([download])')).toHaveCount(1);
+  await expect(page.locator('#contact a[href="/resume/Mustafa-Nazeer-Resume.pdf"][download]')).toHaveCount(1);
   expect(await page.content()).not.toMatch(/\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b/);
 });
 

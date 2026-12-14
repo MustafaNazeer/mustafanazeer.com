@@ -21,3 +21,6 @@ export const profile: Profile = {
     location: 'Grand Prairie, Texas',
   },
 };
+
+/** Public Turnstile site key for the contact form (the secret lives only in the Worker). */
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGvfnmySc5pN22c8';

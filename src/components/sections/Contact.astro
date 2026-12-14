@@ -1,6 +1,6 @@
 ---
 import Window from '../Window.astro';
-import { profile } from '../../data/profile';
+import { profile, TURNSTILE_SITE_KEY } from '../../data/profile';
 
 const c = profile.contact;
 ---
@@ -24,12 +24,26 @@ const c = profile.contact;
     <li>
       <span class="k">Resume</span>
       <a class="v" href={c.resume}>Resume (PDF)</a>
+      <a class="pill" href={c.resume} download="Mustafa-Nazeer-Resume.pdf">Download</a>
     </li>
     <li>
       <span class="k">Location</span>
       <span class="v">{c.location}</span>
     </li>
   </ul>
+
+  <form class="contact-form" id="contact-form" data-sitekey={TURNSTILE_SITE_KEY} novalidate>
+    <h3>Send me a message</h3>
+    <label>Name <input name="name" autocomplete="name" maxlength="100" required /></label>
+    <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+    <label>Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+    <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+    <div class="turnstile"></div>
+    <div class="row">
+      <button class="pill filled" type="submit">Send</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
 </Window>
 
 <style is:global>
@@ -55,5 +69,63 @@ const c = profile.contact;
   .win .contact-list .v {
     font-size: 16px;
     overflow-wrap: anywhere;
+  }
+  .win .contact-form {
+    margin-top: 28px;
+    display: grid;
+    gap: 14px;
+  }
+  .win .contact-form h3 {
+    margin: 0;
+    font: 500 13px var(--font-mono);
+    color: #5b5446;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .win .contact-form label {
+    display: grid;
+    gap: 6px;
+    font: 500 13px var(--font-mono);
+    color: #5b5446;
+  }
+  .win .contact-form input,
+  .win .contact-form textarea {
+    font: 16px/1.5 inherit;
+    font-family: inherit;
+    color: var(--window-ink);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid #d6bf95;
+    border-radius: 8px;
+    padding: 10px 12px;
+    resize: vertical;
+  }
+  .win .contact-form input:focus-visible,
+  .win .contact-form textarea:focus-visible {
+    outline: 2px solid var(--window-ink);
+    outline-offset: 1px;
+  }
+  .win .contact-form .trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .win .contact-form .row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .win .contact-form .status {
+    margin: 0;
+    font-size: 15px;
+  }
+  .win .contact-form .status.error {
+    color: #9b2c1f;
+  }
+  /* Without scripting the form cannot pass the spam check, so the email above is the way in. */
+  html:not(.js) .win .contact-form {
+    display: none;
   }
 </style>

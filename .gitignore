@@ -10,3 +10,7 @@ future-ideas.md
 .env
 test-results/
 playwright-report/
+
+# Cloudflare local files
+.wrangler/
+.dev.vars
