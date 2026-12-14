@@ -202,3 +202,26 @@ test('js class is set before the module runs', async ({ page }) => {
   );
   expect(inHead).toBe(true);
 });
+
+test('falls back to the static layout if the scene script fails', async ({ page }) => {
+  await page.route('**/_astro/*.js', (route) => route.abort());
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveClass(/\bjs\b/, { timeout: 5000 });
+  let prev = 0;
+  for (const id of ['about', 'github', 'portfolio', 'contact', 'experiences']) {
+    const win = page.locator(`#${id}`);
+    await expect(win).toBeVisible();
+    await expect(win).toHaveCSS('position', 'static');
+    const y = (await win.boundingBox())!.y;
+    expect(y).toBeGreaterThan(prev);
+    prev = y;
+  }
+});
+
+test('scene marks itself ready and keeps the js class', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-scene', 'ready');
+  await page.waitForTimeout(3200);
+  await expect(page.locator('html')).toHaveClass(/\bjs\b/);
+});

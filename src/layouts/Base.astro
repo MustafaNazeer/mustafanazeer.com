@@ -15,7 +15,19 @@ const canonical = new URL(path, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        // If the scene script never initializes, return to the readable static layout.
+        function check() {
+          if (root.dataset.scene !== 'ready') root.classList.remove('js');
+        }
+        window.addEventListener('load', function () {
+          setTimeout(check, Math.max(0, 3000 - performance.now()));
+        });
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

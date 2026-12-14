@@ -272,4 +272,6 @@ export function initScene(): void {
   if (isSection(initial) && location.pathname.replace(/\/+$/, '') === `/${initial}`) {
     open(initial, { push: false, animate: false, from: null });
   }
+  // Tells the fallback check in Base.astro that the scripted layout is live.
+  root.dataset.scene = 'ready';
 }
