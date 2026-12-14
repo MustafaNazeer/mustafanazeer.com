@@ -20,7 +20,7 @@ import { SECTIONS } from '../data/sections';
   {
     SECTIONS.map((s) => (
       <a
-        class="hot"
+        class:list={['hot', { below: s.screen.y < 20 }]}
         href={`/${s.id}`}
         data-section={s.id}
         aria-label={`Open ${s.label}`}
@@ -110,6 +110,11 @@ import { SECTIONS } from '../data/sections';
   .hot:hover span,
   .hot:focus-visible span {
     opacity: 1;
+  }
+  /* Screens near the top would put their label under the nav, so it goes below them. */
+  .hot.below span {
+    bottom: auto;
+    top: calc(100% + 8px);
   }
 
   @media (max-aspect-ratio: 6/5) {

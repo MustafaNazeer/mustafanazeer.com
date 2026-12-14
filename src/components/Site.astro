@@ -47,6 +47,10 @@ const { initial } = Astro.props;
       linear-gradient(0deg, rgba(8, 12, 28, 0.6) 0%, rgba(8, 12, 28, 0) 35%);
     transition: opacity 0.5s;
   }
+  /* Lift the shade while a screen is pointed at, so its glow and label are not dimmed. */
+  .hero:has(.hot:hover, .hot:focus-visible) .shade {
+    opacity: 0.35;
+  }
   .windows {
     max-width: 1040px;
     margin: 0 auto;

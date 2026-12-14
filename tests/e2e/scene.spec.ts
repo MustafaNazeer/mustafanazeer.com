@@ -274,3 +274,22 @@ test.describe('desk loop', () => {
     expect(srcs).toEqual([null, null]);
   });
 });
+
+test.describe('hover labels', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('every screen label is visible on hover, clear of the nav', async ({ page }) => {
+    await page.goto('/');
+    const navBottom = (await page.locator('nav').boundingBox())!;
+    for (const id of ['about', 'github', 'portfolio', 'contact', 'experiences']) {
+      const hot = page.locator(`a.hot[data-section=${id}]`);
+      await hot.hover();
+      const label = hot.locator('span');
+      await expect(label).toHaveCSS('opacity', '1');
+      const box = (await label.boundingBox())!;
+      expect(box.y, `${id} label hidden under the nav`).toBeGreaterThanOrEqual(navBottom.y + navBottom.height);
+      expect(box.y + box.height).toBeLessThanOrEqual(900);
+      await expect(page.locator('.shade')).toHaveCSS('opacity', '0.35');
+    }
+  });
+});
