@@ -108,4 +108,8 @@ describe('isPortraitLayout', () => {
     expect(isPortraitLayout({ w: 1440, h: 900 })).toBe(false);
     expect(isPortraitLayout({ w: 768, h: 1024 })).toBe(true);
   });
+  it('treats exactly 6:5 as portrait, matching the inclusive CSS max-aspect-ratio', () => {
+    expect(isPortraitLayout({ w: 1200, h: 1000 })).toBe(true);
+    expect(isPortraitLayout({ w: 1201, h: 1000 })).toBe(false);
+  });
 });

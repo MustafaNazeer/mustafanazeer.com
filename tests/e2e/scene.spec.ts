@@ -177,3 +177,28 @@ test('copy button writes the email', async ({ page, context }) => {
   await expect(btn).toHaveText('Copied');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
 });
+
+test('copy label survives a quick second click', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/contact');
+  const btn = page.locator('#contact button.copy-email');
+  const original = (await btn.textContent())!.trim();
+  await btn.click();
+  await expect(btn).toHaveText('Copied');
+  await btn.click();
+  await expect(btn).toHaveText('Copied');
+  await expect(btn).toHaveText(original, { timeout: 5000 });
+  await page.waitForTimeout(2500);
+  await expect(btn).toHaveText(original);
+});
+
+test('js class is set before the module runs', async ({ page }) => {
+  await page.goto('/contact');
+  const inHead = await page.evaluate(() =>
+    [...document.head.querySelectorAll('script:not([type="module"]):not([src])')].some((s) =>
+      s.textContent!.includes("classList.add('js')"),
+    ),
+  );
+  expect(inHead).toBe(true);
+});

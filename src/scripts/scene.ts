@@ -10,14 +10,17 @@ import {
   type Transform,
 } from '../lib/geometry';
 
-// Timings match the approved prototype: the camera zooms, then the window grows.
-const ZOOM_MS = 820;
-const SHRINK_MS = 500;
+// These must equal the CSS transitions: the stage transform in Scene.astro (0.85s)
+// and the window box in Window.astro (0.55s). The window grows only after the zoom ends,
+// and is hidden only after it has shrunk back into the screen.
+const ZOOM_MS = 850;
+const SHRINK_MS = 550;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export function initScene(): void {
   const root = document.documentElement;
+  // Base.astro sets this inline before first paint; kept here so the script stands alone.
   root.classList.add('js');
 
   const stage = document.getElementById('stage') as HTMLElement;
@@ -206,9 +209,12 @@ export function initScene(): void {
     items[next].focus();
   }
 
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
+
   function copyEmail(btn: HTMLButtonElement) {
     const email = btn.dataset.copy ?? '';
-    const label = btn.textContent;
+    // Remember the real label once, so a click while it reads "Copied" cannot overwrite it.
+    btn.dataset.label ??= btn.textContent ?? '';
     const fallback = () => {
       const text = btn.parentElement?.querySelector('.email');
       if (!text) return;
@@ -222,7 +228,11 @@ export function initScene(): void {
     if (!write) return fallback();
     write.then(() => {
       btn.textContent = 'Copied';
-      window.setTimeout(() => (btn.textContent = label), 2000);
+      clearTimeout(copyTimers.get(btn));
+      copyTimers.set(
+        btn,
+        window.setTimeout(() => (btn.textContent = btn.dataset.label!), 2000),
+      );
     }, fallback);
   }
 

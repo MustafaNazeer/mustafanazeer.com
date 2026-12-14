@@ -62,5 +62,5 @@ export function windowBox(viewport: Size): Box {
 }
 
 export function isPortraitLayout(viewport: Size): boolean {
-  return viewport.w / viewport.h < 1.2;
+  return viewport.w / viewport.h <= 1.2;
 }
