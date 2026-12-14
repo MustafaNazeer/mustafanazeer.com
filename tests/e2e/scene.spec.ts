@@ -26,6 +26,18 @@ test.describe('desktop', () => {
     await expect(page.locator('#portfolio .back')).toBeFocused();
   });
 
+  test('open window is a modal dialog, closed ones are not', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+    await page.click('a.hot[data-section=portfolio]');
+    await waitOpen(page, 'portfolio');
+    await expect(page.locator('[role="dialog"]')).toHaveCount(1);
+    await expect(page.locator('#portfolio')).toHaveAttribute('role', 'dialog');
+    await expect(page.locator('#portfolio')).toHaveAttribute('aria-modal', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+  });
+
   test('nav opens and Esc closes', async ({ page }) => {
     await page.goto('/');
     const link = page.locator('nav a[data-section=github]');

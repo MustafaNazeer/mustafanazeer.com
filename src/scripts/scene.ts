@@ -80,6 +80,8 @@ export function initScene(): void {
   function hideWindow(el: HTMLElement) {
     el.classList.remove('open', 'opening');
     el.removeAttribute('style');
+    el.removeAttribute('role');
+    el.removeAttribute('aria-modal');
   }
 
   /** Background and modal state that follows `current` immediately. */
@@ -98,6 +100,8 @@ export function initScene(): void {
 
   function showFinal(el: HTMLElement) {
     el.classList.add('opening', 'open');
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
     setRect(el, windowBox(viewport()));
     const body = el.querySelector<HTMLElement>('.body')!;
     body.tabIndex = body.scrollHeight > body.clientHeight ? 0 : -1;
@@ -153,6 +157,8 @@ export function initScene(): void {
     current = null;
     syncChrome();
     const el = win(id);
+    el.removeAttribute('role');
+    el.removeAttribute('aria-modal');
     const back = trigger;
     trigger = null;
     const target =

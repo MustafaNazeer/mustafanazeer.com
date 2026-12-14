@@ -45,11 +45,15 @@ export function parseGithub(raw: unknown): GithubData {
       language: (n.primaryLanguage?.name ?? null) as string | null,
       stars: (n.stargazerCount ?? 0) as number,
     }));
-  const repos: RepoLangs[] = (user.repositories?.nodes ?? []).map((r: any) => ({
-    isFork: !!r.isFork,
-    isPrivate: !!r.isPrivate,
-    languages: (r.languages?.edges ?? []).map((e: any) => ({ name: e.node.name, size: e.size })),
-  }));
+  const repos: RepoLangs[] = (user.repositories?.nodes ?? [])
+    .filter((r: any) => r)
+    .map((r: any) => ({
+      isFork: !!r.isFork,
+      isPrivate: !!r.isPrivate,
+      languages: (r.languages?.edges ?? [])
+        .filter((e: any) => e && e.node?.name)
+        .map((e: any) => ({ name: e.node.name as string, size: Number(e.size) || 0 })),
+    }));
   return { weeks, total: cal.totalContributions, pinned, languages: languageShares(repos) };
 }
 

@@ -8,7 +8,7 @@ interface Props {
 
 const { title, description, path, initial = null } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL('/og.jpg', Astro.site).href;
 ---
 
 <!doctype html>

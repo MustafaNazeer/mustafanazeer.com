@@ -79,3 +79,15 @@ test('hotspots are clickable', async ({ page }) => {
     expect(hit, `hotspot ${s.id} center is covered`).toBe(true);
   }
 });
+
+test('no dialog roles without JS', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[role="dialog"], [aria-modal]')).toHaveCount(0);
+});
+
+test('unknown paths serve the 404 page', async ({ page }) => {
+  await page.goto('/nope');
+  await expect(page).toHaveTitle('Not found | Mustafa Nazeer');
+  await expect(page.getByText('This page does not exist.')).toBeVisible();
+  await expect(page.getByRole('link', { name: /home/i })).toHaveAttribute('href', '/');
+});

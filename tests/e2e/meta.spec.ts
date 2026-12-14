@@ -10,7 +10,7 @@ for (const path of ['/', '/portfolio']) {
       page.locator(`meta[property="${p}"], meta[name="${p}"]`).first().getAttribute('content');
     expect(await meta('og:title')).toBe(await page.title());
     expect(await meta('og:description')).toBe(profile.intro);
-    expect(await meta('og:image')).toBe(`${SITE}/og.png`);
+    expect(await meta('og:image')).toBe(`${SITE}/og.jpg`);
     expect(await meta('og:url')).toBe(`${SITE}${path}`);
     expect(await meta('twitter:card')).toBe('summary_large_image');
   });

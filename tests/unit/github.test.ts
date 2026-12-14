@@ -64,4 +64,22 @@ describe('github', () => {
     const d = await loadGithub('MustafaNazeer', 'tok');
     expect(d?.total).toBe(14);
   });
+
+  it('skips null entries individually', () => {
+    const raw = structuredClone(fixture) as any;
+    raw.data.user.pinnedItems.nodes.unshift(null, {});
+    raw.data.user.repositories.nodes.unshift(null);
+    raw.data.user.repositories.nodes[1].languages.edges.unshift(null, { size: 5, node: null });
+    const d = parseGithub(raw);
+    expect(d.pinned.map((p) => p.name)).toEqual(['alpha-engine', 'beta-notes']);
+    expect(d.languages.map((l) => l.name)).toEqual(['TypeScript', 'Python']);
+  });
+
+  it('falls back with one warning when the response cannot be parsed', async () => {
+    const bad = { data: { user: { contributionsCollection: null } } };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(bad), { status: 200 })));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(await loadGithub('MustafaNazeer', 'tok')).toBeNull();
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
 });
