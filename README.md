@@ -17,7 +17,7 @@ npm run e2e
 
 ## Updating the resume
 
-Copy the new PDF over `public/resume/Mustafa-Nazeer-Resume.pdf`, then run `npm run resume:preview` to redraw the preview image in the Resume window (it needs poppler and ImageMagick). The Skills window reads from `src/data/skills.ts`, which mirrors the resume's Skills section.
+Copy the new PDF over `public/resume/Mustafa-Nazeer-Resume.pdf`, then run `npm run resume:preview` to redraw the preview image in the Resume window (it needs poppler and ImageMagick). The Skills window reads from `src/data/skills.ts`, which mirrors the resume's Skills section. Each skill also needs a line in `src/data/skill-icons.ts` naming its Simple Icons logo (or `null` for a generic code icon); the build stops with an error if one is missing.
 
 ## Deploy
 

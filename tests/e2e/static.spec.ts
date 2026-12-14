@@ -39,7 +39,9 @@ test('contact shows details without a phone', async ({ page }) => {
   expect(text).toContain(profile.contact.location);
   await expect(page.locator('#contact a[href="/resume/Mustafa-Nazeer-Resume.pdf"]:not([download])')).toHaveCount(1);
   await expect(page.locator('#contact a[href="/resume/Mustafa-Nazeer-Resume.pdf"][download]')).toHaveCount(1);
-  expect(await page.content()).not.toMatch(/\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b/);
+  // Logo drawing data is only coordinates and can look like a number, so leave it out.
+  const html = (await page.content()).replace(/ d="[^"]*"/g, '');
+  expect(html).not.toMatch(/\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b/);
 });
 
 test('no-JS reads top to bottom', async ({ page }) => {
@@ -108,5 +110,7 @@ test('skills window lists every group', async ({ page }) => {
   const win = page.locator('#skills');
   await expect(win.locator('dt')).toHaveText(['Languages', 'Frameworks', 'Machine Learning & Data', 'Databases & Testing', 'Developer Tools']);
   await expect(win.locator('.tags li')).toHaveCount(48);
+  await expect(win.locator('.tags li svg')).toHaveCount(48);
+  await expect(win.locator('.tags li', { hasText: 'Python' })).toHaveCSS('background-color', 'rgb(55, 118, 171)');
 });
 

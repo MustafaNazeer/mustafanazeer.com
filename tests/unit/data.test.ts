@@ -4,6 +4,7 @@ import { projects } from '../../src/data/projects';
 import { experiences } from '../../src/data/experiences';
 import { SECTIONS, IMAGE_ASPECT, layer } from '../../src/data/sections';
 import { skills } from '../../src/data/skills';
+import { badge, inkFor, CODE_PATH } from '../../src/lib/badges';
 
 describe('profile', () => {
   it('about is verbatim', () => {
@@ -115,5 +116,23 @@ describe('layer', () => {
     expect(z('about')).toBeGreaterThan(z('portfolio'));
     expect(z('about')).toBeGreaterThan(z('experiences'));
     expect(new Set(SECTIONS.map(layer)).size).toBe(SECTIONS.length);
+  });
+});
+
+describe('skill badges', () => {
+  it('every skill has a badge with a logo', () => {
+    for (const g of skills) for (const s of g.items) expect(badge(s).path.length).toBeGreaterThan(10);
+  });
+  it('borrowed logos and the generic icon', () => {
+    expect(badge('Java').bg).toBe('#000000');
+    expect(badge('Alembic').path).toBe(badge('SQLAlchemy').path);
+    for (const s of ['XGBoost', 'Playwright', 'fast-check']) expect(badge(s).path).toBe(CODE_PATH);
+  });
+  it('text picks the more readable of black and white', () => {
+    expect(inkFor('#000000')).toBe('#ffffff');
+    expect(inkFor('#F7DF1E')).toBe('#000000');
+  });
+  it('unknown skills fail the build', () => {
+    expect(() => badge('Cobol')).toThrow();
   });
 });

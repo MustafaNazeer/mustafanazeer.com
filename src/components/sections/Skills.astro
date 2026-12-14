@@ -1,6 +1,7 @@
 ---
 import Window from '../Window.astro';
 import { skills } from '../../data/skills';
+import { badge } from '../../lib/badges';
 ---
 
 <Window id="skills">
@@ -11,9 +12,14 @@ import { skills } from '../../data/skills';
         <div class="group">
           <dt>{g.label}</dt>
           <dd>
-            <ul class="tags">
-              {g.items.map((i) => (
-                <li>{i}</li>
+            <ul class="tags badges">
+              {g.items.map(badge).map((b) => (
+                <li style={`background:${b.bg};color:${b.fg}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d={b.path} />
+                  </svg>
+                  {b.name}
+                </li>
               ))}
             </ul>
           </dd>
@@ -36,5 +42,16 @@ import { skills } from '../../data/skills';
   }
   .win .skills dd {
     margin: 0;
+  }
+  .win .badges li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 4px;
+  }
+  .win .badges svg {
+    flex: none;
+    width: 13px;
+    height: 13px;
   }
 </style>
