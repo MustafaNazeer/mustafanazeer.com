@@ -5,6 +5,7 @@ import { experiences } from '../../src/data/experiences';
 import { SECTIONS, IMAGE_ASPECT, layer, localPoints } from '../../src/data/sections';
 import { skills } from '../../src/data/skills';
 import { badge, inkFor, CODE_PATH } from '../../src/lib/badges';
+import { isScreenPixel } from '../../src/scripts/livefill';
 
 describe('profile', () => {
   it('about is verbatim', () => {
@@ -168,12 +169,19 @@ describe('experiences fill', () => {
     }
     return c;
   };
-  it('brightens the screen around the person, not the person', () => {
-    const fill = SECTIONS.find((s) => s.id === 'experiences')!.fill!;
-    expect(inside([1380, 600], fill)).toBe(false); // head
-    expect(inside([1380, 840], fill)).toBe(false); // shoulders
-    expect(inside([1150, 600], fill)).toBe(true); // screen left of the head
-    expect(inside([1650, 700], fill)).toBe(true); // screen right of the head
-    expect(SECTIONS.filter((s) => s.fill).map((s) => s.id)).toEqual(['experiences']);
+  it('covers the screen, including behind the person, but not the floating windows or laptop', () => {
+    const exp = SECTIONS.find((s) => s.id === 'experiences')!;
+    expect(exp.liveFill).toBe(true);
+    expect(inside([1380, 600], exp.fill!)).toBe(true); // behind the head: left out per pixel instead
+    expect(inside([990, 400], exp.fill!)).toBe(false); // under the Contact window
+    expect(inside([1700, 450], exp.fill!)).toBe(false); // under the Resume window
+    expect(inside([1050, 850], exp.fill!)).toBe(false); // laptop
+    expect(SECTIONS.filter((s) => s.liveFill).map((s) => s.id)).toEqual(['experiences']);
+  });
+  it('tells screen pixels from the person', () => {
+    expect(isScreenPixel(252, 234, 204)).toBe(true); // cream screen
+    expect(isScreenPixel(12, 16, 38)).toBe(false); // hair
+    expect(isScreenPixel(196, 128, 88)).toBe(false); // skin
+    expect(isScreenPixel(236, 241, 250)).toBe(false); // white shirt
   });
 });

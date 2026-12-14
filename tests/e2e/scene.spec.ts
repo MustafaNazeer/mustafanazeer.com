@@ -308,3 +308,21 @@ test.describe('skills fit', () => {
     });
   }
 });
+
+for (const motion of ['reduce', 'no-preference'] as const) {
+  test(`the center monitor tint skips the person (motion: ${motion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    if (motion === 'no-preference') await expect(page.locator('#stage video.loop')).toHaveClass(/playing/, { timeout: 8000 });
+    await page.locator('a.hot[data-section="experiences"]').hover();
+    // Canvas pixels are half image pixels from the box corner (966, 376).
+    const alpha = (x: number, y: number) =>
+      page.$eval('canvas.live-fill', (c: HTMLCanvasElement, [x, y]) => c.getContext('2d')!.getImageData(x, y, 1, 1).data[3], [
+        Math.round((x - 966) / 2),
+        Math.round((y - 376) / 2),
+      ]);
+    await expect.poll(() => alpha(1640, 700)).toBe(41); // plain screen
+    expect(await alpha(1380, 600)).toBe(0); // head
+  });
+}

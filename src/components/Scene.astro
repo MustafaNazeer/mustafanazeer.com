@@ -1,5 +1,5 @@
 ---
-import { SECTIONS, layer, localPoints } from '../data/sections';
+import { SECTIONS, layer, localPoints, outlineBox } from '../data/sections';
 ---
 
 <div id="stage" class="stage">
@@ -25,10 +25,14 @@ import { SECTIONS, layer, localPoints } from '../data/sections';
         data-section={s.id}
         aria-label={`Open ${s.label}`}
         style={`left:${s.screen.x}%;top:${s.screen.y}%;width:${s.screen.w}%;height:${s.screen.h}%;z-index:${layer(s)}`}
+        data-live-fill={s.liveFill ? '' : undefined}
+        data-box={s.liveFill ? outlineBox(s).join(',') : undefined}
+        data-clip={s.liveFill ? JSON.stringify(s.fill) : undefined}
       >
+        {s.liveFill && <canvas class="live-fill" aria-hidden="true" />}
         <svg class="shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <polygon class="hit" points={localPoints(s)} />
-          <polygon class="fill" points={localPoints(s, s.fill)} />
+          {!s.liveFill && <polygon class="fill" points={localPoints(s, s.fill)} />}
           {s.edge ? (
             <polyline class="glow" points={localPoints(s, s.edge)} vector-effect="non-scaling-stroke" />
           ) : (
@@ -118,6 +122,19 @@ import { SECTIONS, layer, localPoints } from '../data/sections';
     stroke-linecap: round;
     pointer-events: none;
     transition: stroke 0.2s;
+  }
+  .hot .live-fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .hot:hover .live-fill,
+  .hot:focus-visible .live-fill {
+    opacity: 1;
   }
   .hot .shape .fill {
     fill: transparent;

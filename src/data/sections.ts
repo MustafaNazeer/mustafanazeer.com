@@ -10,9 +10,19 @@ export type Point = [number, number];
  * outline: the visible part of the screen in image pixels, which is also what takes the pointer.
  * edge: where the glow is drawn when that differs from the outline (an open path).
  * fill: what brightens on hover when that differs from the outline.
+ * liveFill: brighten only the screen's own pixels inside fill, redrawn every frame, because
+ * the person in front of it moves in the loop.
  * screen: the outline's bounding box in percent of the image.
  */
-export type Section = { id: SectionId; label: string; outline: Point[]; edge?: Point[]; fill?: Point[]; screen: Rect };
+export type Section = {
+  id: SectionId;
+  label: string;
+  outline: Point[];
+  edge?: Point[];
+  fill?: Point[];
+  liveFill?: boolean;
+  screen: Rect;
+};
 
 export const IMAGE_W = 2752;
 export const IMAGE_H = 1536;
@@ -32,11 +42,11 @@ const pairFrontLeft = (back: Box4, front: Box4): Point[] => [
   [front[2], front[3]], [front[0], front[3]], [front[0], front[1]], [back[0], front[1]],
 ];
 
-function section(id: SectionId, label: string, outline: Point[], edge?: Point[], fill?: Point[]): Section {
+function section(id: SectionId, label: string, outline: Point[], edge?: Point[], fill?: Point[], liveFill?: boolean): Section {
   const xs = outline.map((p) => p[0]);
   const ys = outline.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  return { id, label, outline, ...(edge && { edge }), ...(fill && { fill }), screen: { x: pct(x0, IMAGE_W), y: pct(y0, IMAGE_H), w: pct(x1 - x0, IMAGE_W), h: pct(y1 - y0, IMAGE_H) } };
+  return { id, label, outline, ...(edge && { edge }), ...(fill && { fill }), ...(liveFill && { liveFill }), screen: { x: pct(x0, IMAGE_W), y: pct(y0, IMAGE_H), w: pct(x1 - x0, IMAGE_W), h: pct(y1 - y0, IMAGE_H) } };
 }
 
 // Each outline skips whatever the art draws in front of that screen.
@@ -59,16 +69,21 @@ export const SECTIONS: Section[] = [
   section('experiences', 'Experiences', rectOf(966, 376, 1788, 869), [
     [966, 828], [966, 461], [1017, 461], [1017, 376], [1637, 376], [1637, 541], [1788, 541], [1788, 869], [1660, 869],
   ], [
-    // The visible screen: everything above minus the person's head and shoulders.
-    [1017, 376], [1637, 376], [1637, 541], [1788, 541], [1788, 869], [1652, 869],
-    [1580, 836], [1500, 796], [1468, 764], [1460, 744], [1460, 716], [1480, 676], [1500, 620],
-    [1504, 524], [1492, 476], [1468, 448], [1420, 426], [1372, 424], [1316, 430], [1284, 452],
-    [1260, 484], [1248, 520], [1252, 612], [1300, 700], [1304, 744], [1284, 760], [1276, 780],
-    [1199, 828], [966, 828], [966, 461], [1017, 461],
-  ]),
+    // The screen minus the floating windows' corners and the laptop. The person is left out
+    // per pixel at run time (liveFill), since the head turns in the loop.
+    [1017, 376], [1637, 376], [1637, 541], [1788, 541], [1788, 869], [1127, 869],
+    [1127, 828], [966, 828], [966, 461], [1017, 461],
+  ], true),
   section('resume', 'Resume', pairFrontLeft([1843, 149, 2280, 390], [1637, 286, 2050, 541])), // both top right windows
   section('skills', 'Skills', rectOf(2363, 403, 2574, 695)), // small far right window
 ];
+
+/** The outline's bounding box in image pixels: x0, y0, x1, y1. */
+export function outlineBox(s: Section): [number, number, number, number] {
+  const xs = s.outline.map((p) => p[0]);
+  const ys = s.outline.map((p) => p[1]);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
 
 /** Points as SVG points, in percent of the section's own bounding box. */
 export function localPoints(s: Section, points: Point[] = s.outline): string {
