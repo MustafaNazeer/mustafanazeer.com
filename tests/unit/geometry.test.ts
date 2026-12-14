@@ -43,7 +43,7 @@ describe('zoomTransform', () => {
     const cy = ((screen.y + screen.h / 2) / 100) * stage.h;
     expect(cx * t.k + t.tx).toBeCloseTo(720, 6);
     expect(cy * t.k + t.ty).toBeCloseTo(450, 6);
-    expect(t.k).toBeCloseTo(1.8634, 3);
+    expect(t.k).toBeCloseTo(1.8692, 3);
   });
 
   it('zoomed stage always covers the viewport', () => {

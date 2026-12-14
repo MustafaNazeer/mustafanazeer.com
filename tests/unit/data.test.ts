@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
 import { experiences } from '../../src/data/experiences';
-import { SECTIONS, IMAGE_ASPECT, layer } from '../../src/data/sections';
+import { SECTIONS, IMAGE_ASPECT, layer, localPoints } from '../../src/data/sections';
 import { skills } from '../../src/data/skills';
 import { badge, inkFor, CODE_PATH } from '../../src/lib/badges';
 
@@ -71,18 +71,21 @@ describe('experiences', () => {
 });
 
 describe('sections', () => {
-  it('ids in nav order with the constraint rects', () => {
+  it('ids in nav order with traced outlines', () => {
     expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'github', 'portfolio', 'contact', 'experiences', 'resume', 'skills']);
-    const rect = (id: string) => SECTIONS.find((s) => s.id === id)!.screen;
-    // Center monitor, left monitor, right monitor, laptop.
-    expect(rect('experiences')).toEqual({ x: 35.1, y: 24.5, w: 29.8, h: 32.2 });
-    expect(rect('portfolio')).toEqual({ x: 10.2, y: 31.9, w: 22.5, h: 31.9 });
-    expect(rect('github')).toEqual({ x: 67.2, y: 32.6, w: 22.8, h: 31.2 });
-    expect(rect('about')).toEqual({ x: 26.0, y: 54.4, w: 14.4, h: 15.9 });
-    // Both top left terminals, both top right windows, the small far right window.
-    expect(rect('contact')).toEqual({ x: 18.3, y: 9.6, w: 18.7, h: 20.5 });
-    expect(rect('resume')).toEqual({ x: 59.4, y: 9.6, w: 23.4, h: 25.7 });
-    expect(rect('skills')).toEqual({ x: 85.9, y: 26.2, w: 7.6, h: 19.0 });
+    const sec = (id: string) => SECTIONS.find((s) => s.id === id)!;
+    // Traced in image pixels: monitor and laptop screens are four corners, the merged
+    // window pairs follow both windows' edges.
+    expect(sec('portfolio').outline).toEqual([[280, 490], [903, 529], [903, 828], [704, 828], [712, 952], [280, 979]]);
+    expect(sec('github').outline).toHaveLength(8);
+    expect(sec('about').outline).toHaveLength(11);
+    expect(sec('experiences').edge).toHaveLength(9);
+    expect(SECTIONS.filter((s) => s.edge).map((s) => s.id)).toEqual(['experiences']);
+    expect(sec('contact').outline).toEqual([[503, 149], [873, 149], [873, 227], [1017, 227], [1017, 461], [645, 461], [645, 420], [503, 420]]);
+    expect(sec('resume').outline).toEqual([[1843, 149], [2280, 149], [2280, 390], [2050, 390], [2050, 541], [1637, 541], [1637, 286], [1843, 286]]);
+    // The screen rect is the outline's bounding box, in percent of the image.
+    expect(sec('experiences').screen).toEqual({ x: 35.1, y: 24.48, w: 29.87, h: 32.1 });
+    expect(sec('skills').screen).toEqual({ x: 85.86, y: 26.24, w: 7.67, h: 19.01 });
     for (const s of SECTIONS) {
       const r = s.screen;
       expect(r.x).toBeGreaterThanOrEqual(0);
@@ -134,5 +137,22 @@ describe('skill badges', () => {
   });
   it('unknown skills fail the build', () => {
     expect(() => badge('Cobol')).toThrow();
+  });
+});
+
+describe('localPoints', () => {
+  it('maps the outline into its bounding box, in percent', () => {
+    const skills = SECTIONS.find((s) => s.id === 'skills')!;
+    expect(localPoints(skills)).toBe('0,0 100,0 100,100 0,100');
+    for (const s of SECTIONS) {
+      for (const v of localPoints(s).split(/[ ,]/).map(Number)) {
+        expect(v).toBeGreaterThanOrEqual(0);
+        expect(v).toBeLessThanOrEqual(100);
+      }
+      if (s.edge) for (const v of localPoints(s, s.edge).split(/[ ,]/).map(Number)) {
+        expect(v).toBeGreaterThanOrEqual(0);
+        expect(v).toBeLessThanOrEqual(100);
+      }
+    }
   });
 });

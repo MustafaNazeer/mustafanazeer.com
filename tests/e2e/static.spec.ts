@@ -83,6 +83,20 @@ test('hotspots are clickable', async ({ page }) => {
   }
 });
 
+test('empty corners of the merged window pairs are not clickable', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  // Image pixels inside each pair's bounding box but outside both windows.
+  for (const [id, x, y] of [['contact', 520, 445], ['contact', 1000, 180], ['resume', 1660, 200], ['resume', 2260, 520]] as const) {
+    const hit = await page.evaluate(([id, x, y]) => {
+      const img = document.querySelector('#stage img')!.getBoundingClientRect();
+      const el = document.elementFromPoint(img.left + (x / 2752) * img.width, img.top + (y / 1536) * img.height);
+      return !!el && !!el.closest(`a.hot[data-section="${id}"]`);
+    }, [id, x, y] as const);
+    expect(hit, `${id} at ${x},${y}`).toBe(false);
+  }
+});
+
 test('no dialog roles without JS', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[role="dialog"], [aria-modal]')).toHaveCount(0);
