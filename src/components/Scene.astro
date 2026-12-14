@@ -118,13 +118,21 @@ import { SECTIONS, layer, localPoints } from '../data/sections';
     pointer-events: none;
     transition: stroke 0.2s;
   }
+  .hot .shape .hit {
+    transition: fill 0.2s;
+  }
   .hot:hover .shape,
   .hot:focus-visible .shape {
-    filter: drop-shadow(0 0 14px rgba(244, 201, 139, 0.55));
+    filter: drop-shadow(0 0 22px rgba(244, 201, 139, 0.8));
+  }
+  .hot:hover .shape .hit,
+  .hot:focus-visible .shape .hit {
+    fill: rgba(255, 226, 170, 0.16);
   }
   .hot:hover .shape .glow,
   .hot:focus-visible .shape .glow {
-    stroke: rgba(244, 201, 139, 0.9);
+    stroke: rgb(255, 220, 160);
+    stroke-width: 3px;
   }
   .hot span {
     position: absolute;

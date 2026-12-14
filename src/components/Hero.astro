@@ -7,6 +7,7 @@ const [first, ...rest] = profile.name.split(' ');
 <div class="copy">
   <h1>{first} <em>{rest.join(' ')}</em></h1>
   <p class="lede">{profile.intro.split(' | ').map((line, i) => (i ? [<br />, line] : line))}</p>
+  <p class="hint"><span class="mouse">Click</span><span class="touch">Tap</span> any screen to explore</p>
 </div>
 
 <style>
@@ -39,6 +40,27 @@ const [first, ...rest] = profile.name.split(' ');
     line-height: 1.6;
     color: #e9e4da;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  }
+  .hint {
+    margin: 14px 0 0;
+    font: 500 13px var(--font-mono);
+    color: var(--accent);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  }
+  .hint::before {
+    content: '> ';
+  }
+  .hint .touch {
+    display: none;
+  }
+  /* Phones and tablets: no hover, so the hint says tap. */
+  @media (hover: none) and (pointer: coarse) {
+    .hint .mouse {
+      display: none;
+    }
+    .hint .touch {
+      display: inline;
+    }
   }
   @media (max-aspect-ratio: 6/5) {
     .copy {

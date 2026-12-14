@@ -97,6 +97,28 @@ test('empty corners of the merged window pairs are not clickable', async ({ page
   }
 });
 
+test('hint says click with a mouse', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('.hint').innerText()).toBe('Click any screen to explore');
+});
+
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('hint says tap', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.locator('.hint').innerText()).toBe('Tap any screen to explore');
+  });
+});
+
+test('hovering a screen lights its whole shape', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const hit = page.locator('a.hot[data-section="github"] .hit');
+  await expect(hit).toHaveCSS('fill', 'rgba(0, 0, 0, 0)');
+  await page.locator('a.hot[data-section="github"]').hover();
+  await expect(hit).toHaveCSS('fill', 'rgba(255, 226, 170, 0.16)');
+});
+
 test('no dialog roles without JS', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[role="dialog"], [aria-modal]')).toHaveCount(0);
