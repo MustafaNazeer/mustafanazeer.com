@@ -113,10 +113,23 @@ test.describe('on a touch screen', () => {
 test('hovering a screen lights its whole shape', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const hit = page.locator('a.hot[data-section="github"] .hit');
+  const hit = page.locator('a.hot[data-section="github"] .fill');
   await expect(hit).toHaveCSS('fill', 'rgba(0, 0, 0, 0)');
   await page.locator('a.hot[data-section="github"]').hover();
   await expect(hit).toHaveCSS('fill', 'rgba(255, 226, 170, 0.16)');
+});
+
+test('pointing at the person still selects Experiences', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const at = async (x: number, y: number) =>
+    page.evaluate(([x, y]) => {
+      const img = document.querySelector('#stage img')!.getBoundingClientRect();
+      const el = document.elementFromPoint(img.left + (x / 2752) * img.width, img.top + (y / 1536) * img.height);
+      return el?.closest('a.hot')?.getAttribute('data-section') ?? null;
+    }, [x, y]);
+  expect(await at(1380, 600)).toBe('experiences'); // head
+  expect(await at(1150, 600)).toBe('experiences'); // screen beside the head
 });
 
 test('no dialog roles without JS', async ({ page }) => {

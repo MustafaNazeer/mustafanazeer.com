@@ -156,3 +156,24 @@ describe('localPoints', () => {
     }
   });
 });
+
+describe('experiences fill', () => {
+  // Ray casting point-in-polygon.
+  const inside = (pt: [number, number], poly: [number, number][]) => {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i];
+      const [xj, yj] = poly[j];
+      if (yi > pt[1] !== yj > pt[1] && pt[0] < ((xj - xi) * (pt[1] - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  it('brightens the screen around the person, not the person', () => {
+    const fill = SECTIONS.find((s) => s.id === 'experiences')!.fill!;
+    expect(inside([1380, 600], fill)).toBe(false); // head
+    expect(inside([1380, 840], fill)).toBe(false); // shoulders
+    expect(inside([1150, 600], fill)).toBe(true); // screen left of the head
+    expect(inside([1650, 700], fill)).toBe(true); // screen right of the head
+    expect(SECTIONS.filter((s) => s.fill).map((s) => s.id)).toEqual(['experiences']);
+  });
+});
