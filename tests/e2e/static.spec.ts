@@ -65,3 +65,17 @@ test('stage has one hotspot per section', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#stage .hot[data-section]')).toHaveCount(5);
 });
+
+test('hotspots are clickable', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  for (const s of SECTIONS) {
+    const hit = await page.evaluate((id) => {
+      const hot = document.querySelector(`a.hot[data-section="${id}"]`)!;
+      const r = hot.getBoundingClientRect();
+      const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!el && hot.contains(el);
+    }, s.id);
+    expect(hit, `hotspot ${s.id} center is covered`).toBe(true);
+  }
+});
