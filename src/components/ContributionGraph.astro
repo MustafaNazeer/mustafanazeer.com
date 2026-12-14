@@ -1,0 +1,50 @@
+---
+import type { GithubData } from '../lib/github';
+interface Props {
+  weeks: GithubData['weeks'];
+  total: number;
+}
+const { weeks, total } = Astro.props;
+const CELL = 10;
+const GAP = 3;
+const STEP = CELL + GAP;
+const max = Math.max(1, ...weeks.flat().map((d) => d.count));
+const level = (n: number) => (n === 0 ? 0 : Math.min(4, Math.ceil((n / max) * 4)));
+const width = weeks.length * STEP - GAP;
+const height = 7 * STEP - GAP;
+---
+
+<svg
+  class="graph"
+  viewBox={`0 0 ${width} ${height}`}
+  role="img"
+  aria-label={`${total} contributions in the last year`}
+>
+  {weeks.map((week, x) =>
+    week.map((day, y) => (
+      <rect
+        class={`l${level(day.count)}`}
+        x={x * STEP}
+        y={y * STEP}
+        width={CELL}
+        height={CELL}
+        rx="2"
+      >
+        <title>{`${day.count} on ${day.date}`}</title>
+      </rect>
+    )),
+  )}
+</svg>
+
+<style>
+  .graph {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .l0 { fill: #e8d6b2; }
+  .l1 { fill: #f4c98b; }
+  .l2 { fill: #e09f3e; }
+  .l3 { fill: #b8741a; }
+  .l4 { fill: #6e410a; }
+</style>

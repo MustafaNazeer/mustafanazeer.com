@@ -1,0 +1,70 @@
+{
+  "data": {
+    "user": {
+      "contributionsCollection": {
+        "contributionCalendar": {
+          "totalContributions": 14,
+          "weeks": [
+            {
+              "contributionDays": [
+                { "date": "2026-11-29", "contributionCount": 0 },
+                { "date": "2026-11-30", "contributionCount": 3 },
+                { "date": "2026-12-01", "contributionCount": 1 },
+                { "date": "2026-12-02", "contributionCount": 0 },
+                { "date": "2026-12-03", "contributionCount": 4 },
+                { "date": "2026-12-04", "contributionCount": 0 },
+                { "date": "2026-12-05", "contributionCount": 2 }
+              ]
+            },
+            {
+              "contributionDays": [
+                { "date": "2026-12-06", "contributionCount": 0 },
+                { "date": "2026-12-07", "contributionCount": 1 },
+                { "date": "2026-12-08", "contributionCount": 0 },
+                { "date": "2026-12-09", "contributionCount": 3 },
+                { "date": "2026-12-10", "contributionCount": 0 }
+              ]
+            }
+          ]
+        }
+      },
+      "pinnedItems": {
+        "nodes": [
+          {
+            "name": "alpha-engine",
+            "description": "A low latency matching engine.",
+            "url": "https://github.com/MustafaNazeer/alpha-engine",
+            "stargazerCount": 5,
+            "primaryLanguage": { "name": "TypeScript" }
+          },
+          {
+            "name": "beta-notes",
+            "description": null,
+            "url": "https://github.com/MustafaNazeer/beta-notes",
+            "stargazerCount": 0,
+            "primaryLanguage": null
+          }
+        ]
+      },
+      "repositories": {
+        "nodes": [
+          {
+            "isFork": true,
+            "isPrivate": false,
+            "languages": { "edges": [{ "size": 9000, "node": { "name": "Go" } }] }
+          },
+          {
+            "isFork": false,
+            "isPrivate": false,
+            "languages": { "edges": [{ "size": 300, "node": { "name": "TypeScript" } }] }
+          },
+          {
+            "isFork": false,
+            "isPrivate": false,
+            "languages": { "edges": [{ "size": 100, "node": { "name": "Python" } }] }
+          }
+        ]
+      }
+    }
+  }
+}
