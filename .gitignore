@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+docs/
+inspiration/
+CLAUDE.md
+future-ideas.md
+.claude/
+.superpowers/
+.env
+test-results/
+playwright-report/
