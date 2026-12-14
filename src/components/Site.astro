@@ -1,0 +1,82 @@
+---
+import type { SectionId } from '../data/sections';
+import Nav from './Nav.astro';
+import Scene from './Scene.astro';
+import Hero from './Hero.astro';
+import About from './sections/About.astro';
+import GitHub from './sections/GitHub.astro';
+import Portfolio from './sections/Portfolio.astro';
+import Contact from './sections/Contact.astro';
+import Experiences from './sections/Experiences.astro';
+
+interface Props {
+  initial: SectionId | null;
+}
+const { initial } = Astro.props;
+---
+
+<Nav />
+<main data-initial={initial ?? undefined}>
+  <div class="hero">
+    <Scene />
+    <div class="shade"></div>
+    <Hero />
+  </div>
+  <div id="windows" class="windows">
+    <About />
+    <GitHub />
+    <Portfolio />
+    <Contact />
+    <Experiences />
+  </div>
+</main>
+
+<style is:global>
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+  }
+  .shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(8, 12, 28, 0.9) 0%, rgba(8, 12, 28, 0.55) 30%, rgba(8, 12, 28, 0) 45%),
+      linear-gradient(0deg, rgba(8, 12, 28, 0.6) 0%, rgba(8, 12, 28, 0) 35%);
+    transition: opacity 0.5s;
+  }
+  .windows {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 48px 16px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Portrait: the whole image in flow at full width, hero text below it. */
+  @media (max-aspect-ratio: 6/5) {
+    .hero {
+      height: auto;
+      min-height: 0;
+      overflow: visible;
+      padding-top: 72px;
+    }
+    .shade {
+      display: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    html:not(.js) .hero {
+      padding-top: 120px;
+    }
+  }
+
+  /* With scripting, sections become overlay windows opened from the scene. */
+  html.js .windows {
+    display: contents;
+  }
+</style>

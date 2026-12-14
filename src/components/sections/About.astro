@@ -1,0 +1,9 @@
+---
+import Window from '../Window.astro';
+import { profile } from '../../data/profile';
+---
+
+<Window id="about">
+  <h2 id="about-title">About</h2>
+  {profile.about.map((p) => <p>{p}</p>)}
+</Window>

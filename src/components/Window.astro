@@ -1,0 +1,150 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<section class="win" id={id} data-section={id} role="dialog" aria-labelledby={`${id}-title`}>
+  <div class="bar">
+    <i></i><i></i><i></i>
+    <span class="t">~/{id}</span>
+    <button class="back" type="button">esc / back</button>
+  </div>
+  <div class="body">
+    <slot />
+  </div>
+</section>
+
+<style is:global>
+  .win {
+    background: var(--window-body);
+    color: var(--window-ink);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: 80px;
+  }
+  .win .bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--window-bar);
+    font: 500 13px var(--font-mono);
+    color: #3a2a14;
+  }
+  .win .bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #b9843f;
+    display: inline-block;
+  }
+  .win .bar .t {
+    margin-left: 8px;
+  }
+  .win .bar .back {
+    display: none;
+    margin-left: auto;
+    font: 500 13px var(--font-mono);
+    background: var(--window-ink);
+    color: var(--window-body);
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .win .body {
+    flex: 1;
+    overflow: auto;
+    padding: clamp(18px, 3vw, 36px);
+  }
+  .win h2 {
+    font: 400 clamp(34px, 4vw, 52px) / 1 var(--font-serif);
+    margin: 0 0 6px;
+  }
+  .win .sub {
+    margin: 0 0 24px;
+    color: #5b5446;
+    font-size: 15px;
+  }
+  .win p {
+    line-height: 1.6;
+  }
+  .win a {
+    color: var(--window-ink);
+  }
+  .win .pill {
+    display: inline-block;
+    font: 500 13px var(--font-mono);
+    color: var(--window-ink);
+    text-decoration: none;
+    border: 1px solid var(--window-ink);
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .win .pill:hover,
+  .win .pill:focus-visible {
+    background: var(--window-ink);
+    color: var(--window-body);
+  }
+  .win .pill.filled {
+    background: var(--window-ink);
+    color: var(--window-body);
+  }
+  .win .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .win .tags li {
+    font: 500 11.5px var(--font-mono);
+    background: var(--window-ink);
+    color: var(--accent);
+    border-radius: 5px;
+    padding: 3px 7px;
+  }
+
+  /* With scripting: overlay windows, hidden until opened. */
+  html.js .win {
+    position: fixed;
+    z-index: 30;
+    display: none;
+    transition:
+      left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      top 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.3s;
+  }
+  html.js .win.open,
+  html.js .win.opening {
+    display: flex;
+  }
+  html.js .win .bar .back {
+    display: block;
+  }
+  html.js .win .body {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  html.js .win.open .body {
+    opacity: 1;
+    transition-delay: 0.35s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .win {
+      transition: none;
+    }
+  }
+</style>

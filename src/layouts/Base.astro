@@ -3,14 +3,15 @@ interface Props {
   title: string;
   description: string;
   path: string;
+  initial?: string | null;
 }
 
-const { title, description, path } = Astro.props;
+const { title, description, path, initial = null } = Astro.props;
 const canonical = new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-initial={initial ?? undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,6 +41,10 @@ const canonical = new URL(path, Astro.site).href;
     --font-serif: 'Instrument Serif', serif;
     --font-sans: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
   }
 
   html {

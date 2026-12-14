@@ -1,0 +1,92 @@
+---
+import { SECTIONS } from '../data/sections';
+---
+
+<nav aria-label="Main">
+  <a class="mark" href="/">mustafa@nazeer:~$</a>
+  <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu">
+    <li><a href="/">Home</a></li>
+    {SECTIONS.map((s) => <li><a href={`/${s.id}`} data-section={s.id}>{s.label}</a></li>)}
+  </ul>
+</nav>
+
+<style is:global>
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px clamp(20px, 4vw, 48px);
+    font-size: 15px;
+  }
+  nav .mark {
+    font: 14px var(--font-mono);
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.9;
+  }
+  nav ul {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul a {
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  nav ul a:hover,
+  nav ul a:focus-visible,
+  nav ul a[aria-current] {
+    opacity: 1;
+    color: var(--accent);
+  }
+  #menu-button {
+    display: none;
+    font: 500 13px var(--font-mono);
+    background: rgba(11, 16, 32, 0.8);
+    color: var(--accent);
+    border: 1px solid rgba(243, 239, 230, 0.25);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .zoomed nav {
+    background: rgba(11, 16, 32, 0.85);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (max-width: 700px) {
+    nav {
+      flex-wrap: wrap;
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 14px 20px;
+    }
+    /* Without scripting the links stay visible as a wrapped row. */
+    nav ul {
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-top: 10px;
+    }
+    html.js #menu-button {
+      display: block;
+    }
+    html.js nav ul {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    html.js nav ul.open {
+      display: flex;
+    }
+  }
+</style>

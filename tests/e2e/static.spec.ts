@@ -1,0 +1,67 @@
+import { test, expect } from '@playwright/test';
+import { SECTIONS } from '../../src/data/sections';
+import { projects } from '../../src/data/projects';
+import { profile } from '../../src/data/profile';
+
+test.use({ javaScriptEnabled: false });
+
+for (const s of SECTIONS) {
+  test(`route /${s.id} renders its section`, async ({ page }) => {
+    const res = await page.goto(`/${s.id}`);
+    expect(res?.status()).toBe(200);
+    await expect(page).toHaveTitle(`${s.label} | Mustafa Nazeer`);
+    await expect(page.locator(`#${s.id} h2`)).toHaveText(s.label);
+    await expect(page.locator(`#${s.id}`)).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-initial', s.id);
+  });
+}
+
+test('portfolio shows 7 rows with links matching the data', async ({ page }) => {
+  await page.goto('/portfolio');
+  const rows = page.locator('#portfolio .row');
+  await expect(rows).toHaveCount(7);
+  for (let i = 0; i < projects.length; i++) {
+    const hrefs = await rows.nth(i).locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    const expected = [projects[i].live, projects[i].repo].filter(Boolean);
+    expect(hrefs).toEqual(expected);
+    for (const a of await rows.nth(i).locator('a').all()) {
+      await expect(a).toHaveAttribute('target', '_blank');
+      await expect(a).toHaveAttribute('rel', /noopener/);
+    }
+  }
+});
+
+test('contact shows details without a phone', async ({ page }) => {
+  await page.goto('/contact');
+  const text = await page.locator('#contact').innerText();
+  expect(text).toContain(profile.contact.email);
+  expect(text).toContain('LinkedIn');
+  expect(text).toContain(profile.contact.location);
+  await expect(page.locator('#contact a[href="/resume/Mustafa-Nazeer-Resume.pdf"]')).toHaveCount(1);
+  expect(await page.content()).not.toMatch(/\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b/);
+});
+
+test('no-JS reads top to bottom', async ({ page }) => {
+  await page.goto('/');
+  let prev = (await page.locator('.hero .copy').boundingBox())!.y;
+  for (const s of SECTIONS) {
+    const win = page.locator(`#${s.id}`);
+    await expect(win).toBeVisible();
+    const box = (await win.boundingBox())!;
+    expect(box.y).toBeGreaterThan(prev);
+    prev = box.y;
+  }
+});
+
+test('nav order', async ({ page }) => {
+  await page.goto('/');
+  const texts = await page.locator('nav a').allInnerTexts();
+  expect(texts.map((t) => t.trim()).filter((t) => !t.includes('@'))).toEqual([
+    'Home', 'About', 'GitHub', 'Portfolio', 'Contact', 'Experiences',
+  ]);
+});
+
+test('stage has one hotspot per section', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#stage .hot[data-section]')).toHaveCount(5);
+});

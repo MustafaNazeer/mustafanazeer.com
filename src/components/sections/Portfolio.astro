@@ -1,0 +1,68 @@
+---
+import Window from '../Window.astro';
+import { projects } from '../../data/projects';
+---
+
+<Window id="portfolio">
+  <h2 id="portfolio-title">Portfolio</h2>
+  <ul class="rows">
+    {
+      projects.map((p) => (
+        <li class="row">
+          <h3>{p.name}</h3>
+          <div>
+            <p>{p.blurb}</p>
+            <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div class="links">
+            {p.live && (
+              <a class="pill filled" href={p.live} target="_blank" rel="noopener" aria-label={`${p.name} live`}>live</a>
+            )}
+            <a class="pill" href={p.repo} target="_blank" rel="noopener" aria-label={`${p.name} code`}>code</a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Window>
+
+<style is:global>
+  .win .rows {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    border-top: 1px solid #e3cfa9;
+  }
+  .win .row {
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+    padding: 16px 4px;
+    border-bottom: 1px solid #e3cfa9;
+  }
+  .win .row h3 {
+    margin: 0;
+    font: 600 18px var(--font-sans);
+  }
+  .win .row p {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #3d3a33;
+  }
+  .win .row .links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  @media (max-width: 700px) {
+    .win .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .win .row .links {
+      justify-content: flex-start;
+    }
+  }
+</style>

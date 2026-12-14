@@ -1,0 +1,53 @@
+---
+import Window from '../Window.astro';
+import { experiences } from '../../data/experiences';
+---
+
+<Window id="experiences">
+  <h2 id="experiences-title">Experiences</h2>
+  {
+    experiences.map((e) => (
+      <article class="exp">
+        <h3>{e.role}</h3>
+        <p class="meta">{e.org} · {e.dates} · {e.place}</p>
+        {e.stack && <p class="stack">{e.stack}</p>}
+        <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>
+        {e.link && (
+          <p>
+            <a href={e.link.href} target="_blank" rel="noopener">{e.link.label}</a>
+          </p>
+        )}
+      </article>
+    ))
+  }
+</Window>
+
+<style is:global>
+  .win .exp {
+    padding: 18px 0;
+    border-top: 1px solid #e3cfa9;
+  }
+  .win .exp:first-of-type {
+    margin-top: 18px;
+  }
+  .win .exp h3 {
+    margin: 0 0 4px;
+    font: 600 18px var(--font-sans);
+  }
+  .win .exp .meta {
+    margin: 0 0 6px;
+    color: #5b5446;
+    font-size: 14.5px;
+  }
+  .win .exp .stack {
+    margin: 0 0 8px;
+    font: 500 12.5px var(--font-mono);
+    color: #5b5446;
+  }
+  .win .exp ul {
+    margin: 0 0 8px;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+</style>

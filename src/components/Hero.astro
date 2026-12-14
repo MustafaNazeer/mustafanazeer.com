@@ -1,0 +1,88 @@
+---
+import { profile } from '../data/profile';
+
+const [first, ...rest] = profile.name.split(' ');
+---
+
+<div class="copy">
+  <h1>{first} <em>{rest.join(' ')}</em></h1>
+  <p class="lede">{profile.intro}</p>
+  <div class="now"><b>$</b> {profile.now} <span class="cur" aria-hidden="true"></span></div>
+</div>
+
+<style>
+  .copy {
+    position: absolute;
+    left: clamp(20px, 4vw, 56px);
+    bottom: 5vh;
+    z-index: 2;
+    max-width: min(36vw, 520px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(56px, 8vw, 128px);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+  }
+  h1 em {
+    display: block;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .lede {
+    margin: 0;
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.6;
+    color: #e9e4da;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  }
+  .now {
+    display: inline-block;
+    margin-top: 16px;
+    font: 13.5px/1.5 var(--font-mono);
+    background: rgba(8, 12, 28, 0.62);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(243, 239, 230, 0.18);
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: #d9e2ee;
+  }
+  .now b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .cur {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--accent);
+    vertical-align: -2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cur {
+      animation: none;
+    }
+  }
+  @media (max-aspect-ratio: 6/5) {
+    .copy {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      max-width: none;
+      padding: 28px 20px 40px;
+    }
+    h1 {
+      font-size: clamp(56px, 16vw, 110px);
+    }
+  }
+</style>

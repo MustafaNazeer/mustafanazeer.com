@@ -1,0 +1,92 @@
+---
+import { SECTIONS } from '../data/sections';
+---
+
+<div id="stage" class="stage">
+  <img
+    src="/scene.jpg"
+    srcset="/scene-1600.jpg 1600w, /scene.jpg 2752w"
+    sizes="max(100vw, 179vh)"
+    width="2752"
+    height="1536"
+    alt="Illustration of Mustafa from behind, coding at a desk with three monitors and a laptop, code windows floating above"
+    fetchpriority="high"
+    decoding="async"
+  />
+  {
+    SECTIONS.map((s) => (
+      <a
+        class="hot"
+        href={`/${s.id}`}
+        data-section={s.id}
+        aria-label={`Open ${s.label}`}
+        style={`left:${s.screen.x}%;top:${s.screen.y}%;width:${s.screen.w}%;height:${s.screen.h}%`}
+      >
+        <span>{s.label}</span>
+      </a>
+    ))
+  }
+</div>
+
+<style is:global>
+  /* The stage keeps the image ratio and covers the hero, so hotspots stay glued to the art. */
+  .stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, calc(100vh * 1.7917));
+    height: max(100vh, calc(100vw / 1.7917));
+    transform: translate(-50%, -50%);
+    transform-origin: 0 0;
+  }
+  .stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hot {
+    position: absolute;
+    display: block;
+    border-radius: 6px;
+    outline: 2px solid transparent;
+    transition: outline-color 0.2s, box-shadow 0.2s;
+  }
+  .hot:hover,
+  .hot:focus-visible {
+    outline-color: rgba(244, 201, 139, 0.9);
+    box-shadow: 0 0 40px rgba(244, 201, 139, 0.35);
+  }
+  .hot span {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%);
+    font: 500 12px var(--font-mono);
+    background: var(--bg);
+    color: var(--accent);
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .hot:hover span,
+  .hot:focus-visible span {
+    opacity: 1;
+  }
+
+  @media (max-aspect-ratio: 6/5) {
+    .stage {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2752 / 1536;
+      transform: none;
+    }
+  }
+</style>
