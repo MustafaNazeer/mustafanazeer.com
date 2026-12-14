@@ -99,14 +99,14 @@ test('empty corners of the merged window pairs are not clickable', async ({ page
 
 test('hint says click with a mouse', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('.hint').innerText()).toBe('Click any screen to explore');
+  expect((await page.locator('.hint').innerText()).trim()).toBe('$ click any screen to explore');
 });
 
 test.describe('on a touch screen', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   test('hint says tap', async ({ page }) => {
     await page.goto('/');
-    expect(await page.locator('.hint').innerText()).toBe('Tap any screen to explore');
+    expect((await page.locator('.hint').innerText()).trim()).toBe('$ tap any screen to explore');
   });
 });
 

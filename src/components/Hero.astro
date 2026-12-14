@@ -7,7 +7,7 @@ const [first, ...rest] = profile.name.split(' ');
 <div class="copy">
   <h1>{first} <em>{rest.join(' ')}</em></h1>
   <p class="lede">{profile.intro.split(' | ').map((line, i) => (i ? [<br />, line] : line))}</p>
-  <p class="hint"><span class="mouse">Click</span><span class="touch">Tap</span> any screen to explore</p>
+  <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore <span class="cur" aria-hidden="true"></span></p>
 </div>
 
 <style>
@@ -41,14 +41,39 @@ const [first, ...rest] = profile.name.split(' ');
     color: #e9e4da;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
   }
+  /* Styled as a terminal prompt with a blinking cursor. */
   .hint {
-    margin: 14px 0 0;
-    font: 500 13px var(--font-mono);
-    color: var(--accent);
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+    display: inline-block;
+    margin: 16px 0 0;
+    font: 13.5px/1.5 var(--font-mono);
+    background: rgba(8, 12, 28, 0.62);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(243, 239, 230, 0.18);
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: #d9e2ee;
   }
-  .hint::before {
-    content: '> ';
+  .hint b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .cur {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--accent);
+    vertical-align: -2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cur {
+      animation: none;
+    }
   }
   .hint .touch {
     display: none;
