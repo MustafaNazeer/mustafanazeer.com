@@ -22,7 +22,8 @@ export function homeTransform(viewport: Size, stage: Size): Transform {
 }
 
 /**
- * Transform that zooms the stage so a screen rect is centered in the viewport.
+ * Transform that zooms the stage so a screen rect is centered in the viewport,
+ * shifted only as far as needed to keep the image covering the viewport.
  * The stage is positioned at 0,0 with transform-origin 0 0.
  */
 export function zoomTransform(
@@ -35,11 +36,16 @@ export function zoomTransform(
   const cx = ((screen.x + screen.w / 2) / 100) * stage.w;
   const cy = ((screen.y + screen.h / 2) / 100) * stage.h;
   const k = Math.min((viewport.w * 0.7) / rw, (viewport.h * 0.6) / rh, 3.2);
+  // Center the screen, but never pull an edge of the image into view.
+  // When the zoomed image is smaller than the viewport there is no edge to protect.
+  const clamp = (v: number, min: number) => (min > 0 ? v : Math.min(0, Math.max(min, v)));
+  const tx = clamp(viewport.w / 2 - cx * k, viewport.w - stage.w * k);
+  const ty = clamp(viewport.h / 2 - cy * k, viewport.h - stage.h * k);
   return {
-    t: { tx: viewport.w / 2 - cx * k, ty: viewport.h / 2 - cy * k, k },
+    t: { tx, ty, k },
     screenBox: {
-      left: viewport.w / 2 - (rw * k) / 2,
-      top: viewport.h / 2 - (rh * k) / 2,
+      left: cx * k + tx - (rw * k) / 2,
+      top: cy * k + ty - (rh * k) / 2,
       width: rw * k,
       height: rh * k,
     },

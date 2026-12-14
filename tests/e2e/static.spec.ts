@@ -58,7 +58,7 @@ test('nav order', async ({ page }) => {
   await page.goto('/');
   const texts = await page.locator('nav a').allInnerTexts();
   expect(texts.map((t) => t.trim()).filter((t) => !t.includes('@'))).toEqual([
-    'Home', 'About', 'GitHub', 'Portfolio', 'Contact', 'Experiences', 'Resume', 'Skills',
+    'Home', 'About', 'GitHub', 'Portfolio', 'Contact', 'Experiences', 'Resume', 'Skills', 'Education',
   ]);
 });
 
@@ -108,4 +108,15 @@ test('skills window lists every group', async ({ page }) => {
   const win = page.locator('#skills');
   await expect(win.locator('dt')).toHaveText(['Languages', 'Frameworks', 'Machine Learning & Data', 'Databases & Testing', 'Developer Tools']);
   await expect(win.locator('.tags li')).toHaveCount(48);
+});
+
+test('education window shows the degree and coursework', async ({ page }) => {
+  await page.goto('/education');
+  const win = page.locator('#education');
+  await expect(win.getByRole('heading', { name: 'Education' })).toBeVisible();
+  await expect(win).toContainText('University of Texas at Arlington');
+  await expect(win).toContainText('Bachelor of Science in Computer Science');
+  await expect(win).toContainText('GPA 3.8');
+  await expect(win).toContainText('May 2027');
+  await expect(win.locator('.tags li')).toHaveCount(7);
 });

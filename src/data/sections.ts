@@ -1,4 +1,4 @@
-export type SectionId = 'about' | 'github' | 'portfolio' | 'contact' | 'experiences' | 'resume' | 'skills';
+export type SectionId = 'about' | 'github' | 'portfolio' | 'contact' | 'experiences' | 'resume' | 'skills' | 'education';
 
 /** Percent of the hero image. */
 export type Rect = { x: number; y: number; w: number; h: number };
@@ -16,4 +16,6 @@ export const SECTIONS: Section[] = [
   // The two floating windows top right; skills is drawn in front of resume, so it comes last.
   { id: 'resume', label: 'Resume', screen: { x: 67.0, y: 9.6, w: 15.8, h: 15.6 } },
   { id: 'skills', label: 'Skills', screen: { x: 59.4, y: 18.5, w: 15.0, h: 16.8 } },
+  // The small floating window at the far right edge, drawn in front of the GitHub monitor.
+  { id: 'education', label: 'Education', screen: { x: 85.9, y: 26.2, w: 7.6, h: 19.0 } },
 ];

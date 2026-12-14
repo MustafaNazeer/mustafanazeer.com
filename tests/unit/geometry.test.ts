@@ -46,6 +46,21 @@ describe('zoomTransform', () => {
     expect(t.k).toBeCloseTo(1.8634, 3);
   });
 
+  it('zoomed stage always covers the viewport', () => {
+    for (const v of [{ w: 1440, h: 900 }, { w: 1280, h: 720 }, { w: 1920, h: 1080 }, { w: 1024, h: 768 }]) {
+      const stage = stageSize(v, IMAGE_ASPECT);
+      for (const s of SECTIONS) {
+        const { t, screenBox } = zoomTransform(s.screen, v, stage);
+        expect(t.tx, `${s.id} left edge at ${v.w}x${v.h}`).toBeLessThanOrEqual(1e-9);
+        expect(t.ty, `${s.id} top edge at ${v.w}x${v.h}`).toBeLessThanOrEqual(1e-9);
+        expect(t.tx + stage.w * t.k, `${s.id} right edge at ${v.w}x${v.h}`).toBeGreaterThanOrEqual(v.w - 1e-9);
+        expect(t.ty + stage.h * t.k, `${s.id} bottom edge at ${v.w}x${v.h}`).toBeGreaterThanOrEqual(v.h - 1e-9);
+        expect(screenBox.left).toBeCloseTo((s.screen.x / 100) * stage.w * t.k + t.tx, 6);
+        expect(screenBox.top).toBeCloseTo((s.screen.y / 100) * stage.h * t.k + t.ty, 6);
+      }
+    }
+  });
+
   it('zoom clamps', () => {
     const stage = stageSize(vp, IMAGE_ASPECT);
     const { t } = zoomTransform(section('contact'), vp, stage);

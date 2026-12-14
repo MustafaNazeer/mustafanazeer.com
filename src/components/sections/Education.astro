@@ -1,0 +1,38 @@
+---
+import Window from '../Window.astro';
+import { education as e } from '../../data/education';
+---
+
+<Window id="education">
+  <h2 id="education-title">Education</h2>
+  <div class="edu">
+    <p class="school">{e.school}</p>
+    <p class="degree">{e.degree}</p>
+    <p class="meta">{e.location} · GPA {e.gpa} · {e.graduation}</p>
+    <h3>Relevant Coursework</h3>
+    <ul class="tags">
+      {e.coursework.map((c) => <li>{c}</li>)}
+    </ul>
+  </div>
+</Window>
+
+<style is:global>
+  .win .edu {
+    margin-top: 18px;
+  }
+  .win .edu p {
+    margin: 0 0 4px;
+  }
+  .win .edu .school {
+    font-weight: 600;
+  }
+  .win .edu .meta {
+    font: 500 13px var(--font-mono);
+    color: #5b5446;
+  }
+  .win .edu h3 {
+    font: 500 13px var(--font-mono);
+    color: #5b5446;
+    margin: 22px 0 8px;
+  }
+</style>

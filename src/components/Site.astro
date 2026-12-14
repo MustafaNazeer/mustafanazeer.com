@@ -10,6 +10,7 @@ import Contact from './sections/Contact.astro';
 import Experiences from './sections/Experiences.astro';
 import Resume from './sections/Resume.astro';
 import Skills from './sections/Skills.astro';
+import Education from './sections/Education.astro';
 
 interface Props {
   initial: SectionId | null;
@@ -32,6 +33,7 @@ const { initial } = Astro.props;
     <Experiences />
     <Resume />
     <Skills />
+    <Education />
   </div>
 </main>
 
