@@ -281,7 +281,7 @@ test.describe('hover labels', () => {
   test('every screen label is visible on hover, clear of the nav', async ({ page }) => {
     await page.goto('/');
     const navBottom = (await page.locator('nav').boundingBox())!;
-    for (const id of ['about', 'github', 'portfolio', 'contact', 'experiences']) {
+    for (const id of ['about', 'github', 'portfolio', 'contact', 'experiences', 'resume', 'skills']) {
       const hot = page.locator(`a.hot[data-section=${id}]`);
       await hot.hover();
       const label = hot.locator('span');

@@ -8,6 +8,8 @@ import GitHub from './sections/GitHub.astro';
 import Portfolio from './sections/Portfolio.astro';
 import Contact from './sections/Contact.astro';
 import Experiences from './sections/Experiences.astro';
+import Resume from './sections/Resume.astro';
+import Skills from './sections/Skills.astro';
 
 interface Props {
   initial: SectionId | null;
@@ -28,6 +30,8 @@ const { initial } = Astro.props;
     <Portfolio />
     <Contact />
     <Experiences />
+    <Resume />
+    <Skills />
   </div>
 </main>
 

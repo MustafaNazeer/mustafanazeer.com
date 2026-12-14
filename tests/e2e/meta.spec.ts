@@ -32,7 +32,7 @@ test('favicon is linked and served', async ({ page, request }) => {
 
 test('resume link resolves', async ({ page, request }) => {
   await page.goto('/contact');
-  const href = await page.getByRole('link', { name: /resume/i }).first().getAttribute('href');
+  const href = await page.locator('#contact').getByRole('link', { name: 'Resume (PDF)' }).getAttribute('href');
   const res = await request.get(href!);
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('application/pdf');

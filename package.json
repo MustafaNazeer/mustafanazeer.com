@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview --port 4321",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "resume:preview": "python3 scripts/resume-preview.py"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

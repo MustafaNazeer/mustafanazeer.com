@@ -1,6 +1,6 @@
 # mustafanazeer.com
 
-This is my personal site, live at https://mustafanazeer.com. It is one illustrated desk scene, and each screen on the desk opens a piece of my work: about me, my GitHub, my portfolio, how to contact me, and my experiences.
+This is my personal site, live at https://mustafanazeer.com. It is one illustrated desk scene, and each screen on the desk opens a piece of my work: about me, my GitHub, my portfolio, how to contact me, my experiences, my resume, and my skills.
 
 ## Run it
 
@@ -15,6 +15,10 @@ npm run e2e
 
 `GITHUB_TOKEN` is optional locally. Without it the GitHub window shows a fallback instead of my pinned repositories.
 
+## Updating the resume
+
+Copy the new PDF over `public/resume/Mustafa-Nazeer-Resume.pdf`, then run `npm run resume:preview` to redraw the preview image in the Resume window (it needs poppler and ImageMagick). The Skills window reads from `src/data/skills.ts`, which mirrors the resume's Skills section.
+
 ## Deploy
 
-The site is static. It is built with `npm run build` and deployed on Cloudflare Pages from the `dist` folder. A daily rebuild keeps the GitHub data fresh.
+The site is built with `npm run build` and deployed as a Cloudflare Worker: the `dist` folder is served as static assets, and `worker/` handles the contact form at `/api/contact`. The form needs the Worker secret `TURNSTILE_SECRET` and Cloudflare Email Routing with a verified destination address. A daily rebuild keeps the GitHub data fresh.

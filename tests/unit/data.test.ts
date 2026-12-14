@@ -3,6 +3,7 @@ import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
 import { experiences } from '../../src/data/experiences';
 import { SECTIONS, IMAGE_ASPECT } from '../../src/data/sections';
+import { skills } from '../../src/data/skills';
 
 describe('profile', () => {
   it('about is verbatim', () => {
@@ -70,13 +71,15 @@ describe('experiences', () => {
 
 describe('sections', () => {
   it('ids in nav order with the constraint rects', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'github', 'portfolio', 'contact', 'experiences']);
+    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'github', 'portfolio', 'contact', 'experiences', 'resume', 'skills']);
     const rect = (id: string) => SECTIONS.find((s) => s.id === id)!.screen;
     expect(rect('portfolio')).toEqual({ x: 35.1, y: 24.5, w: 29.8, h: 32.2 });
     expect(rect('experiences')).toEqual({ x: 10.2, y: 31.9, w: 22.5, h: 31.9 });
     expect(rect('github')).toEqual({ x: 67.2, y: 32.6, w: 22.8, h: 31.2 });
     expect(rect('contact')).toEqual({ x: 26.0, y: 54.4, w: 14.4, h: 15.9 });
     expect(rect('about')).toEqual({ x: 18.3, y: 9.6, w: 13.4, h: 17.4 });
+    expect(rect('resume')).toEqual({ x: 67.0, y: 9.6, w: 15.8, h: 15.6 });
+    expect(rect('skills')).toEqual({ x: 59.4, y: 18.5, w: 15.0, h: 16.8 });
     for (const s of SECTIONS) {
       const r = s.screen;
       expect(r.x).toBeGreaterThanOrEqual(0);
@@ -85,5 +88,16 @@ describe('sections', () => {
       expect(r.y + r.h).toBeLessThanOrEqual(100);
     }
     expect(IMAGE_ASPECT).toBeCloseTo(1.7917, 4);
+  });
+});
+
+describe('skills', () => {
+  it('matches the resume Skills section', () => {
+    expect(skills.map((g) => g.label)).toEqual([
+      'Languages', 'Frameworks', 'Machine Learning & Data', 'Databases & Testing', 'Developer Tools',
+    ]);
+    expect(skills.map((g) => g.items.length)).toEqual([10, 10, 8, 10, 10]);
+    expect(skills[0].items[0]).toBe('Python');
+    expect(skills[4].items.at(-1)).toBe('Fly.io');
   });
 });

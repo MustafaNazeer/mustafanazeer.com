@@ -58,13 +58,13 @@ test('nav order', async ({ page }) => {
   await page.goto('/');
   const texts = await page.locator('nav a').allInnerTexts();
   expect(texts.map((t) => t.trim()).filter((t) => !t.includes('@'))).toEqual([
-    'Home', 'About', 'GitHub', 'Portfolio', 'Contact', 'Experiences',
+    'Home', 'About', 'GitHub', 'Portfolio', 'Contact', 'Experiences', 'Resume', 'Skills',
   ]);
 });
 
 test('stage has one hotspot per section', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#stage .hot[data-section]')).toHaveCount(5);
+  await expect(page.locator('#stage .hot[data-section]')).toHaveCount(SECTIONS.length);
 });
 
 test('hotspots are clickable', async ({ page }) => {
@@ -91,4 +91,21 @@ test('unknown paths serve the 404 page', async ({ page }) => {
   await expect(page).toHaveTitle('Not found | Mustafa Nazeer');
   await expect(page.getByText('This page does not exist.')).toBeVisible();
   await expect(page.getByRole('link', { name: /home/i })).toHaveAttribute('href', '/');
+});
+
+test('resume window shows the page with open and download links', async ({ page }) => {
+  await page.goto('/resume');
+  const win = page.locator('#resume');
+  await expect(win.getByRole('link', { name: 'Open PDF' })).toHaveAttribute('href', '/resume/Mustafa-Nazeer-Resume.pdf');
+  await expect(win.locator('a[download]')).toHaveAttribute('download', 'Mustafa-Nazeer-Resume.pdf');
+  const img = win.locator('img');
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBe(1700);
+});
+
+test('skills window lists every group', async ({ page }) => {
+  await page.goto('/skills');
+  const win = page.locator('#skills');
+  await expect(win.locator('dt')).toHaveText(['Languages', 'Frameworks', 'Machine Learning & Data', 'Databases & Testing', 'Developer Tools']);
+  await expect(win.locator('.tags li')).toHaveCount(48);
 });

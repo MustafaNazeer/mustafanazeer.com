@@ -1,0 +1,53 @@
+---
+import Window from '../Window.astro';
+import { profile } from '../../data/profile';
+
+const pdf = profile.contact.resume;
+---
+
+<Window id="resume">
+  <div class="resume-head">
+    <h2 id="resume-title">Resume</h2>
+    <div class="actions">
+      <a class="pill" href={pdf} target="_blank" rel="noopener">Open PDF</a>
+      <a class="pill filled" href={pdf} download="Mustafa-Nazeer-Resume.pdf">Download</a>
+    </div>
+  </div>
+  <a class="resume-page" href={pdf} target="_blank" rel="noopener">
+    <img
+      src="/resume/preview.webp"
+      width="1700"
+      height="2200"
+      loading="lazy"
+      decoding="async"
+      alt="Mustafa Nazeer's one page resume. Open the PDF for the full text."
+    />
+  </a>
+</Window>
+
+<style is:global>
+  .win .resume-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .win .resume-head .actions {
+    display: flex;
+    gap: 10px;
+  }
+  .win .resume-page {
+    display: block;
+    margin-top: 18px;
+    border: 1px solid #e3cfa9;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .win .resume-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import Window from '../Window.astro';
+import { skills } from '../../data/skills';
+---
+
+<Window id="skills">
+  <h2 id="skills-title">Skills</h2>
+  <dl class="skills">
+    {
+      skills.map((g) => (
+        <div class="group">
+          <dt>{g.label}</dt>
+          <dd>
+            <ul class="tags">
+              {g.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</Window>
+
+<style is:global>
+  .win .skills {
+    margin: 18px 0 0;
+    display: grid;
+    gap: 18px;
+  }
+  .win .skills dt {
+    font: 500 13px var(--font-mono);
+    color: #5b5446;
+    margin-bottom: 8px;
+  }
+  .win .skills dd {
+    margin: 0;
+  }
+</style>
