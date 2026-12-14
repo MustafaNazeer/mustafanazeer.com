@@ -25,9 +25,9 @@ test('section titles', async ({ page }) => {
 
 test('favicon is linked and served', async ({ page, request }) => {
   await page.goto('/');
-  const href = await page.locator('link[rel="icon"]').getAttribute('href');
-  expect(href).toBe('/favicon.svg');
-  expect((await request.get(href!)).status()).toBe(200);
+  const hrefs = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+  expect(hrefs).toEqual(['/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png']);
+  for (const href of hrefs) expect((await request.get(href!)).status()).toBe(200);
 });
 
 test('resume link resolves', async ({ page, request }) => {
