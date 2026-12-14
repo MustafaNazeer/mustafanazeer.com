@@ -13,6 +13,10 @@ import { SECTIONS } from '../data/sections';
     fetchpriority="high"
     decoding="async"
   />
+  <video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source data-src="/scene-loop.webm" type="video/webm" />
+    <source data-src="/scene-loop.mp4" type="video/mp4" />
+  </video>
   {
     SECTIONS.map((s) => (
       <a
@@ -55,6 +59,26 @@ import { SECTIONS } from '../data/sections';
     width: 100%;
     height: 100%;
     display: block;
+  }
+  /* The loop sits on the still and fades in only once it is actually playing. */
+  .stage video.loop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .stage video.loop.playing {
+    opacity: 1;
+  }
+  .stage video.loop.hidden {
+    opacity: 0;
+  }
+  html:not(.js) .stage video.loop {
+    display: none;
   }
   .hot {
     position: absolute;

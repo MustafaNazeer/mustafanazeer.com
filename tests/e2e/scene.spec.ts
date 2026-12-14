@@ -237,3 +237,40 @@ test('scene marks itself ready and keeps the js class', async ({ page }) => {
   await page.waitForTimeout(3200);
   await expect(page.locator('html')).toHaveClass(/\bjs\b/);
 });
+
+test.describe('desk loop', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('plays over the still without blocking the screens', async ({ page }) => {
+    await page.goto('/');
+    const video = page.locator('#stage video.loop');
+    await expect(video).toHaveClass(/playing/, { timeout: 8000 });
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+    const box = (await page.locator('a.hot[data-section=portfolio]').boundingBox())!;
+    const hit = await page.evaluate(
+      ([x, y]) => document.elementFromPoint(x, y)?.closest('a.hot')?.getAttribute('data-section'),
+      [box.x + box.width / 2, box.y + box.height / 2],
+    );
+    expect(hit).toBe('portfolio');
+  });
+
+  test('pauses and hides while a window is open', async ({ page }) => {
+    await page.goto('/');
+    const video = page.locator('#stage video.loop');
+    await expect(video).toHaveClass(/playing/, { timeout: 8000 });
+    await page.click('a.hot[data-section=portfolio]');
+    await expect(video).toHaveClass(/hidden/);
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(video).not.toHaveClass(/hidden/);
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
+  });
+
+  test('never loads with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.waitForTimeout(1000);
+    const srcs = await page.locator('#stage video.loop source').evaluateAll((s) => s.map((e) => e.getAttribute('src')));
+    expect(srcs).toEqual([null, null]);
+  });
+});
