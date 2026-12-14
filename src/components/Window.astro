@@ -142,6 +142,11 @@ const { id } = Astro.props;
     opacity: 1;
     transition-delay: 0.35s;
   }
+  @media (max-width: 700px) {
+    html.js .win {
+      border-radius: 0;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     html.js .win {
       transition: none;

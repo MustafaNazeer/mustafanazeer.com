@@ -32,12 +32,22 @@ import { SECTIONS } from '../data/sections';
   /* The stage keeps the image ratio and covers the hero, so hotspots stay glued to the art. */
   .stage {
     position: absolute;
-    left: 50%;
-    top: 50%;
     width: max(100vw, calc(100vh * 1.7917));
     height: max(100vh, calc(100vw / 1.7917));
-    transform: translate(-50%, -50%);
     transform-origin: 0 0;
+  }
+  /* Without scripting, CSS centers the stage. */
+  html:not(.js) .stage {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  /* With scripting, the stage sits at 0,0 and the script owns its transform (home or zoomed). */
+  html.js .stage {
+    left: 0;
+    top: 0;
+    transform: translate(calc(50vw - 50%), calc(50vh - 50%));
+    transition: transform 0.85s cubic-bezier(0.65, 0, 0.25, 1);
   }
   .stage img {
     position: absolute;
@@ -79,7 +89,8 @@ import { SECTIONS } from '../data/sections';
   }
 
   @media (max-aspect-ratio: 6/5) {
-    .stage {
+    html:not(.js) .stage,
+    html.js .stage {
       position: relative;
       left: auto;
       top: auto;
@@ -87,6 +98,12 @@ import { SECTIONS } from '../data/sections';
       height: auto;
       aspect-ratio: 2752 / 1536;
       transform: none;
+      transition: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .stage {
+      transition: none;
     }
   }
 </style>

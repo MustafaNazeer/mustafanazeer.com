@@ -1,0 +1,179 @@
+import { test, expect, type Page } from '@playwright/test';
+import { windowBox } from '../../src/lib/geometry';
+
+const visibleWindowIds = (page: Page) =>
+  page.locator('.win').evaluateAll((wins) =>
+    wins.filter((w) => (w as HTMLElement).checkVisibility()).map((w) => w.id),
+  );
+
+/** Waits until the window has finished growing, so geometry checks see its final box. */
+async function waitOpen(page: Page, id: string) {
+  await expect(page.locator(`#${id} .back`)).toBeFocused();
+  await page.waitForFunction(
+    (sel) => document.querySelector(sel)!.getAnimations({ subtree: true }).length === 0,
+    `#${id}`,
+  );
+}
+
+test.describe('desktop', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('click screen opens window', async ({ page }) => {
+    await page.goto('/');
+    await page.click('a.hot[data-section=portfolio]');
+    await expect(page.locator('#portfolio')).toBeVisible();
+    await expect(page).toHaveURL(/\/portfolio$/);
+    await expect(page.locator('#portfolio .back')).toBeFocused();
+  });
+
+  test('nav opens and Esc closes', async ({ page }) => {
+    await page.goto('/');
+    const link = page.locator('nav a[data-section=github]');
+    await link.click();
+    await waitOpen(page, 'github');
+    await page.keyboard.press('Escape');
+    await expect.poll(() => visibleWindowIds(page)).toEqual([]);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(link).toBeFocused();
+  });
+
+  test('back button closes', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    await page.click('#about .back');
+    await expect.poll(() => visibleWindowIds(page)).toEqual([]);
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('back and forward', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    await page.click('nav a[data-section=contact]');
+    await waitOpen(page, 'contact');
+    await expect(page).toHaveURL(/\/contact$/);
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect.poll(() => visibleWindowIds(page)).toEqual(['about']);
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect.poll(() => visibleWindowIds(page)).toEqual([]);
+
+    await page.goForward();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect.poll(() => visibleWindowIds(page)).toEqual(['about']);
+  });
+
+  test('rapid switching', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      (document.querySelector('nav a[data-section=portfolio]') as HTMLElement).click();
+      setTimeout(() => (document.querySelector('nav a[data-section=experiences]') as HTMLElement).click(), 60);
+    });
+    await page.waitForTimeout(2000);
+    expect(await visibleWindowIds(page)).toEqual(['experiences']);
+    await expect(page).toHaveURL(/\/experiences$/);
+  });
+
+  test('resize while open', async ({ page }) => {
+    await page.goto('/');
+    await page.click('a.hot[data-section=portfolio]');
+    await waitOpen(page, 'portfolio');
+    await page.setViewportSize({ width: 1000, height: 800 });
+    const want = windowBox({ w: 1000, h: 800 });
+    await expect
+      .poll(async () => {
+        const b = (await page.locator('#portfolio').boundingBox())!;
+        return Math.max(
+          Math.abs(b.x - want.left),
+          Math.abs(b.y - want.top),
+          Math.abs(b.width - want.width),
+          Math.abs(b.height - want.height),
+        );
+      })
+      .toBeLessThanOrEqual(2);
+  });
+
+  test('focus trap', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    for (let i = 0; i < 20; i++) {
+      await page.keyboard.press(i % 5 === 4 ? 'Shift+Tab' : 'Tab');
+      const inside = await page.evaluate(() => !!document.activeElement?.closest('#about'));
+      expect(inside, `focus left #about after press ${i + 1}`).toBe(true);
+    }
+  });
+
+  test('deep link', async ({ page }) => {
+    await page.goto('/contact');
+    await expect(page.locator('#contact')).toBeVisible();
+    await page.waitForTimeout(50);
+    const running = await page.evaluate(
+      () => document.getAnimations().filter((a) => a instanceof CSSTransition).length,
+    );
+    expect(running).toBe(0);
+    expect(await visibleWindowIds(page)).toEqual(['contact']);
+  });
+
+  test('reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.click('a.hot[data-section=portfolio]');
+    await expect(page.locator('#portfolio')).toBeVisible({ timeout: 100 });
+    await expect.poll(() => visibleWindowIds(page), { timeout: 100 }).toEqual(['portfolio']);
+  });
+
+  test('home link closes', async ({ page }) => {
+    await page.goto('/about');
+    await expect(page.locator('#about')).toBeVisible();
+    await page.click('#menu a[href="/"]');
+    await expect.poll(() => visibleWindowIds(page)).toEqual([]);
+    await expect(page).toHaveURL(/\/$/);
+  });
+});
+
+test('long content scrolls inside', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 500 });
+  await page.goto('/');
+  await page.click('nav a[data-section=experiences]');
+  await waitOpen(page, 'experiences');
+  const body = page.locator('#experiences .body');
+  const dims = await body.evaluate((b) => ({ sh: b.scrollHeight, ch: b.clientHeight }));
+  expect(dims.sh).toBeGreaterThan(dims.ch);
+  await body.hover();
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => body.evaluate((b) => b.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('phone menu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect.poll(() => page.locator('#stage img').evaluate((i) => i.getBoundingClientRect().width)).toBe(390);
+  const menu = page.locator('#menu');
+  await expect(menu).toBeHidden();
+  await page.click('#menu-button');
+  await expect(menu).toBeVisible();
+  await expect(page.locator('#menu-button')).toHaveAttribute('aria-expanded', 'true');
+  await page.click('#menu a[data-section=portfolio]');
+  await expect(menu).toBeHidden();
+  await waitOpen(page, 'portfolio');
+  const b = (await page.locator('#portfolio').boundingBox())!;
+  expect([b.x, b.y, b.width, b.height]).toEqual([0, 0, 390, 844]);
+  expect(await page.locator('#stage img').evaluate((i) => i.getBoundingClientRect().width)).toBe(390);
+});
+
+test('copy button writes the email', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/contact');
+  const btn = page.locator('#contact button.copy-email');
+  const email = await btn.getAttribute('data-copy');
+  await btn.click();
+  await expect(btn).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
+});

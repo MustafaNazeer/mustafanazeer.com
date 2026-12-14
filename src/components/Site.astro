@@ -79,4 +79,22 @@ const { initial } = Astro.props;
   html.js .windows {
     display: contents;
   }
+  html.js.zoomed .copy {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  html.js.zoomed .shade {
+    opacity: 0;
+  }
+  /* Lets the script apply a state change in a single frame. */
+  html.no-anim *,
+  html.no-anim *::before,
+  html.no-anim *::after {
+    transition: none !important;
+  }
 </style>
+
+<script>
+  import { initScene } from '../scripts/scene';
+  initScene();
+</script>
