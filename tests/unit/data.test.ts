@@ -13,8 +13,8 @@ describe('profile', () => {
     expect(profile.about[1]).toContain('full-stack software engineering');
   });
 
-  it('now line', () => {
-    expect(profile.now).toBe('now: full stack intern at Lawly, GNN research at UTA');
+  it('headline', () => {
+    expect(profile.intro).toBe('Full-Stack SWE Intern @ Lawly | Undergraduate AI Researcher @ UTA | Computer Science @ UT Arlington ’27');
   });
 
   it('contact', () => {

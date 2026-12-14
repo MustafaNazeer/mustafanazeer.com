@@ -6,8 +6,7 @@ const [first, ...rest] = profile.name.split(' ');
 
 <div class="copy">
   <h1>{first} <em>{rest.join(' ')}</em></h1>
-  <p class="lede">{profile.intro}</p>
-  <div class="now"><b>$</b> {profile.now} <span class="cur" aria-hidden="true"></span></div>
+  <p class="lede">{profile.intro.split(' | ').map((line, i) => (i ? [<br />, line] : line))}</p>
 </div>
 
 <style>
@@ -40,39 +39,6 @@ const [first, ...rest] = profile.name.split(' ');
     line-height: 1.6;
     color: #e9e4da;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
-  }
-  .now {
-    display: inline-block;
-    margin-top: 16px;
-    font: 13.5px/1.5 var(--font-mono);
-    background: rgba(8, 12, 28, 0.62);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(243, 239, 230, 0.18);
-    border-radius: 10px;
-    padding: 10px 16px;
-    color: #d9e2ee;
-  }
-  .now b {
-    color: var(--accent);
-    font-weight: 500;
-  }
-  .cur {
-    display: inline-block;
-    width: 8px;
-    height: 15px;
-    background: var(--accent);
-    vertical-align: -2px;
-    animation: blink 1s steps(1) infinite;
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cur {
-      animation: none;
-    }
   }
   @media (max-aspect-ratio: 6/5) {
     .copy {
