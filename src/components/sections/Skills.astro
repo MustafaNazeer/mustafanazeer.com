@@ -6,7 +6,7 @@ import { badge } from '../../lib/badges';
 
 <Window id="skills">
   <h2 id="skills-title">Skills</h2>
-  <dl class="skills">
+  <dl class="skills" data-fit>
     {
       skills.map((g) => (
         <div class="group">
@@ -53,5 +53,28 @@ import { badge } from '../../lib/badges';
     flex: none;
     width: 13px;
     height: 13px;
+  }
+  /* Phones: tighter, so the whole list fits without scrolling. */
+  @media (max-width: 700px) {
+    .win .skills {
+      margin-top: 10px;
+      gap: 10px;
+    }
+    .win .skills dt {
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .win .badges {
+      gap: 4px;
+    }
+    .win .badges li {
+      font-size: 10.5px;
+      padding: 2px 5px;
+      gap: 4px;
+    }
+    .win .badges svg {
+      width: 11px;
+      height: 11px;
+    }
   }
 </style>

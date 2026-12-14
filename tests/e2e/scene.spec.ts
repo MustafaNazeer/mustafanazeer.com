@@ -293,3 +293,18 @@ test.describe('hover labels', () => {
     }
   });
 });
+
+test.describe('skills fit', () => {
+  for (const [w, h] of [[1280, 720], [375, 553], [320, 568], [844, 390], [667, 375]]) {
+    test(`skills window never scrolls at ${w}x${h}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/skills');
+      const body = page.locator('#skills .body');
+      await expect(body).toBeVisible();
+      await expect
+        .poll(() => body.evaluate((e) => e.scrollHeight - e.clientHeight), { timeout: 4000 })
+        .toBeLessThanOrEqual(0);
+      await expect(page.locator('#skills .tags li').last()).toBeInViewport();
+    });
+  }
+});
