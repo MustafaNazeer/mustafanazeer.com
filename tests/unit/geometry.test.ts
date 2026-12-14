@@ -37,7 +37,7 @@ describe('zoomTransform', () => {
 
   it('zoom centers the screen', () => {
     const stage = stageSize(vp, IMAGE_ASPECT);
-    const screen = section('portfolio');
+    const screen = section('experiences');
     const { t } = zoomTransform(screen, vp, stage);
     const cx = ((screen.x + screen.w / 2) / 100) * stage.w;
     const cy = ((screen.y + screen.h / 2) / 100) * stage.h;
@@ -63,13 +63,13 @@ describe('zoomTransform', () => {
 
   it('zoom clamps', () => {
     const stage = stageSize(vp, IMAGE_ASPECT);
-    const { t } = zoomTransform(section('contact'), vp, stage);
+    const { t } = zoomTransform(section('about'), vp, stage);
     expect(t.k).toBe(3.2);
   });
 
   it('screenBox matches the transform', () => {
     const stage = stageSize(vp, IMAGE_ASPECT);
-    const screen = section('portfolio');
+    const screen = section('experiences');
     const { t, screenBox } = zoomTransform(screen, vp, stage);
     const rw = (screen.w / 100) * stage.w;
     expect(screenBox.width).toBeCloseTo(rw * t.k, 9);
@@ -77,7 +77,7 @@ describe('zoomTransform', () => {
   });
 
   it('resize recomputes', () => {
-    const screen = section('portfolio');
+    const screen = section('experiences');
     const wide = { w: 1440, h: 900 };
     const tall = { w: 900, h: 1440 };
     for (const v of [wide, tall]) {

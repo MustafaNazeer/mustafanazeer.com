@@ -2,9 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
 import { experiences } from '../../src/data/experiences';
-import { SECTIONS, IMAGE_ASPECT } from '../../src/data/sections';
+import { SECTIONS, IMAGE_ASPECT, layer } from '../../src/data/sections';
 import { skills } from '../../src/data/skills';
-import { education } from '../../src/data/education';
 
 describe('profile', () => {
   it('about is verbatim', () => {
@@ -72,16 +71,17 @@ describe('experiences', () => {
 
 describe('sections', () => {
   it('ids in nav order with the constraint rects', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'github', 'portfolio', 'contact', 'experiences', 'resume', 'skills', 'education']);
+    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'github', 'portfolio', 'contact', 'experiences', 'resume', 'skills']);
     const rect = (id: string) => SECTIONS.find((s) => s.id === id)!.screen;
-    expect(rect('portfolio')).toEqual({ x: 35.1, y: 24.5, w: 29.8, h: 32.2 });
-    expect(rect('experiences')).toEqual({ x: 10.2, y: 31.9, w: 22.5, h: 31.9 });
+    // Center monitor, left monitor, right monitor, laptop.
+    expect(rect('experiences')).toEqual({ x: 35.1, y: 24.5, w: 29.8, h: 32.2 });
+    expect(rect('portfolio')).toEqual({ x: 10.2, y: 31.9, w: 22.5, h: 31.9 });
     expect(rect('github')).toEqual({ x: 67.2, y: 32.6, w: 22.8, h: 31.2 });
-    expect(rect('contact')).toEqual({ x: 26.0, y: 54.4, w: 14.4, h: 15.9 });
-    expect(rect('about')).toEqual({ x: 18.3, y: 9.6, w: 13.4, h: 17.4 });
-    expect(rect('resume')).toEqual({ x: 67.0, y: 9.6, w: 15.8, h: 15.6 });
-    expect(rect('skills')).toEqual({ x: 59.4, y: 18.5, w: 15.0, h: 16.8 });
-    expect(rect('education')).toEqual({ x: 85.9, y: 26.2, w: 7.6, h: 19.0 });
+    expect(rect('about')).toEqual({ x: 26.0, y: 54.4, w: 14.4, h: 15.9 });
+    // Both top left terminals, both top right windows, the small far right window.
+    expect(rect('contact')).toEqual({ x: 18.3, y: 9.6, w: 18.7, h: 20.5 });
+    expect(rect('resume')).toEqual({ x: 59.4, y: 9.6, w: 23.4, h: 25.7 });
+    expect(rect('skills')).toEqual({ x: 85.9, y: 26.2, w: 7.6, h: 19.0 });
     for (const s of SECTIONS) {
       const r = s.screen;
       expect(r.x).toBeGreaterThanOrEqual(0);
@@ -104,23 +104,16 @@ describe('skills', () => {
   });
 });
 
-describe('education', () => {
-  it('matches the resume', () => {
-    expect(education).toEqual({
-      school: 'University of Texas at Arlington',
-      location: 'Arlington, TX',
-      degree: 'Bachelor of Science in Computer Science',
-      gpa: '3.8',
-      graduation: 'May 2027',
-      coursework: [
-        'Data Structures and Algorithms',
-        'Object-Oriented Programming',
-        'Software Engineering',
-        'Software Testing and Maintenance',
-        'Database Programming',
-        'Operating Systems',
-        'Computer Networks',
-      ],
-    });
+
+describe('layer', () => {
+  it('puts smaller screens in front, as the art draws them', () => {
+    const z = (id: string) => layer(SECTIONS.find((s) => s.id === id)!);
+    expect(z('contact')).toBeGreaterThan(z('experiences'));
+    expect(z('resume')).toBeGreaterThan(z('experiences'));
+    expect(z('resume')).toBeGreaterThan(z('github'));
+    expect(z('skills')).toBeGreaterThan(z('github'));
+    expect(z('about')).toBeGreaterThan(z('portfolio'));
+    expect(z('about')).toBeGreaterThan(z('experiences'));
+    expect(new Set(SECTIONS.map(layer)).size).toBe(SECTIONS.length);
   });
 });

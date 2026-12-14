@@ -1,6 +1,6 @@
 # mustafanazeer.com
 
-This is my personal site, live at https://mustafanazeer.com. It is one illustrated desk scene, and each screen on the desk opens a piece of my work: about me, my GitHub, my portfolio, how to contact me, my experiences, my resume, my skills, and my education.
+This is my personal site, live at https://mustafanazeer.com. It is one illustrated desk scene, and each screen on the desk opens a piece of my work: about me, my GitHub, my portfolio, how to contact me, my experiences, my resume, and my skills.
 
 ## Run it
 
@@ -17,7 +17,7 @@ npm run e2e
 
 ## Updating the resume
 
-Copy the new PDF over `public/resume/Mustafa-Nazeer-Resume.pdf`, then run `npm run resume:preview` to redraw the preview image in the Resume window (it needs poppler and ImageMagick). The Skills window reads from `src/data/skills.ts`, which mirrors the resume's Skills section, and the Education window reads from `src/data/education.ts`, which mirrors its Education section.
+Copy the new PDF over `public/resume/Mustafa-Nazeer-Resume.pdf`, then run `npm run resume:preview` to redraw the preview image in the Resume window (it needs poppler and ImageMagick). The Skills window reads from `src/data/skills.ts`, which mirrors the resume's Skills section.
 
 ## Deploy
 

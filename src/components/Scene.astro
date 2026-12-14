@@ -1,5 +1,5 @@
 ---
-import { SECTIONS } from '../data/sections';
+import { SECTIONS, layer } from '../data/sections';
 ---
 
 <div id="stage" class="stage">
@@ -24,7 +24,7 @@ import { SECTIONS } from '../data/sections';
         href={`/${s.id}`}
         data-section={s.id}
         aria-label={`Open ${s.label}`}
-        style={`left:${s.screen.x}%;top:${s.screen.y}%;width:${s.screen.w}%;height:${s.screen.h}%`}
+        style={`left:${s.screen.x}%;top:${s.screen.y}%;width:${s.screen.w}%;height:${s.screen.h}%;z-index:${layer(s)}`}
       >
         <span>{s.label}</span>
       </a>
