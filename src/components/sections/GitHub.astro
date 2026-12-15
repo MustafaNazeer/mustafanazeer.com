@@ -31,7 +31,7 @@ const cards = repos.map((r) => {
 ---
 
 <Window id="github">
-  <div class="gh" data-fit data-fit-wide data-fit-until=".repo:nth-child(2)" data-fit-shrink=".shot" data-fit-min="230">
+  <div class="gh" data-fit data-fit-wide data-fit-until=".repo:nth-child(2)" data-fit-min="0.8">
   <div class="head">
     <div>
       <h2 id="github-title">GitHub</h2>
@@ -67,9 +67,15 @@ const cards = repos.map((r) => {
           )}
         </a>
         <div class="info">
-          <h3>
-            <a href={c.url} target="_blank" rel="noopener">{c.title}</a>
-          </h3>
+          <div class="top">
+            <h3>
+              <a href={c.url} target="_blank" rel="noopener">{c.title}</a>
+            </h3>
+            <div class="links">
+              {c.live && <a class="pill filled" href={c.live} target="_blank" rel="noopener" aria-label={`${c.title} live`}>live</a>}
+              <a class="pill" href={c.url} target="_blank" rel="noopener" aria-label={`${c.title} code`}>code</a>
+            </div>
+          </div>
           {c.description && <p class="desc">{c.description}</p>}
           {c.badges.length > 0 ? (
             <ul class="tags badges">
@@ -83,10 +89,6 @@ const cards = repos.map((r) => {
           ) : (
             c.language && <ul class="tags"><li>{c.language}</li></ul>
           )}
-          <div class="links">
-            {c.live && <a class="pill filled" href={c.live} target="_blank" rel="noopener" aria-label={`${c.title} live`}>live</a>}
-            <a class="pill" href={c.url} target="_blank" rel="noopener" aria-label={`${c.title} code`}>code</a>
-          </div>
         </div>
       </li>
     ))}
@@ -101,7 +103,7 @@ const cards = repos.map((r) => {
     align-items: flex-end;
     justify-content: space-between;
     gap: 12px 20px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
   .head h2 {
     margin-bottom: 4px;
@@ -114,12 +116,11 @@ const cards = repos.map((r) => {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .repo {
     display: flex;
-    flex-direction: column;
     border: 1px solid rgba(26, 31, 51, 0.22);
     border-radius: 12px;
     overflow: hidden;
@@ -127,12 +128,11 @@ const cards = repos.map((r) => {
   }
   .shot {
     display: block;
-    aspect-ratio: 16 / 10;
-    /* Set by the fit script on wide screens so the first row of cards fits the window. */
-    height: var(--fit-h, auto);
+    flex: 0 0 24%;
+    min-height: 100%;
     overflow: hidden;
     background: var(--window-ink);
-    border-bottom: 1px solid rgba(26, 31, 51, 0.22);
+    border-right: 1px solid rgba(26, 31, 51, 0.22);
   }
   .shot img {
     display: block;
@@ -150,8 +150,8 @@ const cards = repos.map((r) => {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 8px;
-    padding: 0 8%;
+    gap: 6px;
+    padding: 14px 8%;
     color: var(--ink);
     background:
       linear-gradient(rgba(243, 239, 230, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
@@ -160,31 +160,38 @@ const cards = repos.map((r) => {
       var(--window-ink);
   }
   .cn {
-    font: 400 clamp(26px, 3.2vw, 40px) / 1.05 var(--font-serif);
+    font: 400 26px / 1.05 var(--font-serif);
     color: var(--accent);
   }
   .ct {
-    font: 500 12.5px / 1.45 var(--font-mono);
+    font: 500 11px / 1.4 var(--font-mono);
     color: #d9e2ee;
     max-width: 30ch;
   }
   .ci {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 10px;
+    gap: 9px;
+    margin-top: 6px;
     opacity: 0.85;
   }
   .ci svg {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
   }
   .info {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 14px 16px 16px;
+    gap: 7px;
+    padding: 12px 18px 14px;
     flex: 1;
+    min-width: 0;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
   .info h3 {
     margin: 0;
@@ -206,11 +213,10 @@ const cards = repos.map((r) => {
   .links {
     display: flex;
     gap: 8px;
-    margin-top: auto;
-    padding-top: 2px;
+    flex: none;
   }
   .activity {
-    margin: 0 0 18px;
+    margin: 0 0 14px;
   }
   .activity :global(.graph) {
     display: block;
@@ -223,9 +229,21 @@ const cards = repos.map((r) => {
     margin: 0 0 10px;
     color: #5b5446;
   }
+  /* Phones: picture on top, text below. */
   @media (max-width: 700px) {
-    .repos {
-      grid-template-columns: 1fr;
+    .repo {
+      flex-direction: column;
+    }
+    .shot {
+      flex: none;
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+      border-right: 0;
+      border-bottom: 1px solid rgba(26, 31, 51, 0.22);
+    }
+    .activity :global(.graph) {
+      height: auto;
+      width: 100%;
     }
   }
 </style>

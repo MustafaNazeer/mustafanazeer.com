@@ -4,9 +4,8 @@
  *
  * With data-fit-until="<selector>", it only shrinks until that element inside the block is
  * fully in view, and the rest stays below the fold. With data-fit-wide, it only applies on
- * screens wider than a phone (701px and up). With data-fit-shrink="<selector>", those
- * elements (pictures, say) get shorter first, down to data-fit-min pixels (default 140),
- * and text only zooms out if that is still not enough.
+ * screens wider than a phone (701px and up), and data-fit-min sets the smallest zoom it will
+ * use, so text never gets too small to read.
  */
 export function initFit(): void {
   const wide = window.matchMedia('(min-width: 701px)');
@@ -25,25 +24,19 @@ export function initFit(): void {
       return [body.clientHeight - pad, target.getBoundingClientRect().bottom - top];
     };
 
-    const shrink = el.dataset.fitShrink;
-    const min = Number(el.dataset.fitMin) || 140;
+    const floor = Number(el.dataset.fitMin) || 0;
 
     const fit = () => {
       el.style.zoom = '';
-      el.style.removeProperty('--fit-h');
       if (!body.clientHeight) return;
       if (el.hasAttribute('data-fit-wide') && !wide.matches) return;
-      const tall = shrink ? el.querySelector<HTMLElement>(shrink) : null;
-      if (tall) {
-        const [avail, need] = measure();
-        const h = tall.getBoundingClientRect().height;
-        if (need > avail) el.style.setProperty('--fit-h', `${Math.max(min, h - (need - avail))}px`);
-      }
       // Text rewraps as it shrinks, so settle in a few steps; each step only shrinks.
       for (let i = 0; i < 8; i++) {
         const [avail, need] = measure();
         if (need <= avail) break;
-        el.style.zoom = String((parseFloat(el.style.zoom) || 1) * (avail / need) * 0.98);
+        const z = (parseFloat(el.style.zoom) || 1) * (avail / need) * 0.98;
+        el.style.zoom = String(Math.max(floor, z));
+        if (z <= floor) break;
       }
     };
 

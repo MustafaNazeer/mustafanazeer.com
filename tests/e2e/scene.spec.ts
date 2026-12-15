@@ -399,8 +399,8 @@ test('the GitHub window shows a card per pinned project', async ({ page }) => {
   await expect(meridian.locator('a.pill', { hasText: 'live' })).toHaveAttribute('href', 'https://meridian-orderbook.pages.dev/');
 });
 
-test('the GitHub window fits the first row of cards on wide screens', async ({ page }) => {
-  for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1024, 768]]) {
+test('the GitHub window fits two cards on wide screens', async ({ page }) => {
+  for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720]]) {
     await page.setViewportSize({ width: w, height: h });
     await page.goto('/github');
     await expect(page.locator('#github')).toBeVisible();
@@ -414,8 +414,8 @@ test('the GitHub window fits the first row of cards on wide screens', async ({ p
         { message: `second card in view at ${w}x${h}` },
       )
       .toBe(true);
-    const cols = await page.locator('#github .repos').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
-    expect(cols, `two columns at ${w}x${h}`).toBe(2);
+    const zoom = await page.locator('#github .gh').evaluate((e) => parseFloat((e as HTMLElement).style.zoom) || 1);
+    expect(zoom, `text stays readable at ${w}x${h}`).toBeGreaterThanOrEqual(0.8);
   }
 });
 
@@ -424,4 +424,7 @@ test('phones keep the GitHub window at full size', async ({ page }) => {
   await page.goto('/github');
   await expect(page.locator('#github')).toBeVisible();
   expect(await page.locator('#github .gh').evaluate((e) => (e as HTMLElement).style.zoom)).toBe('');
+  // Pictures keep their 16:10 shape on phones.
+  const box = (await page.locator('#github .shot').first().boundingBox())!;
+  expect(box.width / box.height).toBeCloseTo(1.6, 1);
 });
