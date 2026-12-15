@@ -383,6 +383,13 @@ test('the GitHub window shows a card per pinned project', async ({ page }) => {
     expect(await card.locator('a.pill', { hasText: 'code' }).count()).toBe(1);
   }
   await expect(page.locator('#github .langs')).toHaveCount(0);
+  await expect(page.locator('#github')).not.toContainText(/\bstars?\b/);
+  // The profile button sits above the project cards.
+  const [btn, first] = await Promise.all([
+    page.locator('#github a.pill', { hasText: 'Open GitHub profile' }).boundingBox(),
+    cards.first().boundingBox(),
+  ]);
+  expect(btn!.y).toBeLessThan(first!.y);
   const meridian = cards.filter({ hasText: 'Meridian' });
   await expect(meridian.locator('.badges li', { hasText: 'C++' })).toHaveCount(1);
   await expect(meridian.locator('a.pill', { hasText: 'live' })).toHaveAttribute('href', 'https://meridian-orderbook.pages.dev/');

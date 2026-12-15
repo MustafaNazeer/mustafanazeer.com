@@ -16,7 +16,6 @@ const repos = data?.pinned.length
       description: c.tagline,
       url: `${profile.contact.github.replace(/\/+$/, '')}/${name}`,
       language: null,
-      stars: null as number | null,
     }));
 
 const cards = repos.map((r) => {
@@ -34,6 +33,9 @@ const cards = repos.map((r) => {
 <Window id="github">
   <h2 id="github-title">GitHub</h2>
   <p class="sub">Pinned projects, with the tech each one is built on.</p>
+  <p class="profile">
+    <a class="pill filled" href={profile.contact.github} target="_blank" rel="noopener">Open GitHub profile</a>
+  </p>
   {data && (
     <div class="activity">
       <h3>{data.total} contributions in the last year</h3>
@@ -64,7 +66,6 @@ const cards = repos.map((r) => {
         <div class="info">
           <h3>
             <a href={c.url} target="_blank" rel="noopener">{c.title}</a>
-            {c.stars !== null && c.stars > 0 && <span class="stars">{c.stars} {c.stars === 1 ? 'star' : 'stars'}</span>}
           </h3>
           {c.description && <p class="desc">{c.description}</p>}
           {c.badges.length > 0 ? (
@@ -88,14 +89,14 @@ const cards = repos.map((r) => {
     ))}
   </ul>
 
-  <p>
-    <a class="pill filled" href={profile.contact.github} target="_blank" rel="noopener">Open GitHub profile</a>
-  </p>
 </Window>
 
 <style>
   .sub {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+  }
+  .profile {
+    margin: 0 0 20px;
   }
   .repos {
     list-style: none;
@@ -172,10 +173,6 @@ const cards = repos.map((r) => {
     flex: 1;
   }
   .info h3 {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
     margin: 0;
     font: 400 24px / 1.1 var(--font-serif);
   }
@@ -186,11 +183,6 @@ const cards = repos.map((r) => {
   .info h3 a:hover,
   .info h3 a:focus-visible {
     text-decoration: underline;
-  }
-  .stars {
-    font: 500 12px var(--font-mono);
-    color: #5b5446;
-    white-space: nowrap;
   }
   .desc {
     margin: 0;

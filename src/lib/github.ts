@@ -1,7 +1,7 @@
 export type GithubData = {
   weeks: { date: string; count: number }[][];
   total: number;
-  pinned: { name: string; description: string; url: string; language: string | null; stars: number }[];
+  pinned: { name: string; description: string; url: string; language: string | null }[];
 };
 
 export function parseGithub(raw: unknown): GithubData {
@@ -18,14 +18,13 @@ export function parseGithub(raw: unknown): GithubData {
       description: (n.description ?? '') as string,
       url: n.url as string,
       language: (n.primaryLanguage?.name ?? null) as string | null,
-      stars: (n.stargazerCount ?? 0) as number,
     }));
   return { weeks, total: cal.totalContributions, pinned };
 }
 
 const query = (login: string) => `{ user(login: ${JSON.stringify(login)}) {
   contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } }
-  pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { name description url stargazerCount primaryLanguage { name } } } }
+  pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { name description url primaryLanguage { name } } } }
 } }`;
 
 export async function loadGithub(login: string, token: string | undefined): Promise<GithubData | null> {
