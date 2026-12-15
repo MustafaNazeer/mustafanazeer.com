@@ -31,11 +31,14 @@ const cards = repos.map((r) => {
 ---
 
 <Window id="github">
-  <h2 id="github-title">GitHub</h2>
-  <p class="sub">Pinned projects, with the tech each one is built on.</p>
-  <p class="profile">
+  <div class="gh" data-fit data-fit-wide data-fit-until=".repo:nth-child(2)" data-fit-shrink=".shot" data-fit-min="230">
+  <div class="head">
+    <div>
+      <h2 id="github-title">GitHub</h2>
+      <p class="sub">Pinned projects, with the tech each one is built on.</p>
+    </div>
     <a class="pill filled" href={profile.contact.github} target="_blank" rel="noopener">Open GitHub profile</a>
-  </p>
+  </div>
   {data && (
     <div class="activity">
       <h3>{data.total} contributions in the last year</h3>
@@ -88,15 +91,23 @@ const cards = repos.map((r) => {
       </li>
     ))}
   </ul>
-
+  </div>
 </Window>
 
 <style>
-  .sub {
-    margin-bottom: 12px;
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 18px;
   }
-  .profile {
-    margin: 0 0 20px;
+  .head h2 {
+    margin-bottom: 4px;
+  }
+  .sub {
+    margin: 0;
   }
   .repos {
     list-style: none;
@@ -117,6 +128,8 @@ const cards = repos.map((r) => {
   .shot {
     display: block;
     aspect-ratio: 16 / 10;
+    /* Set by the fit script on wide screens so the first row of cards fits the window. */
+    height: var(--fit-h, auto);
     overflow: hidden;
     background: var(--window-ink);
     border-bottom: 1px solid rgba(26, 31, 51, 0.22);
@@ -126,6 +139,7 @@ const cards = repos.map((r) => {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top;
     transition: transform 0.4s ease;
   }
   .repo:hover .shot img {
@@ -200,7 +214,7 @@ const cards = repos.map((r) => {
   }
   .activity :global(.graph) {
     display: block;
-    height: 64px;
+    height: 96px;
     width: auto;
     max-width: 100%;
   }

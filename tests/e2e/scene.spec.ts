@@ -398,3 +398,30 @@ test('the GitHub window shows a card per pinned project', async ({ page }) => {
   await expect(meridian.locator('.badges li', { hasText: 'C++' })).toHaveCount(1);
   await expect(meridian.locator('a.pill', { hasText: 'live' })).toHaveAttribute('href', 'https://meridian-orderbook.pages.dev/');
 });
+
+test('the GitHub window fits the first row of cards on wide screens', async ({ page }) => {
+  for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1024, 768]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/github');
+    await expect(page.locator('#github')).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const body = document.querySelector('#github .body')!;
+          const second = document.querySelector('#github .repo:nth-child(2)')!;
+          return second.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + 1;
+        }),
+        { message: `second card in view at ${w}x${h}` },
+      )
+      .toBe(true);
+    const cols = await page.locator('#github .repos').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    expect(cols, `two columns at ${w}x${h}`).toBe(2);
+  }
+});
+
+test('phones keep the GitHub window at full size', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/github');
+  await expect(page.locator('#github')).toBeVisible();
+  expect(await page.locator('#github .gh').evaluate((e) => (e as HTMLElement).style.zoom)).toBe('');
+});
