@@ -49,7 +49,7 @@ export const projects: Project[] = [
     name: 'AnabolicAI',
     blurb: 'iPhone first strength progress tracker, installable as a PWA.',
     tags: ['Next.js', 'Supabase', 'PWA'],
-    live: 'https://onyx-kappa-five.vercel.app',
+    live: 'https://anabolicai.app',
     repo: GH + 'AnabolicAI',
   },
   {

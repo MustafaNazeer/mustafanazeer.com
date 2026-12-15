@@ -19,6 +19,8 @@ npm run e2e
 
 Copy the new PDF over `public/resume/Mustafa-Nazeer-Resume.pdf`, then run `npm run resume:preview` to redraw the preview image in the Resume window (it needs poppler and ImageMagick). The Skills window reads from `src/data/skills.ts`, which mirrors the resume's Skills section. Each skill also needs a line in `src/data/skill-icons.ts` naming its Simple Icons logo (or `null` for a generic code icon); the build stops with an error if one is missing.
 
+The GitHub window shows your pinned repos as cards. Each repo's logos, tagline and preview image are set in `src/data/repo-cards.ts`; logos for tech that is not a skill go in `EXTRA_ICONS` in `src/data/skill-icons.ts`. Live links come from `src/data/projects.ts`. To refresh the screenshots of the live sites, run `node scripts/project-shots.mjs` (it needs ImageMagick), which rewrites the images in `public/projects/`.
+
 ## Deploy
 
 The site is built with `npm run build` and deployed as a Cloudflare Worker: the `dist` folder is served as static assets, and `worker/` handles the contact form at `/api/contact`. The form needs the Worker secret `TURNSTILE_SECRET` and Cloudflare Email Routing with a verified destination address. A daily rebuild keeps the GitHub data fresh.

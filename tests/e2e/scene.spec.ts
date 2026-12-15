@@ -373,3 +373,17 @@ test('tall windows keep the full size picture', async ({ page }) => {
   await expect(page.locator('html')).not.toHaveClass(/\bfit\b/);
   expect(await page.locator('#stage').evaluate((e) => e.style.transform)).toContain('scale(1)');
 });
+
+test('the GitHub window shows a card per pinned project', async ({ page }) => {
+  await page.goto('/github');
+  const cards = page.locator('#github .repo');
+  expect(await cards.count()).toBeGreaterThanOrEqual(6);
+  for (const card of await cards.all()) {
+    expect(await card.locator('.shot img, .shot .cover').count()).toBe(1);
+    expect(await card.locator('a.pill', { hasText: 'code' }).count()).toBe(1);
+  }
+  await expect(page.locator('#github .langs')).toHaveCount(0);
+  const meridian = cards.filter({ hasText: 'Meridian' });
+  await expect(meridian.locator('.badges li', { hasText: 'C++' })).toHaveCount(1);
+  await expect(meridian.locator('a.pill', { hasText: 'live' })).toHaveAttribute('href', 'https://meridian-orderbook.pages.dev/');
+});

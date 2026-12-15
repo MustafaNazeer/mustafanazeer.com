@@ -1,5 +1,5 @@
 import * as simpleIcons from 'simple-icons';
-import { SKILL_ICONS } from '../data/skill-icons';
+import { SKILL_ICONS, EXTRA_ICONS } from '../data/skill-icons';
 
 export type Badge = { name: string; path: string; bg: string; fg: string };
 
@@ -28,10 +28,11 @@ export function inkFor(bg: string): string {
   return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? '#000000' : '#ffffff';
 }
 
-/** README style badge for a skill: its logo on its brand color. */
+/** README style badge for a skill or project tech: its logo on its brand color. */
 export function badge(name: string): Badge {
-  if (!(name in SKILL_ICONS)) throw new Error(`No icon entry for skill "${name}"`);
-  const title = SKILL_ICONS[name];
+  const icons = name in SKILL_ICONS ? SKILL_ICONS : EXTRA_ICONS;
+  if (!(name in icons)) throw new Error(`No icon entry for skill "${name}"`);
+  const title = icons[name];
   if (title === null) return { name, path: CODE_PATH, bg: CODE_BG, fg: '#ffffff' };
   const icon = byTitle.get(title);
   if (!icon) throw new Error(`Simple Icons has no "${title}" (for skill "${name}")`);

@@ -52,3 +52,12 @@ export const SKILL_ICONS: Record<string, string | null> = {
   'Cloudflare Pages': 'Cloudflare Pages',
   'Fly.io': 'Fly.io',
 };
+
+/** Logos for tech that appears on project cards but is not listed under Skills. */
+export const EXTRA_ICONS: Record<string, string | null> = {
+  MediaPipe: 'MediaPipe',
+  'Raspberry Pi': 'Raspberry Pi',
+  NumPy: 'NumPy',
+  SciPy: 'SciPy',
+  Matplotlib: null,
+};

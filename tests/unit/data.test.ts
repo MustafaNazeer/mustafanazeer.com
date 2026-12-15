@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { REPO_CARDS, liveFor } from '../../src/data/repo-cards';
 import { describe, it, expect } from 'vitest';
 import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
@@ -52,7 +54,7 @@ describe('projects', () => {
       Meridian: 'https://meridian-orderbook.pages.dev/',
       Vega: 'https://vega-2rd.pages.dev/',
       AdrenalineAI: 'https://adrenalineai.streamlit.app/',
-      AnabolicAI: 'https://onyx-kappa-five.vercel.app',
+      AnabolicAI: 'https://anabolicai.app',
     });
   });
 });
@@ -183,5 +185,20 @@ describe('experiences fill', () => {
     expect(isScreenPixel(12, 16, 38)).toBe(false); // hair
     expect(isScreenPixel(196, 128, 88)).toBe(false); // skin
     expect(isScreenPixel(236, 241, 250)).toBe(false); // white shirt
+  });
+});
+
+describe('repo cards', () => {
+  it('every tech has a badge and every image exists', () => {
+    for (const [name, c] of Object.entries(REPO_CARDS)) {
+      expect(c.tech.length, name).toBeGreaterThan(0);
+      for (const t of c.tech) expect(() => badge(t)).not.toThrow();
+      if (c.image) expect(existsSync(`public/projects/${c.image}.webp`), name).toBe(true);
+    }
+  });
+
+  it('live links come from the Portfolio data', () => {
+    expect(liveFor('https://github.com/MustafaNazeer/AnabolicAI')).toBe('https://anabolicai.app');
+    expect(liveFor('https://github.com/MustafaNazeer/SafeEyes')).toBeUndefined();
   });
 });
