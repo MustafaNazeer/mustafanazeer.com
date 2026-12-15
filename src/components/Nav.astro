@@ -62,6 +62,17 @@ import { SECTIONS } from '../data/sections';
     background: rgba(11, 16, 32, 0.85);
     backdrop-filter: blur(8px);
   }
+  /* On the home view the bar is clear, so its empty parts let clicks through to the
+     screens behind it; the links and button still take them. */
+  @media (min-width: 701px) {
+    html:not(.zoomed) nav {
+      pointer-events: none;
+    }
+    nav a,
+    nav button {
+      pointer-events: auto;
+    }
+  }
 
   @media (max-width: 700px) {
     nav {

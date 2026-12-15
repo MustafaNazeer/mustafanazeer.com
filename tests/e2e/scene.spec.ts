@@ -326,3 +326,21 @@ for (const motion of ['reduce', 'no-preference'] as const) {
     expect(await alpha(1380, 600)).toBe(0); // head
   });
 }
+
+test.describe('short wide window', () => {
+  test.use({ viewport: { width: 1366, height: 657 } });
+  test('the top of the floating windows is clickable under the clear nav bar', async ({ page }) => {
+    await page.goto('/');
+    const at = (x: number, y: number) =>
+      page.evaluate(([x, y]) => {
+        const img = document.querySelector('#stage img')!.getBoundingClientRect();
+        const el = document.elementFromPoint(img.left + (x / 2752) * img.width, img.top + (y / 1536) * img.height);
+        return el?.closest('a.hot')?.getAttribute('data-section') ?? el?.tagName ?? null;
+      }, [x, y]);
+    expect(await at(530, 200)).toBe('contact'); // back terminal, under the nav bar
+    expect(await at(1900, 190)).toBe('resume'); // back Resume window, under the nav bar
+    // The nav links still work.
+    await page.getByRole('link', { name: 'Skills', exact: true }).click();
+    await expect(page).toHaveURL(/\/skills$/);
+  });
+});
