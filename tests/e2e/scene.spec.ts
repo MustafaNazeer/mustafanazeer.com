@@ -419,6 +419,25 @@ test('the GitHub window fits two cards on wide screens', async ({ page }) => {
   }
 });
 
+test('the Contact window shows the whole form without scrolling on wide screens', async ({ page }) => {
+  for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/contact');
+    await expect(page.locator('#contact')).toBeVisible();
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const body = document.querySelector('#contact .body')!;
+            const send = document.querySelector('#contact-form button[type=submit]')!;
+            return send.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + 1;
+          }),
+        { message: `Send button in view at ${w}x${h}` },
+      )
+      .toBe(true);
+  }
+});
+
 test('phones keep the GitHub window at full size', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/github');

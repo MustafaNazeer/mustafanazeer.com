@@ -7,6 +7,7 @@ const c = profile.contact;
 
 <Window id="contact">
   <h2 id="contact-title">Contact</h2>
+  <div class="contact-grid">
   <ul class="contact-list">
     <li>
       <span class="k">Email</span>
@@ -44,9 +45,25 @@ const c = profile.contact;
       <p class="status" role="status" aria-live="polite"></p>
     </div>
   </form>
+  </div>
 </Window>
 
 <style is:global>
+  /* Wide screens: details on the left, the message form on the right, so both fit at once. */
+  .win .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 44px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .win .contact-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .win .contact-form {
+      margin-top: 28px;
+    }
+  }
   .win .contact-list {
     list-style: none;
     margin: 18px 0 0;
@@ -71,16 +88,14 @@ const c = profile.contact;
     overflow-wrap: anywhere;
   }
   .win .contact-form {
-    margin-top: 28px;
+    margin-top: 18px;
     display: grid;
-    gap: 14px;
+    gap: 12px;
   }
   .win .contact-form h3 {
     margin: 0;
-    font: 500 13px var(--font-mono);
-    color: #5b5446;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font: 400 28px / 1.1 var(--font-serif);
+    color: var(--window-ink);
   }
   .win .contact-form label {
     display: grid;
