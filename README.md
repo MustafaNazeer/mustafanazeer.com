@@ -24,3 +24,5 @@ The GitHub window shows your pinned repos as cards. Each repo's logos, tagline a
 ## Deploy
 
 The site is built with `npm run build` and deployed as a Cloudflare Worker: the `dist` folder is served as static assets, and `worker/` handles the contact form at `/api/contact`. The form needs the Worker secret `TURNSTILE_SECRET` and Cloudflare Email Routing with a verified destination address. A daily rebuild keeps the GitHub data fresh.
+
+Every push to `main` deploys through Cloudflare Workers Builds: build command `npm run build`, deploy command `npm run deploy`. That runs `scripts/deploy.mjs`, which deploys in two steps so a visitor never gets a page whose CSS or script is missing while the new version spreads across Cloudflare: first the live pages with both the old and the new build files, then, once the new files answer, the new pages with the old files still kept. If the live site cannot be read, it does one ordinary deploy and says so in the build log. To check it without uploading anything, run `npm run build && npm run deploy -- --dry-run`.

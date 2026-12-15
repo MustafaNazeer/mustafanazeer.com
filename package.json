@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview --port 4321",
+    "deploy": "node scripts/deploy.mjs",
     "test": "vitest run",
     "e2e": "playwright test",
     "resume:preview": "python3 scripts/resume-preview.py"
