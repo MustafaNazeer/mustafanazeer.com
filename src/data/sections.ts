@@ -29,6 +29,8 @@ export const IMAGE_H = 1536;
 export const IMAGE_ASPECT = IMAGE_W / IMAGE_H;
 /** Top of the highest floating windows, as a fraction of the image height. */
 export const ART_TOP = 149 / IMAGE_H;
+/** How much of the image bottom (desk drawers, chair base) may run below the screen. */
+export const BOTTOM_CROP = 0.08;
 
 const pct = (v: number, of: number) => Math.round((v / of) * 10000) / 100;
 const rectOf = (x0: number, y0: number, x1: number, y1: number): Point[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];

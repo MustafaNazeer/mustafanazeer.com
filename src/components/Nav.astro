@@ -6,7 +6,6 @@ import { SECTIONS } from '../data/sections';
   <a class="mark" href="/">mustafa@nazeer:~$</a>
   <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <ul id="menu">
-    <li><a href="/">Home</a></li>
     {SECTIONS.map((s) => <li><a href={`/${s.id}`} data-section={s.id}>{s.label}</a></li>)}
   </ul>
 </nav>

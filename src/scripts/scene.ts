@@ -1,4 +1,4 @@
-import { SECTIONS, IMAGE_ASPECT, ART_TOP, type SectionId } from '../data/sections';
+import { SECTIONS, IMAGE_ASPECT, ART_TOP, BOTTOM_CROP, type SectionId } from '../data/sections';
 import {
   stageSize,
   homeTransform,
@@ -59,14 +59,14 @@ export function initScene(): void {
   /** How far down the art must start so the nav menu does not cover it. */
   function navClear(): number {
     const r = document.querySelector('nav ul')?.getBoundingClientRect();
-    return r && r.height ? r.bottom + 14 : 0;
+    return r && r.height ? r.bottom + 10 : 0;
   }
 
   function stageFor(id: SectionId | null): { t: Transform | null; screenBox: Box | null } {
     if (portrait()) return { t: null, screenBox: null };
     const v = viewport();
     const size = stageSize(v, IMAGE_ASPECT);
-    if (!id) return { t: homeTransform(v, size, navClear(), ART_TOP), screenBox: null };
+    if (!id) return { t: homeTransform(v, size, navClear(), ART_TOP, BOTTOM_CROP), screenBox: null };
     return zoomTransform(byId.get(id)!.screen, v, size);
   }
 

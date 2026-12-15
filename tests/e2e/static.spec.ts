@@ -60,7 +60,7 @@ test('nav order', async ({ page }) => {
   await page.goto('/');
   const texts = await page.locator('nav a').allInnerTexts();
   expect(texts.map((t) => t.trim()).filter((t) => !t.includes('@'))).toEqual([
-    'Home', 'About', 'GitHub', 'Portfolio', 'Contact', 'Experiences', 'Resume', 'Skills',
+    'About', 'GitHub', 'Portfolio', 'Contact', 'Experiences', 'Resume', 'Skills',
   ]);
 });
 

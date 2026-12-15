@@ -47,6 +47,16 @@ describe('homeTransform', () => {
     expect(t.ty + stage.h * t.k).toBeCloseTo(657, 6);
     expect(t.tx + (stage.w * t.k) / 2).toBeCloseTo(683, 6);
   });
+
+  it('with a bottom crop, zooms out less and lets that much run below the screen', () => {
+    const v = { w: 1366, h: 657 };
+    const stage = stageSize(v, IMAGE_ASPECT);
+    const top = 149 / 1536;
+    const t = homeTransform(v, stage, 75, top, 0.08);
+    expect(t.k).toBeGreaterThan(homeTransform(v, stage, 75, top).k);
+    expect(t.ty + top * stage.h * t.k).toBeCloseTo(75, 6);
+    expect(t.ty + stage.h * t.k - 657).toBeCloseTo(0.08 * stage.h * t.k, 6);
+  });
 });
 
 describe('zoomTransform', () => {

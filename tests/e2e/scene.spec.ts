@@ -139,10 +139,10 @@ test.describe('desktop', () => {
     await expect.poll(() => visibleWindowIds(page), { timeout: 100 }).toEqual(['portfolio']);
   });
 
-  test('home link closes', async ({ page }) => {
+  test('the mark link closes and goes home', async ({ page }) => {
     await page.goto('/about');
     await expect(page.locator('#about')).toBeVisible();
-    await page.click('#menu a[href="/"]');
+    await page.click('nav a.mark');
     await expect.poll(() => visibleWindowIds(page)).toEqual([]);
     await expect(page).toHaveURL(/\/$/);
   });
