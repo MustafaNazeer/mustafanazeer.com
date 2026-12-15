@@ -7,8 +7,9 @@ const c = profile.contact;
 
 <Window id="contact">
   <div class="contact-fit" data-fit data-fit-min="0.6">
-  <h2 id="contact-title">Contact</h2>
   <div class="contact-grid">
+  <h2 id="contact-title">Contact</h2>
+  <h3 class="form-title" id="contact-form-title">Send me a message</h3>
   <ul class="contact-list">
     <li>
       <span class="k">Email</span>
@@ -34,8 +35,7 @@ const c = profile.contact;
     </li>
   </ul>
 
-  <form class="contact-form" id="contact-form" data-sitekey={TURNSTILE_SITE_KEY} novalidate>
-    <h3>Send me a message</h3>
+  <form class="contact-form" id="contact-form" aria-labelledby="contact-form-title" data-sitekey={TURNSTILE_SITE_KEY} novalidate>
     <label>Name <input name="name" autocomplete="name" maxlength="100" required /></label>
     <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
     <label>Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
@@ -52,18 +52,44 @@ const c = profile.contact;
 
 <style is:global>
   /* Wide screens: details on the left, the message form on the right, so both fit at once. */
+  /* Wide: the two titles share the top row, details and form sit under them. */
   .win .contact-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'title form-title'
+      'list form';
     gap: 0 44px;
     align-items: start;
+  }
+  .win .contact-grid > h2 {
+    grid-area: title;
+    align-self: last baseline;
+  }
+  .win .contact-grid > .form-title {
+    grid-area: form-title;
+    align-self: last baseline;
+    margin: 0 0 6px;
+    font: 400 38px / 1 var(--font-serif);
+    color: var(--window-ink);
+  }
+  .win .contact-list {
+    grid-area: list;
+  }
+  .win .contact-form {
+    grid-area: form;
   }
   @media (max-width: 860px) {
     .win .contact-grid {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'title' 'list' 'form-title' 'form';
+    }
+    .win .contact-grid > .form-title {
+      margin-top: 28px;
+      font-size: 30px;
     }
     .win .contact-form {
-      margin-top: 28px;
+      margin-top: 14px;
     }
   }
   .win .contact-list {
@@ -92,28 +118,23 @@ const c = profile.contact;
   .win .contact-form {
     margin-top: 18px;
     display: grid;
-    gap: 12px;
-  }
-  .win .contact-form h3 {
-    margin: 0;
-    font: 400 28px / 1.1 var(--font-serif);
-    color: var(--window-ink);
+    gap: 16px;
   }
   .win .contact-form label {
     display: grid;
-    gap: 6px;
-    font: 500 13px var(--font-mono);
+    gap: 7px;
+    font: 500 15px var(--font-mono);
     color: #5b5446;
   }
   .win .contact-form input,
   .win .contact-form textarea {
-    font: 16px/1.5 inherit;
+    font: 17px/1.5 inherit;
     font-family: inherit;
     color: var(--window-ink);
     background: rgba(255, 255, 255, 0.55);
     border: 1px solid #d6bf95;
-    border-radius: 8px;
-    padding: 10px 12px;
+    border-radius: 10px;
+    padding: 12px 14px;
     resize: vertical;
   }
   .win .contact-form input:focus-visible,
@@ -142,6 +163,11 @@ const c = profile.contact;
     color: #9b2c1f;
   }
   /* Without scripting the form cannot pass the spam check, so the email above is the way in. */
+  .win .contact-form .pill.filled {
+    font-size: 15px;
+    padding: 11px 28px;
+  }
+  html:not(.js) .win .form-title,
   html:not(.js) .win .contact-form {
     display: none;
   }
