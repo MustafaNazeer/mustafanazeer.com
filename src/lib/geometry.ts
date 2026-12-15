@@ -59,12 +59,21 @@ export function zoomTransform(
 }
 
 /** Window placement: full viewport on phones, otherwise a centered window. */
-export function windowBox(viewport: Size): Box {
+/** The largest size a window grows to on a big screen. */
+const WINDOW_MAX: Size = { w: 1040, h: 680 };
+/** Windows allowed to grow larger, because their content needs the room. */
+const WINDOW_MAX_FOR: Record<string, Size> = {
+  // Project cards: two at a readable size need more than the standard window.
+  github: { w: 1200, h: 900 },
+};
+
+export function windowBox(viewport: Size, id?: string): Box {
   if (viewport.w <= 700) {
     return { left: 0, top: 0, width: viewport.w, height: viewport.h };
   }
-  const width = Math.min(viewport.w - 32, 1040);
-  const height = Math.min(viewport.h - 120, 680);
+  const max = (id && WINDOW_MAX_FOR[id]) || WINDOW_MAX;
+  const width = Math.min(viewport.w - 32, max.w);
+  const height = Math.min(viewport.h - 120, max.h);
   return {
     left: (viewport.w - width) / 2,
     top: Math.max(80, (viewport.h - height) / 2),

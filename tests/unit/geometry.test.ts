@@ -128,6 +128,12 @@ describe('windowBox', () => {
     });
   });
 
+  it('the GitHub window may grow larger on big screens', () => {
+    expect(windowBox({ w: 1440, h: 900 }, 'github')).toEqual({ left: 120, top: 80, width: 1200, height: 780 });
+    expect(windowBox({ w: 1920, h: 1080 }, 'github')).toEqual({ left: 360, top: 90, width: 1200, height: 900 });
+    expect(windowBox({ w: 1440, h: 900 }, 'about')).toEqual(windowBox({ w: 1440, h: 900 }));
+  });
+
   it('window short viewport', () => {
     const b = windowBox({ w: 1440, h: 500 });
     expect(b.height).toBe(380);

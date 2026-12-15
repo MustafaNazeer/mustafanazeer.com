@@ -110,7 +110,7 @@ export function initScene(): void {
     el.classList.add('opening', 'open');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
-    setRect(el, windowBox(viewport()));
+    setRect(el, windowBox(viewport(), el.id));
     const body = el.querySelector<HTMLElement>('.body')!;
     body.tabIndex = body.scrollHeight > body.clientHeight ? 0 : -1;
     el.querySelector<HTMLElement>('.back')!.focus({ preventScroll: true });
@@ -205,7 +205,7 @@ export function initScene(): void {
   function onResize() {
     instantly(() => {
       setStage(stageFor(current).t);
-      if (current && win(current).classList.contains('open')) setRect(win(current), windowBox(viewport()));
+      if (current && win(current).classList.contains('open')) setRect(win(current), windowBox(viewport(), current));
       syncChrome();
     });
   }
