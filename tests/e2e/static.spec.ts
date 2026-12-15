@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { SECTIONS } from '../../src/data/sections';
 import { projects } from '../../src/data/projects';
 import { profile } from '../../src/data/profile';

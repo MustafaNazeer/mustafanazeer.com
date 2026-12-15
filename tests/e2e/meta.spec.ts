@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { profile } from '../../src/data/profile';
 
 const SITE = 'https://mustafanazeer.com';

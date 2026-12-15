@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './fixtures';
 
 /** Stands in for the Turnstile script so the test runs offline and always gets a token. */
 async function fakeTurnstile(page: Page) {
