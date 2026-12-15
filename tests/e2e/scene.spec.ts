@@ -344,3 +344,18 @@ test.describe('short wide window', () => {
     await expect(page).toHaveURL(/\/skills$/);
   });
 });
+
+test('the menu box fits on narrow windows', async ({ page }) => {
+  for (const w of [701, 740, 781, 820, 900, 960, 1024]) {
+    await page.setViewportSize({ width: w, height: 700 });
+    await page.goto('/');
+    const [right, height, markRight, left] = await page.evaluate(() => {
+      const u = document.querySelector('nav ul')!.getBoundingClientRect();
+      const m = document.querySelector('nav .mark')!.getBoundingClientRect();
+      return [u.right, u.height, m.right, u.left];
+    });
+    expect(right, `menu right edge at ${w}`).toBeLessThanOrEqual(w);
+    expect(left, `menu clears the mark at ${w}`).toBeGreaterThan(markRight);
+    expect(height, `menu on one line at ${w}`).toBeLessThan(45);
+  }
+});
