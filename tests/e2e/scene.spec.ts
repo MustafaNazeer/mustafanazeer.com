@@ -329,7 +329,7 @@ for (const motion of ['reduce', 'no-preference'] as const) {
 
 test.describe('short wide window', () => {
   test.use({ viewport: { width: 1366, height: 657 } });
-  test('the top of the floating windows is clickable under the clear nav bar', async ({ page }) => {
+  test('the picture zooms out so the menu does not cover the floating windows', async ({ page }) => {
     await page.goto('/');
     const at = (x: number, y: number) =>
       page.evaluate(([x, y]) => {
@@ -337,6 +337,13 @@ test.describe('short wide window', () => {
         const el = document.elementFromPoint(img.left + (x / 2752) * img.width, img.top + (y / 1536) * img.height);
         return el?.closest('a.hot')?.getAttribute('data-section') ?? el?.tagName ?? null;
       }, [x, y]);
+    // The picture zooms out so the floating windows start below the menu.
+    const [artTop, navBottom] = await page.evaluate(() => {
+      const img = document.querySelector('#stage img')!.getBoundingClientRect();
+      return [img.top + (149 / 1536) * img.height, document.querySelector('nav ul')!.getBoundingClientRect().bottom];
+    });
+    expect(artTop).toBeGreaterThan(navBottom);
+    await expect(page.locator('html')).toHaveClass(/\bfit\b/);
     expect(await at(530, 200)).toBe('contact'); // back terminal, under the nav bar
     expect(await at(1900, 190)).toBe('resume'); // back Resume window, under the nav bar
     // The nav links still work.
@@ -358,4 +365,11 @@ test('the menu box fits on narrow windows', async ({ page }) => {
     expect(left, `menu clears the mark at ${w}`).toBeGreaterThan(markRight);
     expect(height, `menu on one line at ${w}`).toBeLessThan(45);
   }
+});
+
+test('tall windows keep the full size picture', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveClass(/\bfit\b/);
+  expect(await page.locator('#stage').evaluate((e) => e.style.transform)).toContain('scale(1)');
 });

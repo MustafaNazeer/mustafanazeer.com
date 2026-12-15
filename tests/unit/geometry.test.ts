@@ -30,6 +30,23 @@ describe('homeTransform', () => {
     expect(t.ty).toBe(0);
     expect(t.k).toBe(1);
   });
+
+  it('keeps cover when the art already clears the nav', () => {
+    const v = { w: 1440, h: 900 };
+    const t = homeTransform(v, stageSize(v, IMAGE_ASPECT), 75, 149 / 1536);
+    expect(t).toEqual(homeTransform(v, stageSize(v, IMAGE_ASPECT)));
+  });
+
+  it('zooms out so the top of the art clears the nav, bottom aligned', () => {
+    const v = { w: 1366, h: 657 };
+    const stage = stageSize(v, IMAGE_ASPECT);
+    const top = 149 / 1536;
+    const t = homeTransform(v, stage, 75, top);
+    expect(t.k).toBeLessThan(1);
+    expect(t.ty + top * stage.h * t.k).toBeCloseTo(75, 6);
+    expect(t.ty + stage.h * t.k).toBeCloseTo(657, 6);
+    expect(t.tx + (stage.w * t.k) / 2).toBeCloseTo(683, 6);
+  });
 });
 
 describe('zoomTransform', () => {

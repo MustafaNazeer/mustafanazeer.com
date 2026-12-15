@@ -12,13 +12,17 @@ export function stageSize(viewport: Size, aspect: number): Size {
   };
 }
 
-/** Centers the stage in the viewport at scale 1. */
-export function homeTransform(viewport: Size, stage: Size): Transform {
-  return {
-    tx: (viewport.w - stage.w) / 2,
-    ty: (viewport.h - stage.h) / 2,
-    k: 1,
-  };
+/**
+ * Centers the stage in the viewport at scale 1. If that puts the top of the art (artTop,
+ * a fraction of the stage height) above `clear` pixels from the top, as on short wide
+ * windows where the nav would cover it, the stage zooms out instead: bottom aligned,
+ * centered across, with the top of the art at `clear`.
+ */
+export function homeTransform(viewport: Size, stage: Size, clear = 0, artTop = 0): Transform {
+  const cover = { tx: (viewport.w - stage.w) / 2, ty: (viewport.h - stage.h) / 2, k: 1 };
+  if (cover.ty + artTop * stage.h >= clear) return cover;
+  const k = Math.min(1, (viewport.h - clear) / ((1 - artTop) * stage.h));
+  return { tx: (viewport.w - stage.w * k) / 2, ty: viewport.h - stage.h * k, k };
 }
 
 /**

@@ -1,4 +1,4 @@
-import { SECTIONS, IMAGE_ASPECT, type SectionId } from '../data/sections';
+import { SECTIONS, IMAGE_ASPECT, ART_TOP, type SectionId } from '../data/sections';
 import {
   stageSize,
   homeTransform,
@@ -52,13 +52,21 @@ export function initScene(): void {
 
   function setStage(t: Transform | null) {
     stage.style.transform = t ? `translate(${t.tx}px, ${t.ty}px) scale(${t.k})` : '';
+    // Zoomed out at home: the stage no longer covers the hero, so its edges fade out.
+    root.classList.toggle('fit', !!t && t.k < 1 && current === null);
+  }
+
+  /** How far down the art must start so the nav menu does not cover it. */
+  function navClear(): number {
+    const r = document.querySelector('nav ul')?.getBoundingClientRect();
+    return r && r.height ? r.bottom + 14 : 0;
   }
 
   function stageFor(id: SectionId | null): { t: Transform | null; screenBox: Box | null } {
     if (portrait()) return { t: null, screenBox: null };
     const v = viewport();
     const size = stageSize(v, IMAGE_ASPECT);
-    if (!id) return { t: homeTransform(v, size), screenBox: null };
+    if (!id) return { t: homeTransform(v, size, navClear(), ART_TOP), screenBox: null };
     return zoomTransform(byId.get(id)!.screen, v, size);
   }
 

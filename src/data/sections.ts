@@ -27,6 +27,8 @@ export type Section = {
 export const IMAGE_W = 2752;
 export const IMAGE_H = 1536;
 export const IMAGE_ASPECT = IMAGE_W / IMAGE_H;
+/** Top of the highest floating windows, as a fraction of the image height. */
+export const ART_TOP = 149 / IMAGE_H;
 
 const pct = (v: number, of: number) => Math.round((v / of) * 10000) / 100;
 const rectOf = (x0: number, y0: number, x1: number, y1: number): Point[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];

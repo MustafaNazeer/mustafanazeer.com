@@ -59,6 +59,12 @@ import { SECTIONS, layer, localPoints, outlineBox } from '../data/sections';
     top: 50%;
     transform: translate(-50%, -50%);
   }
+  /* Zoomed out at home (short wide windows): fade the stage edges into the background. */
+  html.fit .stage {
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%);
+    mask-composite: intersect;
+  }
   /* With scripting, the stage sits at 0,0 and the script owns its transform (home or zoomed). */
   html.js .stage {
     left: 0;
