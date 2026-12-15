@@ -54,6 +54,17 @@ export function initContact(): void {
 
   form.addEventListener('focusin', () => void load());
 
+  // Closing the window clears any message under the form, so it is gone next time it opens.
+  const win = form.closest<HTMLElement>('.win');
+  if (win) {
+    let wasOpen = win.classList.contains('open');
+    new MutationObserver(() => {
+      const open = win.classList.contains('open');
+      if (wasOpen && !open) say('');
+      wasOpen = open;
+    }).observe(win, { attributes: true, attributeFilter: ['class'] });
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;

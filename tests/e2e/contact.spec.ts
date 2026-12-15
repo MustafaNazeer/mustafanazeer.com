@@ -63,3 +63,30 @@ test('form is hidden without scripting, the email stays', async ({ browser }) =>
   await expect(page.locator('#contact .email')).toBeVisible();
   await ctx.close();
 });
+
+test('closing the window clears the message under the form', async ({ page }) => {
+  await fakeTurnstile(page);
+  await page.route('**/api/contact', (route) => route.fulfill({ json: { ok: true } }));
+  await page.goto('/contact');
+  const form = page.locator('#contact-form');
+  const status = form.locator('.status');
+  const reopen = async () => {
+    await page.locator('#contact .back').click();
+    await expect(page.locator('#contact')).not.toHaveClass(/\bopen\b/);
+    await expect(status).toHaveText('');
+    await page.locator('nav a[href="/contact"]').click();
+    await expect(page.locator('#contact')).toHaveClass(/\bopen\b/);
+    await expect(status).toHaveText('');
+  };
+
+  await form.getByRole('button', { name: 'Send' }).click();
+  await expect(status).toHaveText(/fill in your name/);
+  await reopen();
+
+  await form.getByLabel('Name').fill('Ada');
+  await form.getByLabel('Email').fill('ada@example.com');
+  await form.getByLabel('Message').fill('Hello');
+  await form.getByRole('button', { name: 'Send' }).click();
+  await expect(status).toHaveText(/message was sent/);
+  await reopen();
+});
