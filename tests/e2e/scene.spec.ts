@@ -419,8 +419,8 @@ test('the GitHub window fits two cards on wide screens', async ({ page }) => {
   }
 });
 
-test('the Contact window shows the whole form without scrolling on wide screens', async ({ page }) => {
-  for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720]]) {
+test('the Contact window never scrolls, on any screen', async ({ page }) => {
+  for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720], [1536, 730], [1280, 620], [800, 900], [390, 844], [375, 667]]) {
     await page.setViewportSize({ width: w, height: h });
     await page.goto('/contact');
     await expect(page.locator('#contact')).toBeVisible();
@@ -430,9 +430,12 @@ test('the Contact window shows the whole form without scrolling on wide screens'
           page.evaluate(() => {
             const body = document.querySelector('#contact .body')!;
             const send = document.querySelector('#contact-form button[type=submit]')!;
-            return send.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + 1;
+            return (
+              body.scrollHeight <= body.clientHeight + 1 &&
+              send.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + 1
+            );
           }),
-        { message: `Send button in view at ${w}x${h}` },
+        { message: `no scrolling and Send button in view at ${w}x${h}` },
       )
       .toBe(true);
   }
