@@ -1,4 +1,6 @@
 export type Experience = {
+  /** Which heading it sits under, matching the resume: EXPERIENCE or LEADERSHIP & PROGRAMS. */
+  group: 'experience' | 'leadership';
   role: string;
   org: string;
   dates: string;
@@ -10,6 +12,7 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    group: 'experience',
     role: 'Full Stack Software Engineer Intern',
     org: 'Lawly',
     dates: 'Aug 2026 to present',
@@ -24,6 +27,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    group: 'experience',
     role: 'Undergraduate AI Researcher',
     org: 'University of Texas at Arlington',
     dates: 'Jun 2026 to present',
@@ -42,6 +46,7 @@ export const experiences: Experience[] = [
     },
   },
   {
+    group: 'leadership',
     role: 'Lead Systems Engineer',
     org: "NASA L'SPACE Mission Concept Academy",
     dates: 'May 2026 to Sep 2026',
@@ -53,6 +58,19 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    group: 'leadership',
+    role: 'Software Intern',
+    org: 'Red Canyon Engineering & Software',
+    dates: 'Jun 2026 to Aug 2026',
+    place: 'Remote',
+    stack: 'C, cFS, Git',
+    bullets: [
+      "Trained on NASA's open source core Flight System (cFS), the C framework behind flight software on NASA spaceflight missions",
+      'Analyzed cFE core services and 5 standard flight apps (Data Storage, File Manager, CFDP, Memory Manager, Stored Command) across a multi repository git submodule workflow',
+    ],
+  },
+  {
+    group: 'leadership',
     role: 'Research Officer',
     org: 'ACM at UT Arlington',
     dates: 'Feb 2026 to Mar 2026',

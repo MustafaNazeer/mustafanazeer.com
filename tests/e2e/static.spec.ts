@@ -40,6 +40,14 @@ test('the old GitHub address forwards to Portfolio', async ({ page }) => {
   await expect(page).toHaveURL(/\/portfolio$/);
 });
 
+test('experiences groups roles under the resume headings', async ({ page }) => {
+  await page.goto('/experiences');
+  const lead = page.locator('#experiences .exp-group').nth(1);
+  await expect(page.locator('#experiences .exp-heading')).toHaveText(['Experience', 'Leadership & Programs']);
+  await expect(lead.locator('.exp h4')).toHaveText(['Lead Systems Engineer', 'Software Intern', 'Research Officer']);
+  await expect(lead).toContainText('Red Canyon Engineering & Software');
+});
+
 test('research shows the write up and links to the simulation code', async ({ page }) => {
   await page.goto('/research');
   const w = page.locator('#research');

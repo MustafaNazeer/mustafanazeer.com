@@ -67,11 +67,14 @@ describe('experiences', () => {
       'Lawly',
       'University of Texas at Arlington',
       "NASA L'SPACE Mission Concept Academy",
+      'Red Canyon Engineering & Software',
       'ACM at UT Arlington',
     ]);
+    expect(experiences.map((e) => e.group)).toEqual(['experience', 'experience', 'leadership', 'leadership', 'leadership']);
+    expect(experiences[3]).toMatchObject({ role: 'Software Intern', dates: 'Jun 2026 to Aug 2026', stack: 'C, cFS, Git' });
     expect(experiences[0].dates).toBe('Aug 2026 to present');
     expect(experiences[1].link?.href).toBe('https://github.com/MustafaNazeer/Boids-Simulation-Research');
-    expect(experiences.map((e) => e.bullets.length)).toEqual([5, 5, 2, 2]);
+    expect(experiences.map((e) => e.bullets.length)).toEqual([5, 5, 2, 2, 2]);
   });
 });
 
