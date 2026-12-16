@@ -67,6 +67,8 @@ const WINDOW_MAX_FOR: Record<string, Size> = {
   portfolio: { w: 1200, h: 900 },
   // Long form reading: a wider column and more lines per screen.
   research: { w: 1200, h: 900 },
+  // The resume page: more height means a larger page before the Projects heading.
+  resume: { w: 1040, h: 900 },
 };
 
 export function windowBox(viewport: Size, id?: string): Box {
