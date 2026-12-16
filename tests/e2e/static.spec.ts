@@ -43,7 +43,7 @@ test('the old GitHub address forwards to Portfolio', async ({ page }) => {
 test('experiences groups roles under the resume headings', async ({ page }) => {
   await page.goto('/experiences');
   const lead = page.locator('#experiences .exp-group').nth(1);
-  await expect(page.locator('#experiences .exp-heading')).toHaveText(['Experience', 'Leadership & Programs']);
+  await expect(page.locator('#experiences .exp-heading')).toHaveText(['Leadership & Programs']);
   await expect(lead.locator('.exp h4')).toHaveText(['Lead Systems Engineer', 'Software Intern', 'Research Officer']);
   await expect(lead).toContainText('Red Canyon Engineering & Software');
 });

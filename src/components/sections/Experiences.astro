@@ -2,9 +2,9 @@
 import Window from '../Window.astro';
 import { experiences } from '../../data/experiences';
 
-// Same two headings as the resume.
+// The window title already heads the first group, so only the second gets its own heading.
 const GROUPS = [
-  { id: 'experience', label: 'Experience' },
+  { id: 'experience', label: null },
   { id: 'leadership', label: 'Leadership & Programs' },
 ] as const;
 ---
@@ -13,8 +13,8 @@ const GROUPS = [
   <h2 id="experiences-title">Experiences</h2>
   {
     GROUPS.map((g) => (
-      <section class="exp-group" aria-labelledby={`exp-${g.id}`}>
-        <h3 class="exp-heading" id={`exp-${g.id}`}>{g.label}</h3>
+      <section class="exp-group" aria-labelledby={g.label ? `exp-${g.id}` : 'experiences-title'}>
+        {g.label && <h3 class="exp-heading" id={`exp-${g.id}`}>{g.label}</h3>}
         {experiences
           .filter((e) => e.group === g.id)
           .map((e) => (
@@ -44,14 +44,12 @@ const GROUPS = [
     margin-top: 22px;
   }
   .win .exp-group + .exp-group {
-    margin-top: 30px;
+    margin-top: 40px;
   }
+  /* Same look as the window title. */
   .win .exp-heading {
-    margin: 0 0 10px;
-    font: 600 13px var(--font-mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #8a6a2f;
+    margin: 0 0 6px;
+    font: 400 clamp(34px, 4vw, 52px) / 1 var(--font-serif);
   }
   .win .exp h4 {
     margin: 0 0 4px;
