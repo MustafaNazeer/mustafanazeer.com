@@ -11,11 +11,13 @@ import { isScreenPixel } from '../../src/scripts/livefill';
 
 describe('profile', () => {
   it('about is verbatim', () => {
-    expect(profile.about).toHaveLength(3);
+    expect(profile.about).toHaveLength(2);
     expect(profile.about[0]).toBe(
-      "I'm a computer science student at the University of Texas at Arlington, graduating in May 2027, with interests in software engineering, artificial intelligence, and high performance systems.",
+      "I'm a computer science student at the University of Texas at Arlington, graduating in May 2027, and I'm from the DFW area. I like understanding how things work under the hood, and I spend most of my time on full-stack software engineering, machine learning research and performance critical systems.",
     );
-    expect(profile.about[1]).toContain('full-stack software engineering');
+    expect(profile.about[1]).toBe(
+      "What drives me is curiosity and a desire to keep improving, and that carries over outside of code. When I'm not building something, I'm usually at the gym lifting or traveling somewhere new.",
+    );
   });
 
   it('headline', () => {

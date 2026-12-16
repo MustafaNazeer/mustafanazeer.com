@@ -9,9 +9,8 @@ export const profile: Profile = {
   name: 'Mustafa Nazeer',
   intro: 'Full-Stack SWE Intern @ Lawly | Undergraduate AI Researcher @ UTA | Computer Science @ UT Arlington ’27',
   about: [
-    "I'm a computer science student at the University of Texas at Arlington, graduating in May 2027, with interests in software engineering, artificial intelligence, and high performance systems.",
-    "I enjoy solving challenging problems, understanding how things work under the hood, and engineering software that has a meaningful impact. My experience spans full-stack software engineering, machine learning research, and performance critical applications.",
-    "What drives me is curiosity and a desire to continuously improve. Whether I'm developing production software, experimenting with machine learning models, or optimizing an application, I approach my work with an emphasis on performance, reliability, and measurable results.",
+    "I'm a computer science student at the University of Texas at Arlington, graduating in May 2027, and I'm from the DFW area. I like understanding how things work under the hood, and I spend most of my time on full-stack software engineering, machine learning research and performance critical systems.",
+    "What drives me is curiosity and a desire to keep improving, and that carries over outside of code. When I'm not building something, I'm usually at the gym lifting or traveling somewhere new.",
   ],
   contact: {
     email: 'Mustafa.nazeer06@gmail.com',
