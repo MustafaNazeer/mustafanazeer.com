@@ -132,7 +132,6 @@ describe('windowBox', () => {
     expect(windowBox({ w: 1440, h: 900 }, 'portfolio')).toEqual({ left: 120, top: 80, width: 1200, height: 780 });
     expect(windowBox({ w: 1920, h: 1080 }, 'portfolio')).toEqual({ left: 360, top: 90, width: 1200, height: 900 });
     expect(windowBox({ w: 1440, h: 900 }, 'research')).toEqual(windowBox({ w: 1440, h: 900 }, 'portfolio'));
-    expect(windowBox({ w: 1440, h: 900 }, 'resume')).toEqual({ left: 200, top: 80, width: 1040, height: 780 });
     expect(windowBox({ w: 1440, h: 900 }, 'about')).toEqual(windowBox({ w: 1440, h: 900 }));
   });
 

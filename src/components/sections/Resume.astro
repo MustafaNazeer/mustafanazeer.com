@@ -13,8 +13,7 @@ const pdf = profile.contact.resume;
       <a class="pill filled" href={pdf} download="Mustafa-Nazeer-Resume.pdf">Download</a>
     </div>
   </div>
-  <!-- On wider screens the page shrinks just enough to show the PROJECTS heading without scrolling. -->
-  <a class="resume-page" href={pdf} target="_blank" rel="noopener" data-fit data-fit-width data-fit-wide data-fit-until=".projects-mark">
+  <a class="resume-page" href={pdf} target="_blank" rel="noopener">
     <img
       src="/resume/preview.webp"
       width="1700"
@@ -23,8 +22,6 @@ const pdf = profile.contact.resume;
       decoding="async"
       alt="Mustafa Nazeer's one page resume. Open the PDF for the full text."
     />
-    <!-- Just below the word PROJECTS, 44.2 percent down the page (from the PDF's text positions). -->
-    <span class="projects-mark" aria-hidden="true"></span>
   </a>
 </Window>
 
@@ -40,22 +37,20 @@ const pdf = profile.contact.resume;
     display: flex;
     gap: 10px;
   }
+  /* A little narrower than the window, so more of the page shows at once. */
   .win .resume-page {
-    position: relative;
     display: block;
-    margin-inline: auto;
-    margin-top: 12px;
+    width: 90%;
+    margin: 18px auto 0;
     border: 1px solid #e3cfa9;
     border-radius: 6px;
     overflow: hidden;
     background: #fff;
   }
-  .win .resume-page .projects-mark {
-    position: absolute;
-    left: 0;
-    top: 44.2%;
-    width: 1px;
-    height: 0;
+  @media (max-width: 700px) {
+    .win .resume-page {
+      width: 100%;
+    }
   }
   .win .resume-page img {
     display: block;
