@@ -13,7 +13,8 @@ const pdf = profile.contact.resume;
       <a class="pill filled" href={pdf} download="Mustafa-Nazeer-Resume.pdf">Download</a>
     </div>
   </div>
-  <a class="resume-page" href={pdf} target="_blank" rel="noopener">
+  <!-- On wider screens the page shrinks just enough to show the PROJECTS heading without scrolling. -->
+  <a class="resume-page" href={pdf} target="_blank" rel="noopener" data-fit data-fit-width data-fit-wide data-fit-until=".projects-mark">
     <img
       src="/resume/preview.webp"
       width="1700"
@@ -22,6 +23,8 @@ const pdf = profile.contact.resume;
       decoding="async"
       alt="Mustafa Nazeer's one page resume. Open the PDF for the full text."
     />
+    <!-- Just below the PROJECTS heading and its rule, 45.2 percent down the page (from the PDF's text positions). -->
+    <span class="projects-mark" aria-hidden="true"></span>
   </a>
 </Window>
 
@@ -38,12 +41,21 @@ const pdf = profile.contact.resume;
     gap: 10px;
   }
   .win .resume-page {
+    position: relative;
     display: block;
+    margin-inline: auto;
     margin-top: 18px;
     border: 1px solid #e3cfa9;
     border-radius: 6px;
     overflow: hidden;
     background: #fff;
+  }
+  .win .resume-page .projects-mark {
+    position: absolute;
+    left: 0;
+    top: 45.2%;
+    width: 1px;
+    height: 0;
   }
   .win .resume-page img {
     display: block;
