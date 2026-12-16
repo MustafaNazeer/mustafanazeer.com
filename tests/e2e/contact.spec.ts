@@ -90,3 +90,25 @@ test('closing the window clears the message under the form', async ({ page }) =>
   await expect(status).toHaveText(/message was sent/);
   await reopen();
 });
+
+test('an error clears once they start typing', async ({ page }) => {
+  await page.goto('/contact');
+  const form = page.locator('#contact-form');
+  await form.getByRole('button', { name: 'Send' }).click();
+  await expect(form.locator('.status')).toHaveText(/fill in your name/);
+  await form.getByLabel('Name').pressSequentially('A');
+  await expect(form.locator('.status')).toHaveText('');
+});
+
+test('a message clears on its own after 10 seconds', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/contact');
+  const form = page.locator('#contact-form');
+  await form.getByRole('button', { name: 'Send' }).click();
+  const status = form.locator('.status');
+  await expect(status).toHaveText(/fill in your name/);
+  await page.clock.runFor(9_000);
+  await expect(status).toHaveText(/fill in your name/);
+  await page.clock.runFor(1_500);
+  await expect(status).toHaveText('');
+});

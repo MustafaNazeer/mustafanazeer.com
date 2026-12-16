@@ -41,9 +41,15 @@ export function initContact(): void {
     return loading;
   }
 
-  function say(text: string, error = false) {
+  // A finished message (an error or the sent note) goes away on its own after this long.
+  const MESSAGE_MS = 10_000;
+  let hide: ReturnType<typeof setTimeout> | undefined;
+
+  function say(text: string, error = false, stay = false) {
+    clearTimeout(hide);
     status.textContent = text;
     status.classList.toggle('error', error);
+    if (text && !stay) hide = setTimeout(() => say(''), MESSAGE_MS);
   }
 
   async function waitForToken(ms: number) {
@@ -53,6 +59,10 @@ export function initContact(): void {
   }
 
   form.addEventListener('focusin', () => void load());
+  // Typing means they have seen the error and are fixing it.
+  form.addEventListener('input', () => {
+    if (status.classList.contains('error')) say('');
+  });
 
   // Closing the window clears any message under the form, so it is gone next time it opens.
   const win = form.closest<HTMLElement>('.win');
@@ -77,7 +87,7 @@ export function initContact(): void {
       return;
     }
     button.disabled = true;
-    say('Sending...');
+    say('Sending...', false, true);
     try {
       await load();
       const t = await waitForToken(15000);
