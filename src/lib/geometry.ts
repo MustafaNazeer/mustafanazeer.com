@@ -64,7 +64,9 @@ const WINDOW_MAX: Size = { w: 1040, h: 680 };
 /** Windows allowed to grow larger, because their content needs the room. */
 const WINDOW_MAX_FOR: Record<string, Size> = {
   // Project cards: two at a readable size need more than the standard window.
-  github: { w: 1200, h: 900 },
+  portfolio: { w: 1200, h: 900 },
+  // Long form reading: a wider column and more lines per screen.
+  research: { w: 1200, h: 900 },
 };
 
 export function windowBox(viewport: Size, id?: string): Box {

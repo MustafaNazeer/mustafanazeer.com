@@ -60,4 +60,5 @@ export const EXTRA_ICONS: Record<string, string | null> = {
   NumPy: 'NumPy',
   SciPy: 'SciPy',
   Matplotlib: null,
+  XGBoost: null,
 };

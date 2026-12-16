@@ -16,19 +16,40 @@ for (const s of SECTIONS) {
   });
 }
 
-test('portfolio shows 7 rows with links matching the data', async ({ page }) => {
+test('portfolio shows a card for every project, with links matching the data', async ({ page }) => {
   await page.goto('/portfolio');
-  const rows = page.locator('#portfolio .row');
-  await expect(rows).toHaveCount(7);
-  for (let i = 0; i < projects.length; i++) {
-    const hrefs = await rows.nth(i).locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    const expected = [projects[i].live, projects[i].repo].filter(Boolean);
-    expect(hrefs).toEqual(expected);
-    for (const a of await rows.nth(i).locator('a').all()) {
+  const cards = page.locator('#portfolio .repo');
+  await expect(cards).toHaveCount(projects.length);
+  const clean = (u: string | null) => (u ?? '').replace(/\/+$/, '').toLowerCase();
+  const codeLinks = await cards.locator('a.pill[aria-label$=" code"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  for (const p of projects) {
+    const i = codeLinks.findIndex((h) => clean(h) === clean(p.repo));
+    expect(i, `a card for ${p.name}`).toBeGreaterThanOrEqual(0);
+    const live = cards.nth(i).locator('a.pill[aria-label$=" live"]');
+    if (p.live) await expect(live).toHaveAttribute('href', p.live);
+    else await expect(live).toHaveCount(0);
+    for (const a of await cards.nth(i).locator('a[href]').all()) {
       await expect(a).toHaveAttribute('target', '_blank');
       await expect(a).toHaveAttribute('rel', /noopener/);
     }
   }
+});
+
+test('the old GitHub address forwards to Portfolio', async ({ page }) => {
+  await page.goto('/github');
+  await expect(page).toHaveURL(/\/portfolio$/);
+});
+
+test('research shows the write up and links to the simulation code', async ({ page }) => {
+  await page.goto('/research');
+  const w = page.locator('#research');
+  await expect(w.locator('h2')).toHaveText('Research');
+  await expect(w.locator('.stats li')).toHaveCount(4);
+  await expect(w.locator('article h3')).toHaveText('Learning how flocks interact');
+  await expect(w.locator('a.pill', { hasText: 'Simulation code on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/MustafaNazeer/Boids-Simulation-Research',
+  );
 });
 
 test('contact shows details without a phone', async ({ page }) => {
@@ -60,7 +81,7 @@ test('nav order', async ({ page }) => {
   await page.goto('/');
   const texts = await page.locator('nav a').allInnerTexts();
   expect(texts.map((t) => t.trim()).filter((t) => !t.includes('@'))).toEqual([
-    'About', 'GitHub', 'Portfolio', 'Contact', 'Experiences', 'Resume', 'Skills',
+    'About', 'Research', 'Portfolio', 'Contact', 'Experiences', 'Resume', 'Skills',
   ]);
 });
 
@@ -113,9 +134,9 @@ test.describe('on a touch screen', () => {
 test('hovering a screen lights its whole shape', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const hit = page.locator('a.hot[data-section="github"] .fill');
+  const hit = page.locator('a.hot[data-section="research"] .fill');
   await expect(hit).toHaveCSS('fill', 'rgba(0, 0, 0, 0)');
-  await page.locator('a.hot[data-section="github"]').hover();
+  await page.locator('a.hot[data-section="research"]').hover();
   await expect(hit).toHaveCSS('fill', 'rgba(255, 226, 170, 0.16)');
 });
 

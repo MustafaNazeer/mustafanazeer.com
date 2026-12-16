@@ -75,12 +75,12 @@ describe('experiences', () => {
 
 describe('sections', () => {
   it('ids in nav order with traced outlines', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'github', 'portfolio', 'contact', 'experiences', 'resume', 'skills']);
+    expect(SECTIONS.map((s) => s.id)).toEqual(['about', 'research', 'portfolio', 'contact', 'experiences', 'resume', 'skills']);
     const sec = (id: string) => SECTIONS.find((s) => s.id === id)!;
     // Traced in image pixels: monitor and laptop screens are four corners, the merged
     // window pairs follow both windows' edges.
     expect(sec('portfolio').outline).toEqual([[280, 490], [903, 529], [903, 828], [704, 828], [712, 952], [280, 979]]);
-    expect(sec('github').outline).toHaveLength(8);
+    expect(sec('research').outline).toHaveLength(8);
     expect(sec('about').outline).toHaveLength(11);
     expect(sec('experiences').edge).toHaveLength(9);
     expect(SECTIONS.filter((s) => s.edge).map((s) => s.id)).toEqual(['experiences']);
@@ -117,8 +117,8 @@ describe('layer', () => {
     const z = (id: string) => layer(SECTIONS.find((s) => s.id === id)!);
     expect(z('contact')).toBeGreaterThan(z('experiences'));
     expect(z('resume')).toBeGreaterThan(z('experiences'));
-    expect(z('resume')).toBeGreaterThan(z('github'));
-    expect(z('skills')).toBeGreaterThan(z('github'));
+    expect(z('resume')).toBeGreaterThan(z('research'));
+    expect(z('skills')).toBeGreaterThan(z('research'));
     expect(z('about')).toBeGreaterThan(z('portfolio'));
     expect(z('about')).toBeGreaterThan(z('experiences'));
     expect(new Set(SECTIONS.map(layer)).size).toBe(SECTIONS.length);

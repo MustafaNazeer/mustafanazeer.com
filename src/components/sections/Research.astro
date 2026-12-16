@@ -1,0 +1,148 @@
+---
+import Window from '../Window.astro';
+
+// Every number here comes from the research repo's results files and paper draft.
+const stats = [
+  ['0.93 AUC', 'interaction graph from motion alone'],
+  ['3 labs', 'Anthropic, OpenAI and Google models benchmarked'],
+  ['4,320', 'candidate rules in the main benchmark'],
+  ['0.999', 'exact rule recovered blind'],
+];
+const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
+---
+
+<Window id="research">
+  <div class="research">
+    <h2 id="research-title">Research</h2>
+    <p class="sub">Undergraduate AI Researcher, University of Texas at Arlington. June 2026 to now.</p>
+
+    <ul class="stats">
+      {stats.map(([n, l]) => (
+        <li><b>{n}</b><span>{l}</span></li>
+      ))}
+    </ul>
+
+    <article>
+      <h3>Learning how flocks interact</h3>
+      <p>
+        Birds, fish and insects move as a group without anyone directing them. Each one follows a few local
+        rules: keep some distance, match its neighbors' heading, stay with the group. My research asks whether
+        those rules can be recovered from trajectories alone, by a neural network, by regression, and by
+        frontier language models.
+      </p>
+
+      <h4>A simulator that knows the answer</h4>
+      <p>
+        I built a pure Python boids simulation with eight behaviors: separation, alignment and cohesion, plus
+        obstacles, a predator, preplanned paths, leaders and followers, and food foraging, in bounded, wrapping
+        and unbounded worlds. Every run records which agents influence each other under every rule, so the true
+        interaction graph is always known. Its output matches the data schema of Angel Solis' NVIDIA Isaac Sim
+        boids pipeline, so both feed the same models, and a batch generator turns it into reproducible datasets.
+      </p>
+
+      <h4>Catching a shortcut</h4>
+      <p>
+        I trained a GRU and graph neural network in PyTorch Geometric to decide, for every pair of agents,
+        whether they interact under each rule. It scored 0.999 AUC, and so did ranking pairs by distance alone.
+        The labels are defined by distance thresholds, so a model can score near perfectly while learning nothing
+        about interaction. I reported every result beside that distance baseline and an oracle, then removed
+        every position input. From motion alone the model still recovers the interaction graph at about
+        0.93 AUC, between 0.91 and 0.95 across five seeds, where chance is 0.5. A twelve arm architecture
+        comparison then showed that neither the recurrence nor the message passing did measurable work: only the
+        length of history the model sees moved the number.
+      </p>
+
+      <h4>When can the rules be recovered at all?</h4>
+      <p>
+        Because the simulator knows every parameter, I turned it into an exact verifier. On clean data the rule
+        weights come out of least squares at a residual of 4e-14, so the open question is where recovery breaks.
+        Under observation noise, sampling four times as fast cost roughly ten times in tolerable noise. I traced
+        that to bias from differentiating noisy positions, and switching to an integral (weak) formulation cut
+        the bias by ten to a thousand times. The sampling rate effect was an artifact of finite differencing.
+      </p>
+
+      <h4>Can language models rediscover the rule?</h4>
+      <p>
+        Finally I benchmarked frontier models from Anthropic, OpenAI and Google. Each model sees only
+        trajectories and writes candidate rules as Python, which run in a sandbox and are fitted and scored by a
+        weak form sparse regression verifier on held out windows. The test systems are two simulations with known
+        rules and real laboratory midge swarms (Sinhuber et al., 2019). I registered predictions before any paid
+        run, kept to a 75 USD budget, and logged every prompt, reply and score.
+      </p>
+      <p>
+        Writing whole rules fell far short of a free sparse regression baseline on simulated boids, 0.41 to
+        0.63 R<sup>2</sup> against 0.994. Proposing a library of terms instead helped two of the three models, and
+        one run in six recovered the exact boids rule, with its weights and radii, blind (0.999). On real midges,
+        no model beat the baseline on a one time held out test by more than 0.004 R<sup>2</sup>. In a follow up
+        where each model inspects the data with code and calls the verifier itself, three of six runs, from two
+        of the three models, reached 1.000, and one found the true radii on its fourth submission. Two of the
+        first six registered predictions held and four failed, and the write up reports both.
+      </p>
+
+      <h4>Next</h4>
+      <p>
+        A paper on the language model benchmark is in progress, and the simulation is headed to NVIDIA Isaac Sim
+        on a GPU.
+      </p>
+
+      <ul class="tags">{tools.map((t) => <li>{t}</li>)}</ul>
+      <p class="code">
+        <a class="pill" href="https://github.com/MustafaNazeer/Boids-Simulation-Research" target="_blank" rel="noopener">Simulation code on GitHub</a>
+      </p>
+    </article>
+  </div>
+</Window>
+
+<style>
+  .research {
+    max-width: 860px;
+  }
+  .sub {
+    font-size: 17px;
+  }
+  .stats {
+    list-style: none;
+    margin: 0 0 30px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stats li {
+    border: 1px solid rgba(26, 31, 51, 0.22);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.28);
+  }
+  .stats b {
+    display: block;
+    font: 400 30px / 1.05 var(--font-serif);
+    margin-bottom: 6px;
+  }
+  .stats span {
+    font: 500 12.5px / 1.4 var(--font-mono);
+    color: #5b5446;
+  }
+  article h3 {
+    margin: 0 0 12px;
+    font: 400 32px / 1.1 var(--font-serif);
+  }
+  article h4 {
+    margin: 26px 0 8px;
+    font: 500 15px var(--font-mono);
+    color: #5b5446;
+  }
+  article p {
+    margin: 0 0 12px;
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+  .code {
+    margin-top: 18px;
+  }
+  @media (max-width: 860px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

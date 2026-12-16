@@ -40,9 +40,9 @@ test.describe('desktop', () => {
 
   test('nav opens and Esc closes', async ({ page }) => {
     await page.goto('/');
-    const link = page.locator('nav a[data-section=github]');
+    const link = page.locator('nav a[data-section=research]');
     await link.click();
-    await waitOpen(page, 'github');
+    await waitOpen(page, 'research');
     await page.keyboard.press('Escape');
     await expect.poll(() => visibleWindowIds(page)).toEqual([]);
     await expect(page).toHaveURL(/\/$/);
@@ -224,7 +224,7 @@ test.describe('with the scene script blocked', () => {
     await page.goto('/');
     await expect(page.locator('html')).not.toHaveClass(/\bjs\b/, { timeout: 5000 });
     let prev = 0;
-    for (const id of ['about', 'github', 'portfolio', 'contact', 'experiences']) {
+    for (const id of ['about', 'research', 'portfolio', 'contact', 'experiences']) {
       const win = page.locator(`#${id}`);
       await expect(win).toBeVisible();
       await expect(win).toHaveCSS('position', 'static');
@@ -285,7 +285,7 @@ test.describe('hover labels', () => {
   test('every screen label is visible on hover, clear of the nav', async ({ page }) => {
     await page.goto('/');
     const navBottom = (await page.locator('nav').boundingBox())!;
-    for (const id of ['about', 'github', 'portfolio', 'contact', 'experiences', 'resume', 'skills']) {
+    for (const id of ['about', 'research', 'portfolio', 'contact', 'experiences', 'resume', 'skills']) {
       const hot = page.locator(`a.hot[data-section=${id}]`);
       await hot.hover();
       const label = hot.locator('span');
@@ -378,19 +378,20 @@ test('tall windows keep the full size picture', async ({ page }) => {
   expect(await page.locator('#stage').evaluate((e) => e.style.transform)).toContain('scale(1)');
 });
 
-test('the GitHub window shows a card per pinned project', async ({ page }) => {
-  await page.goto('/github');
-  const cards = page.locator('#github .repo');
-  expect(await cards.count()).toBeGreaterThanOrEqual(6);
+test('the Portfolio window shows a card per project', async ({ page }) => {
+  await page.goto('/portfolio');
+  const cards = page.locator('#portfolio .repo');
+  expect(await cards.count()).toBeGreaterThanOrEqual(7);
+  await expect(cards.filter({ hasText: 'AdrenalineAI' })).toHaveCount(1);
   for (const card of await cards.all()) {
     expect(await card.locator('.shot img, .shot .cover').count()).toBe(1);
     expect(await card.locator('a.pill', { hasText: 'code' }).count()).toBe(1);
   }
-  await expect(page.locator('#github .langs')).toHaveCount(0);
-  await expect(page.locator('#github')).not.toContainText(/\bstars?\b/);
+  await expect(page.locator('#portfolio .langs')).toHaveCount(0);
+  await expect(page.locator('#portfolio')).not.toContainText(/\bstars?\b/);
   // The profile button sits above the project cards.
   const [btn, first] = await Promise.all([
-    page.locator('#github a.pill', { hasText: 'Open GitHub profile' }).boundingBox(),
+    page.locator('#portfolio a.pill', { hasText: 'Open GitHub profile' }).boundingBox(),
     cards.first().boundingBox(),
   ]);
   expect(btn!.y).toBeLessThan(first!.y);
@@ -399,22 +400,22 @@ test('the GitHub window shows a card per pinned project', async ({ page }) => {
   await expect(meridian.locator('a.pill', { hasText: 'live' })).toHaveAttribute('href', 'https://meridian-orderbook.pages.dev/');
 });
 
-test('the GitHub window fits two cards on wide screens', async ({ page }) => {
+test('the Portfolio window fits two cards on wide screens', async ({ page }) => {
   for (const [w, h] of [[1920, 1080], [1440, 900], [1366, 768], [1280, 720]]) {
     await page.setViewportSize({ width: w, height: h });
-    await page.goto('/github');
-    await expect(page.locator('#github')).toBeVisible();
+    await page.goto('/portfolio');
+    await expect(page.locator('#portfolio')).toBeVisible();
     await expect
       .poll(() =>
         page.evaluate(() => {
-          const body = document.querySelector('#github .body')!;
-          const second = document.querySelector('#github .repo:nth-child(2)')!;
+          const body = document.querySelector('#portfolio .body')!;
+          const second = document.querySelector('#portfolio .repo:nth-child(2)')!;
           return second.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + 1;
         }),
         { message: `second card in view at ${w}x${h}` },
       )
       .toBe(true);
-    const zoom = await page.locator('#github .gh').evaluate((e) => parseFloat((e as HTMLElement).style.zoom) || 1);
+    const zoom = await page.locator('#portfolio .gh').evaluate((e) => parseFloat((e as HTMLElement).style.zoom) || 1);
     expect(zoom, `text stays readable at ${w}x${h}`).toBeGreaterThanOrEqual(0.8);
   }
 });
@@ -441,12 +442,12 @@ test('the Contact window never scrolls, on any screen', async ({ page }) => {
   }
 });
 
-test('phones keep the GitHub window at full size', async ({ page }) => {
+test('phones keep the Portfolio window at full size', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/github');
-  await expect(page.locator('#github')).toBeVisible();
-  expect(await page.locator('#github .gh').evaluate((e) => (e as HTMLElement).style.zoom)).toBe('');
+  await page.goto('/portfolio');
+  await expect(page.locator('#portfolio')).toBeVisible();
+  expect(await page.locator('#portfolio .gh').evaluate((e) => (e as HTMLElement).style.zoom)).toBe('');
   // Pictures keep their 16:10 shape on phones.
-  const box = (await page.locator('#github .shot').first().boundingBox())!;
+  const box = (await page.locator('#portfolio .shot').first().boundingBox())!;
   expect(box.width / box.height).toBeCloseTo(1.6, 1);
 });

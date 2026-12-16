@@ -1,4 +1,4 @@
-export type SectionId = 'about' | 'github' | 'portfolio' | 'contact' | 'experiences' | 'resume' | 'skills';
+export type SectionId = 'about' | 'research' | 'portfolio' | 'contact' | 'experiences' | 'resume' | 'skills';
 
 /** Percent of the hero image. */
 export type Rect = { x: number; y: number; w: number; h: number };
@@ -61,7 +61,7 @@ export const SECTIONS: Section[] = [
     [1045, 980], [1030, 1020], [1015, 1060], [1000, 1092], [736, 1098],
   ]),
   // Right monitor, around the Resume window's corner and the Skills window.
-  section('github', 'GitHub', [
+  section('research', 'Research', [
     [1850, 541], [2050, 541], [2050, 520], [2363, 505], [2363, 695], [2474, 695], [2474, 978], [1850, 938],
   ]),
   // Left monitor, around the laptop.

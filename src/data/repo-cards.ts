@@ -1,13 +1,14 @@
 import { projects } from './projects';
 
 /**
- * Extra detail for each pinned repo's card in the GitHub window. Keyed by the repo name
+ * Extra detail for each project's card in the Portfolio window. Keyed by the repo name
  * on GitHub. `tech` comes from each repo's own dependency files and is drawn with the
  * same badges as the Skills window. Repos with a live site show its screenshot
  * (public/projects/<image>.webp, made by scripts/project-shots.mjs); the rest show a
- * title card built from `tagline`.
+ * title card built from `tagline`. `description` is used only for a repo that is not
+ * pinned on GitHub, since pinned repos bring their own description.
  */
-export type RepoCard = { tech: string[]; tagline: string; image?: string };
+export type RepoCard = { tech: string[]; tagline: string; image?: string; description?: string };
 
 export const REPO_CARDS: Record<string, RepoCard> = {
   Meridian: {
@@ -36,6 +37,12 @@ export const REPO_CARDS: Record<string, RepoCard> = {
   'Boids-Simulation-Research': {
     tech: ['Python', 'NumPy', 'SciPy', 'Matplotlib', 'PyTorch'],
     tagline: 'Boids flocking and emergent multi agent behavior',
+  },
+  AdrenalineAI: {
+    tech: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'Streamlit'],
+    tagline: 'UFC fight prediction with an XGBoost classifier',
+    description:
+      'ML powered UFC fight prediction app. Python web scraping + XGBoost classifier + Streamlit UI with radar charts and tale of the tape.',
   },
 };
 

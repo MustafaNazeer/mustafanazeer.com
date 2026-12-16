@@ -13,13 +13,15 @@ npm run e2e
 
 `npm run dev` starts the site locally, `npm test` runs the unit tests, and `npm run e2e` runs the browser tests.
 
-`GITHUB_TOKEN` is optional locally. Without it the GitHub window shows a fallback instead of my pinned repositories.
+`GITHUB_TOKEN` is optional locally. Without it the Portfolio window builds its cards from local detail only, without the contribution graph or my pinned repositories' descriptions.
 
 ## Updating the resume
 
 Copy the new PDF over `public/resume/Mustafa-Nazeer-Resume.pdf`, then run `npm run resume:preview` to redraw the preview image in the Resume window (it needs poppler and ImageMagick). The Skills window reads from `src/data/skills.ts`, which mirrors the resume's Skills section. Each skill also needs a line in `src/data/skill-icons.ts` naming its Simple Icons logo (or `null` for a generic code icon); the build stops with an error if one is missing.
 
-The GitHub window shows your pinned repos as cards. Each repo's logos, tagline and preview image are set in `src/data/repo-cards.ts`; logos for tech that is not a skill go in `EXTRA_ICONS` in `src/data/skill-icons.ts`. Live links come from `src/data/projects.ts`. To refresh the screenshots of the live sites, run `node scripts/project-shots.mjs` (it needs ImageMagick), which rewrites the images in `public/projects/`.
+The Portfolio window shows my pinned repos as cards, followed by any project in `src/data/repo-cards.ts` that is not pinned (give those a `description`). Each repo's logos, tagline and preview image are set in `src/data/repo-cards.ts`; logos for tech that is not a skill go in `EXTRA_ICONS` in `src/data/skill-icons.ts`. Live links come from `src/data/projects.ts`. To refresh the screenshots of the live sites, run `node scripts/project-shots.mjs` (it needs ImageMagick), which rewrites the images in `public/projects/`.
+
+The Research window is written directly in `src/components/sections/Research.astro`. The old `/github` address forwards to `/portfolio`, set in `astro.config.mjs`.
 
 ## Deploy
 
