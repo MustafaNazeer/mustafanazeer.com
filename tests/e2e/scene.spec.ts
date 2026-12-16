@@ -49,6 +49,40 @@ test.describe('desktop', () => {
     await expect(link).toBeFocused();
   });
 
+  test('a click outside the window closes it, a click inside does not', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    const box = (await page.locator('#about').boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    expect(await visibleWindowIds(page)).toEqual(['about']);
+    await page.mouse.click(box.x / 2, box.y + box.height / 2);
+    await expect.poll(() => visibleWindowIds(page)).toEqual([]);
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('selecting text and letting go outside the window keeps it open', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    const box = (await page.locator('#about').boundingBox())!;
+    await page.mouse.move(box.x + 60, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x / 2, box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+    await page.waitForTimeout(500);
+    expect(await visibleWindowIds(page)).toEqual(['about']);
+  });
+
+  test('the menu still switches windows while one is open', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    await page.click('nav a[data-section=contact]');
+    await waitOpen(page, 'contact');
+    await expect(page).toHaveURL(/\/contact$/);
+  });
+
   test('back button closes', async ({ page }) => {
     await page.goto('/');
     await page.click('nav a[data-section=about]');

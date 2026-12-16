@@ -250,6 +250,14 @@ export function initScene(): void {
     }, fallback);
   }
 
+  // Where the last press began, so a text selection dragged out of a window does not close it.
+  let pressedOutside = false;
+  const outsideOpenWindow = (t: Element) =>
+    current !== null && !win(current).contains(t) && !t.closest('nav, #menu-button');
+  document.addEventListener('pointerdown', (e) => {
+    pressedOutside = outsideOpenWindow(e.target as Element);
+  });
+
   // Clicks on any in page section link, hotspot or Home.
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -258,6 +266,12 @@ export function initScene(): void {
     if (copy) return copyEmail(copy);
     if (t.closest('.win .back')) return close({ push: true, animate: true });
     if (t.closest('#menu-button')) return setMenu(!menu.classList.contains('open'));
+    // A click anywhere outside the open window, other than the menu, closes it.
+    if (pressedOutside && outsideOpenWindow(t)) {
+      pressedOutside = false;
+      e.preventDefault();
+      return close({ push: true, animate: true });
+    }
     const link = t.closest<HTMLAnchorElement>('a.hot[data-section], nav a[data-section], nav a[href="/"]');
     if (!link) return;
     e.preventDefault();
