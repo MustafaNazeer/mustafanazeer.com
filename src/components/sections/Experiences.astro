@@ -34,7 +34,11 @@ const GROUPS = [
                   ))}
                 </ul>
               )}
-              <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>
+              <ul>
+                {e.bullets.map((b) => (
+                  <li>{b.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}</li>
+                ))}
+              </ul>
               {e.link && (
                 <p>
                   <a href={e.link.href} target="_blank" rel="noopener">{e.link.label}</a>
@@ -78,6 +82,10 @@ const GROUPS = [
     padding-left: 20px;
     font-size: 14.5px;
     line-height: 1.55;
+  }
+  .win .exp li strong {
+    font-weight: 600;
+    color: var(--window-ink);
   }
   .win .exp ul.stack {
     margin: 4px 0 10px;

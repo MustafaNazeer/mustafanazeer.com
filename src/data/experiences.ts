@@ -6,6 +6,7 @@ export type Experience = {
   dates: string;
   place: string;
   stack: string;
+  /** Text between double asterisks is bold, matching the resume. */
   bullets: string[];
   link?: { label: string; href: string };
 };
@@ -19,11 +20,11 @@ export const experiences: Experience[] = [
     place: 'Remote',
     stack: 'TypeScript, React, Next.js, Node.js, Fastify, Drizzle ORM, PostgreSQL, Vitest',
     bullets: [
-      'Built production features for a law school admissions marketplace (payments, uploads, search visibility) via CI/CD on Vercel',
-      'Built a Qwen3 AI chat assistant on Cloudflare Workers AI that matches applicants to consultants and tutors; 125 tests',
-      'Sped up first-visit headshots from up to 6.8 s to under 0.7 s by replacing on-demand resizing with stored thumbnails',
-      'Synced Stripe Connect payouts into PostgreSQL across 4 event types, immune to duplicate and out-of-order webhooks',
-      'Fixed uploads that failed silently in production by sharing one validation rule across 8 Next.js API routes; 58 tests',
+      'Built production features for a law school admissions marketplace (payments, uploads, search visibility) via **CI/CD** on **Vercel**',
+      'Built a **Qwen3** AI chat assistant on **Cloudflare Workers AI** that matches applicants to consultants and tutors; **125** tests',
+      'Sped up first-visit headshots from up to **6.8 s** to under **0.7 s** by replacing on-demand resizing with stored thumbnails',
+      'Synced Stripe Connect payouts into **PostgreSQL** across **4** event types, immune to duplicate and out-of-order webhooks',
+      'Fixed uploads that failed silently in production by sharing one validation rule across **8 Next.js** API routes; **58** tests',
     ],
   },
   {
@@ -34,11 +35,11 @@ export const experiences: Experience[] = [
     place: 'Arlington, TX',
     stack: 'Python, PyTorch, PyTorch Geometric, NumPy, SciPy',
     bullets: [
-      'Used an NVIDIA Isaac Sim data schema and an 8-behavior simulator to train AI that detects how agents in a flock interact',
-      'Unmasked a shortcut where distance alone scored 0.999 AUC via pre-training controls, then eliminated all position inputs',
-      'Achieved 0.93 AUC detecting which agents interact with zero position data, using a PyTorch Geometric GRU-GNN',
-      'Benchmarked LLMs from Anthropic, OpenAI, and Google on rediscovering flocking rules across 4,320 sandboxed candidates',
-      'Recovered the exact flocking rule (0.999 R²) from an LLM-proposed term library, beating a sparse regression baseline',
+      'Used an **NVIDIA Isaac Sim** data schema and an **8**-behavior simulator to train AI that detects how agents in a flock interact',
+      'Unmasked a shortcut where distance alone scored **0.999 AUC** via pre-training controls, then eliminated all position inputs',
+      'Achieved **0.93** AUC detecting which agents interact with zero position data, using a **PyTorch Geometric GRU-GNN**',
+      'Benchmarked LLMs from Anthropic, OpenAI, and Google on rediscovering flocking rules across **4,320** sandboxed candidates',
+      'Recovered the exact flocking rule (**0.999** R²) from an LLM-proposed term library, beating a sparse regression baseline',
     ],
     link: {
       label: 'Boids simulation code',
@@ -53,8 +54,8 @@ export const experiences: Experience[] = [
     place: 'Remote',
     stack: 'Python, Matplotlib, LaTeX, Excel, Google Sheets',
     bullets: [
-      'Led systems engineering and a 10-person subteam on a lunar rover concept through 4 NASA lifecycle reviews (MCR to PDR)',
-      'Quantified rover power draw and battery energy across sortie phases in a 3-panel Python/Matplotlib figure',
+      'Led systems engineering and a **10-person** subteam on a lunar rover concept through **4 NASA** lifecycle reviews (MCR to PDR)',
+      'Quantified rover power draw and battery energy across sortie phases in a **3**-panel **Python**/**Matplotlib** figure',
     ],
   },
   {
@@ -77,7 +78,7 @@ export const experiences: Experience[] = [
     place: 'Arlington, TX',
     stack: 'Python',
     bullets: [
-      'Proposed a study of race and gender bias in AI age estimation, building on NIST FRVT findings',
+      'Proposed a study of race and gender bias in **AI** age estimation, building on **NIST FRVT** findings',
       'Designed occlusion, blur, and pixelation probes to isolate which facial features drive age-estimation errors',
     ],
   },
