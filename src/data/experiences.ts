@@ -8,7 +8,6 @@ export type Experience = {
   stack: string;
   /** Text between double asterisks is bold, matching the resume. */
   bullets: string[];
-  link?: { label: string; href: string };
 };
 
 export const experiences: Experience[] = [
@@ -26,10 +25,6 @@ export const experiences: Experience[] = [
       'Benchmarked LLMs from Anthropic, OpenAI, and Google on rediscovering flocking rules across **4,320** sandboxed candidates',
       'Recovered the exact flocking rule (**0.999** R²) from an LLM-proposed term library, beating a sparse regression baseline',
     ],
-    link: {
-      label: 'Boids simulation code',
-      href: 'https://github.com/MustafaNazeer/Boids-Simulation-Research',
-    },
   },
   {
     group: 'experience',

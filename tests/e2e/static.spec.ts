@@ -49,6 +49,8 @@ test('experiences groups roles under the resume headings', async ({ page }) => {
   // Bold runs from the resume come through as bold, with no stray asterisks.
   await expect(page.locator('#experiences .exp li strong').first()).toHaveText('NVIDIA Isaac Sim');
   await expect(page.locator('#experiences')).not.toContainText('**');
+  // The simulation code is linked from Research, not here.
+  await expect(page.locator('#experiences a')).toHaveCount(0);
 });
 
 test('research shows the write up and links to the simulation code', async ({ page }) => {

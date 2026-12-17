@@ -39,11 +39,6 @@ const GROUPS = [
                   <li>{b.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}</li>
                 ))}
               </ul>
-              {e.link && (
-                <p>
-                  <a href={e.link.href} target="_blank" rel="noopener">{e.link.label}</a>
-                </p>
-              )}
             </article>
           ))}
       </section>

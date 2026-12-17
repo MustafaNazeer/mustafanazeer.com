@@ -74,7 +74,6 @@ describe('experiences', () => {
     expect(experiences[3]).toMatchObject({ role: 'Software Intern', dates: 'Jun 2026 to Aug 2026', stack: 'C, cFS, Git, Linux' });
     expect(experiences[1].dates).toBe('Aug 2026 to Dec 2026');
     expect(experiences[0].dates).toBe('Jun 2026 to Present');
-    expect(experiences[0].link?.href).toBe('https://github.com/MustafaNazeer/Boids-Simulation-Research');
     expect(experiences.map((e) => e.bullets.length)).toEqual([5, 5, 2, 2, 2]);
   });
 
