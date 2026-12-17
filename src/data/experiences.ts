@@ -16,7 +16,7 @@ export const experiences: Experience[] = [
     group: 'experience',
     role: 'Full Stack Software Engineer Intern',
     org: 'Lawly',
-    dates: 'Aug 2026 to present',
+    dates: 'Aug 2026 to Dec 2026',
     place: 'Remote',
     stack: 'TypeScript, React, Next.js, Node.js, Fastify, Drizzle ORM, PostgreSQL, Vitest',
     bullets: [
@@ -31,7 +31,7 @@ export const experiences: Experience[] = [
     group: 'experience',
     role: 'Undergraduate AI Researcher',
     org: 'University of Texas at Arlington',
-    dates: 'Jun 2026 to present',
+    dates: 'Jun 2026 to Present',
     place: 'Arlington, TX',
     stack: 'Python, PyTorch, PyTorch Geometric, NumPy, SciPy',
     bullets: [
