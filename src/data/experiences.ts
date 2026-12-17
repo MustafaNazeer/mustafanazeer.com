@@ -14,21 +14,6 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     group: 'experience',
-    role: 'Full Stack Software Engineer Intern',
-    org: 'Lawly',
-    dates: 'Aug 2026 to Dec 2026',
-    place: 'Remote',
-    stack: 'TypeScript, React, Next.js, Node.js, Fastify, Drizzle ORM, PostgreSQL, Vitest',
-    bullets: [
-      'Built production features for a law school admissions marketplace (payments, uploads, search visibility) via **CI/CD** on **Vercel**',
-      'Built a **Qwen3** AI chat assistant on **Cloudflare Workers AI** that matches applicants to consultants and tutors; **125** tests',
-      'Sped up first-visit headshots from up to **6.8 s** to under **0.7 s** by replacing on-demand resizing with stored thumbnails',
-      'Synced Stripe Connect payouts into **PostgreSQL** across **4** event types, immune to duplicate and out-of-order webhooks',
-      'Fixed uploads that failed silently in production by sharing one validation rule across **8 Next.js** API routes; **58** tests',
-    ],
-  },
-  {
-    group: 'experience',
     role: 'Undergraduate AI Researcher',
     org: 'University of Texas at Arlington',
     dates: 'Jun 2026 to Present',
@@ -45,6 +30,21 @@ export const experiences: Experience[] = [
       label: 'Boids simulation code',
       href: 'https://github.com/MustafaNazeer/Boids-Simulation-Research',
     },
+  },
+  {
+    group: 'experience',
+    role: 'Full Stack Software Engineer Intern',
+    org: 'Lawly',
+    dates: 'Aug 2026 to Dec 2026',
+    place: 'Remote',
+    stack: 'TypeScript, React, Next.js, Node.js, Fastify, Drizzle ORM, PostgreSQL, Vitest',
+    bullets: [
+      'Built production features for a law school admissions marketplace (payments, uploads, search visibility) via **CI/CD** on **Vercel**',
+      'Built a **Qwen3** AI chat assistant on **Cloudflare Workers AI** that matches applicants to consultants and tutors; **125** tests',
+      'Sped up first-visit headshots from up to **6.8 s** to under **0.7 s** by replacing on-demand resizing with stored thumbnails',
+      'Synced Stripe Connect payouts into **PostgreSQL** across **4** event types, immune to duplicate and out-of-order webhooks',
+      'Fixed uploads that failed silently in production by sharing one validation rule across **8 Next.js** API routes; **58** tests',
+    ],
   },
   {
     group: 'leadership',

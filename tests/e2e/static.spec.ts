@@ -47,7 +47,7 @@ test('experiences groups roles under the resume headings', async ({ page }) => {
   await expect(lead.locator('.exp h4')).toHaveText(['Lead Systems Engineer', 'Software Intern', 'Research Officer']);
   await expect(lead).toContainText('Red Canyon Engineering & Software');
   // Bold runs from the resume come through as bold, with no stray asterisks.
-  await expect(page.locator('#experiences .exp li strong').first()).toHaveText('CI/CD');
+  await expect(page.locator('#experiences .exp li strong').first()).toHaveText('NVIDIA Isaac Sim');
   await expect(page.locator('#experiences')).not.toContainText('**');
 });
 

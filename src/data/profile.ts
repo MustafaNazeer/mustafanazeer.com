@@ -7,7 +7,7 @@ export type Profile = {
 
 export const profile: Profile = {
   name: 'Mustafa Nazeer',
-  intro: 'Undergraduate AI Researcher @ UTA | Prev Full-Stack SWE Intern @ Lawly | Computer Science @ UT Arlington ’27',
+  intro: 'Undergraduate AI Researcher @ UTA | Prev. Full-Stack SWE Intern @ Lawly | Computer Science @ UT Arlington ’27',
   about: [
     "I'm a computer science student at the University of Texas at Arlington, graduating in May 2027, and I'm from the DFW area. I like understanding how things work under the hood, and I spend most of my time on full-stack software engineering, machine learning research and performance critical systems.",
     "What drives me is curiosity and a desire to keep improving, and that carries over outside of code. When I'm not building something, I'm usually at the gym lifting or traveling somewhere new.",

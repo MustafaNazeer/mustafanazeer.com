@@ -21,7 +21,7 @@ describe('profile', () => {
   });
 
   it('headline', () => {
-    expect(profile.intro).toBe('Undergraduate AI Researcher @ UTA | Prev Full-Stack SWE Intern @ Lawly | Computer Science @ UT Arlington ’27');
+    expect(profile.intro).toBe('Undergraduate AI Researcher @ UTA | Prev. Full-Stack SWE Intern @ Lawly | Computer Science @ UT Arlington ’27');
   });
 
   it('contact', () => {
@@ -64,17 +64,17 @@ describe('projects', () => {
 describe('experiences', () => {
   it('orders orgs and carries the key details', () => {
     expect(experiences.map((e) => e.org)).toEqual([
-      'Lawly',
       'University of Texas at Arlington',
+      'Lawly',
       "NASA L'SPACE Mission Concept Academy",
       'Red Canyon Engineering & Software',
       'ACM at UT Arlington',
     ]);
     expect(experiences.map((e) => e.group)).toEqual(['experience', 'experience', 'leadership', 'leadership', 'leadership']);
     expect(experiences[3]).toMatchObject({ role: 'Software Intern', dates: 'Jun 2026 to Aug 2026', stack: 'C, cFS, Git, Linux' });
-    expect(experiences[0].dates).toBe('Aug 2026 to Dec 2026');
-    expect(experiences[1].dates).toBe('Jun 2026 to Present');
-    expect(experiences[1].link?.href).toBe('https://github.com/MustafaNazeer/Boids-Simulation-Research');
+    expect(experiences[1].dates).toBe('Aug 2026 to Dec 2026');
+    expect(experiences[0].dates).toBe('Jun 2026 to Present');
+    expect(experiences[0].link?.href).toBe('https://github.com/MustafaNazeer/Boids-Simulation-Research');
     expect(experiences.map((e) => e.bullets.length)).toEqual([5, 5, 2, 2, 2]);
   });
 
