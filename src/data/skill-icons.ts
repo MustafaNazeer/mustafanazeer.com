@@ -61,4 +61,11 @@ export const EXTRA_ICONS: Record<string, string | null> = {
   SciPy: 'SciPy',
   Matplotlib: null,
   XGBoost: null,
+  'Drizzle ORM': 'Drizzle',
+  LaTeX: 'LaTeX',
+  'Google Sheets': 'Google Sheets',
+  // Simple Icons dropped Microsoft logos.
+  Excel: null,
+  // cFS is NASA's flight software framework, so it borrows the NASA logo.
+  cFS: 'NASA',
 };

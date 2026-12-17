@@ -76,6 +76,14 @@ describe('experiences', () => {
     expect(experiences[1].link?.href).toBe('https://github.com/MustafaNazeer/Boids-Simulation-Research');
     expect(experiences.map((e) => e.bullets.length)).toEqual([5, 5, 2, 2, 2]);
   });
+
+  it('has a badge for every technology', () => {
+    for (const e of experiences) {
+      for (const name of e.stack.split(',').map((s) => s.trim()).filter(Boolean)) {
+        expect(() => badge(name), name).not.toThrow();
+      }
+    }
+  });
 });
 
 describe('sections', () => {

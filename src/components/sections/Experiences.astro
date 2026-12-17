@@ -1,6 +1,7 @@
 ---
 import Window from '../Window.astro';
 import { experiences } from '../../data/experiences';
+import { badge } from '../../lib/badges';
 
 // The window title already heads the first group, so only the second gets its own heading.
 const GROUPS = [
@@ -21,7 +22,18 @@ const GROUPS = [
             <article class="exp">
               <h4>{e.role}</h4>
               <p class="meta">{e.org} · {e.dates} · {e.place}</p>
-              {e.stack && <p class="stack">{e.stack}</p>}
+              {e.stack && (
+                <ul class="tags badges stack" aria-label="Technologies">
+                  {e.stack.split(',').map((s) => badge(s.trim())).map((b) => (
+                    <li style={`background:${b.bg};color:${b.fg}`}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d={b.path} />
+                      </svg>
+                      {b.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
               <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>
               {e.link && (
                 <p>
@@ -60,15 +72,15 @@ const GROUPS = [
     color: #5b5446;
     font-size: 14.5px;
   }
-  .win .exp .stack {
-    margin: 0 0 8px;
-    font: 500 12.5px var(--font-mono);
-    color: #5b5446;
-  }
+
   .win .exp ul {
     margin: 0 0 8px;
     padding-left: 20px;
     font-size: 14.5px;
     line-height: 1.55;
+  }
+  .win .exp ul.stack {
+    margin: 4px 0 10px;
+    padding-left: 0;
   }
 </style>
