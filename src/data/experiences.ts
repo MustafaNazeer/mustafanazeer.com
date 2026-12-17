@@ -63,7 +63,7 @@ export const experiences: Experience[] = [
     org: 'Red Canyon Engineering & Software',
     dates: 'Jun 2026 to Aug 2026',
     place: 'Remote',
-    stack: 'C, cFS, Git',
+    stack: 'C, cFS, Git, Linux',
     bullets: [
       "Trained on NASA's open source core Flight System (cFS), the C framework behind flight software on NASA spaceflight missions",
       'Analyzed cFE core services and 5 standard flight apps (Data Storage, File Manager, CFDP, Memory Manager, Stored Command) across a multi repository git submodule workflow',
@@ -75,7 +75,7 @@ export const experiences: Experience[] = [
     org: 'ACM at UT Arlington',
     dates: 'Feb 2026 to Mar 2026',
     place: 'Arlington, TX',
-    stack: '',
+    stack: 'Python',
     bullets: [
       'Proposed a study of race and gender bias in AI age estimation, building on NIST FRVT findings',
       'Designed occlusion, blur, and pixelation probes to isolate which facial features drive age-estimation errors',
