@@ -7,7 +7,8 @@ const { id } = Astro.props;
 
 <section class="win" id={id} data-section={id} aria-labelledby={`${id}-title`}>
   <div class="bar">
-    <i></i><i></i><i></i>
+    <button class="dot close" type="button" aria-label="Close window"></button>
+    <i class="dot red"></i><i class="dot yellow"></i><i class="dot green"></i>
     <span class="t">~/{id}</span>
     <button class="back" type="button">esc / back</button>
   </div>
@@ -37,12 +38,62 @@ const { id } = Astro.props;
     font: 500 13px var(--font-mono);
     color: #3a2a14;
   }
-  .win .bar i {
-    width: 11px;
-    height: 11px;
+  /* Window dots in the usual order: close (red), minimize (yellow), zoom (green). */
+  .win .bar .dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    background: #b9843f;
     display: inline-block;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+  }
+  .win .bar .red,
+  .win .bar .close {
+    background: #ff5f57;
+  }
+  .win .bar .yellow {
+    background: #febc2e;
+  }
+  .win .bar .green {
+    background: #28c840;
+  }
+  /* Without scripting there is nothing to close, so a plain red dot stands in for the button. */
+  .win .bar .close {
+    display: none;
+    position: relative;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+  }
+  html.js .win .bar .close {
+    display: inline-block;
+  }
+  html.js .win .bar .red {
+    display: none;
+  }
+  /* A bigger invisible target than the 12px dot. */
+  .win .bar .close::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+  /* The x appears on hover or keyboard focus, as on a Mac. */
+  .win .bar .close::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    opacity: 0;
+    background:
+      linear-gradient(45deg, transparent 43%, rgba(77, 0, 0, 0.75) 43% 57%, transparent 57%),
+      linear-gradient(-45deg, transparent 43%, rgba(77, 0, 0, 0.75) 43% 57%, transparent 57%);
+  }
+  .win .bar .close:hover::after,
+  .win .bar .close:focus-visible::after {
+    opacity: 1;
+  }
+  .win .bar .close:focus-visible {
+    outline: 2px solid var(--window-ink);
+    outline-offset: 2px;
   }
   .win .bar .t {
     margin-left: 8px;

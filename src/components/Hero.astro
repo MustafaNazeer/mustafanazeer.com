@@ -41,7 +41,8 @@ const [first, ...rest] = profile.name.split(' ');
     color: #e9e4da;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
   }
-  /* Styled as a terminal prompt with a blinking cursor. */
+  /* Styled as a terminal prompt with a blinking cursor. The blink fades nothing and moves
+     nothing, so it stays on even when the device asks for reduced motion. */
   .hint {
     display: inline-block;
     margin: 16px 0 0;
@@ -68,11 +69,6 @@ const [first, ...rest] = profile.name.split(' ');
   @keyframes blink {
     50% {
       opacity: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cur {
-      animation: none;
     }
   }
   .hint .touch {

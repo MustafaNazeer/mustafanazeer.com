@@ -92,6 +92,21 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
+  test('the home cursor blinks even with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect.poll(() => page.locator('.cur').evaluate((c) => getComputedStyle(c).animationName)).toBe('blink');
+  });
+
+  test('the red dot closes the window', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    await page.click('#about .close');
+    await expect.poll(() => visibleWindowIds(page)).toEqual([]);
+    await expect(page).toHaveURL(/\/$/);
+  });
+
   test('back and forward', async ({ page }) => {
     await page.goto('/');
     await page.click('nav a[data-section=about]');

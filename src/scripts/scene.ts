@@ -264,7 +264,8 @@ export function initScene(): void {
     const t = e.target as Element;
     const copy = t.closest<HTMLButtonElement>('button.copy-email');
     if (copy) return copyEmail(copy);
-    if (t.closest('.win .back')) return close({ push: true, animate: true });
+    // The back button and the red dot both close the window.
+    if (t.closest('.win .back, .win .close')) return close({ push: true, animate: true });
     if (t.closest('#menu-button')) return setMenu(!menu.classList.contains('open'));
     // A click anywhere outside the open window, other than the menu, closes it.
     if (pressedOutside && outsideOpenWindow(t)) {
