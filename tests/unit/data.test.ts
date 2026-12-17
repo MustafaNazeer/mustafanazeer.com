@@ -21,7 +21,7 @@ describe('profile', () => {
   });
 
   it('headline', () => {
-    expect(profile.intro).toBe('Full-Stack SWE Intern @ Lawly | Undergraduate AI Researcher @ UTA | Computer Science @ UT Arlington ’27');
+    expect(profile.intro).toBe('Undergraduate AI Researcher @ UTA | Prev Full-Stack SWE Intern @ Lawly | Computer Science @ UT Arlington ’27');
   });
 
   it('contact', () => {
