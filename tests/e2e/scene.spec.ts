@@ -694,3 +694,12 @@ test('a minimized window grows back out of its dock tab without moving the camer
   await expect(page.locator('#about')).toBeHidden();
   expect(await stage.evaluate((e) => e.style.transform)).toBe(home);
 });
+
+test('screen hover labels are lowercase, like the nav', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const hot = page.locator('a.hot[data-section="portfolio"]');
+  await hot.hover();
+  await expect(hot.locator('span')).toHaveCSS('opacity', '1');
+  expect(await hot.locator('span').innerText()).toBe('portfolio');
+});

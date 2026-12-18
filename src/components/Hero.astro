@@ -3,7 +3,7 @@ import { profile } from '../data/profile';
 import { INTRO_KEYS, introFields } from '../lib/intro';
 
 const [first, ...rest] = profile.name.split(' ');
-// The intro, shown as the JSON reply to a curl call. The site really serves it at /api/me.
+// The intro, shown as the reply to a curl call. The site really serves it at /api/me.
 const intro = introFields(profile.intro);
 ---
 
@@ -14,11 +14,9 @@ const intro = introFields(profile.intro);
   </h1>
   <p class="lede">
     <span class="ln"><span class="k">$</span> <span class="fn">curl</span> mustafanazeer.com/api/me</span>
-    <span class="ln g">{'{'}</span>
     {INTRO_KEYS.map((key, i) => (
       <span class="ln">  <span class="k">"{key}"</span><span class="g">:</span> <span class="s">"{intro[key]}"</span>{i < INTRO_KEYS.length - 1 && <span class="g">,</span>}</span>
     ))}
-    <span class="ln g">{'}'}</span>
   </p>
   <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore <span class="cur" aria-hidden="true"></span></p>
 </div>
