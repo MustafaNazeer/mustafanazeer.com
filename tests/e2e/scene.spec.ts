@@ -159,12 +159,39 @@ test.describe('desktop', () => {
     await page.click('#contact .zoom');
     await expect.poll(() => content.evaluate((c) => Number(getComputedStyle(c).zoom))).toBeCloseTo(zoomScale({ w: 1440, h: 900 }, 'contact'), 2);
     await settled(page, 'contact');
-    expect((await title.boundingBox())!.height).toBeGreaterThan(before * 1.05);
+    expect((await title.boundingBox())!.height).toBeGreaterThan(before * 1.02);
     // Contact still never scrolls when zoomed.
     const body = page.locator('#contact .body');
     expect(await body.evaluate((b) => b.scrollHeight <= b.clientHeight + 1)).toBe(true);
     await page.click('#contact .zoom');
     await expect.poll(() => content.evaluate((c) => getComputedStyle(c).zoom)).toBe('1');
+  });
+
+  test('a zoomed window stays zoomed after a refresh, and a restored one stays restored', async ({ page }) => {
+    await page.goto('/about');
+    await waitOpen(page, 'about');
+    await page.click('#about .zoom');
+    await expect.poll(() => page.locator('#about').boundingBox()).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
+    await page.reload();
+    await waitOpen(page, 'about');
+    await expect.poll(() => page.locator('#about').boundingBox()).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
+    await expect(page.locator('#about .zoom')).toHaveAttribute('aria-label', 'Restore window size');
+    await page.click('#about .zoom');
+    await page.reload();
+    await waitOpen(page, 'about');
+    const usual = windowBox({ w: 1440, h: 900 }, 'about');
+    await expect.poll(() => page.locator('#about').boundingBox()).toEqual({ x: usual.left, y: usual.top, width: usual.width, height: usual.height });
+  });
+
+  test('zoom is remembered only for that window', async ({ page }) => {
+    await page.goto('/about');
+    await waitOpen(page, 'about');
+    await page.click('#about .zoom');
+    await page.click('#about .close');
+    await page.goto('/contact');
+    await waitOpen(page, 'contact');
+    const usual = windowBox({ w: 1440, h: 900 }, 'contact');
+    await expect.poll(() => page.locator('#contact').boundingBox()).toEqual({ x: usual.left, y: usual.top, width: usual.width, height: usual.height });
   });
 
   test('a zoomed window cannot be minimized until it is restored', async ({ page }) => {

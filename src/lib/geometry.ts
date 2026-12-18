@@ -86,18 +86,18 @@ export function windowBox(viewport: Size, id?: string, zoomed = false): Box {
 }
 
 /** The most a zoomed window scales its contents, so text never gets oversized on big screens. */
-const ZOOM_SCALE_MAX = 1.15;
+const ZOOM_SCALE_MAX = 1.08;
 
 /**
- * How much a zoomed window scales its contents: a quarter of how much the window grew (in the
+ * How much a zoomed window scales its contents: an eighth of how much the window grew (in the
  * smaller of the two directions), and never more than ZOOM_SCALE_MAX. Scaling by the full
- * growth, or half of it, made the text too big; this way the extra room mostly shows more.
+ * growth, or even a quarter of it, made the text too big; the extra room mostly shows more.
  */
 export function zoomScale(viewport: Size, id?: string): number {
   const usual = windowBox(viewport, id);
   const full = windowBox(viewport, id, true);
   const grew = Math.min(full.width / usual.width, full.height / usual.height);
-  return Math.min(ZOOM_SCALE_MAX, 1 + (grew - 1) / 4);
+  return Math.min(ZOOM_SCALE_MAX, 1 + (grew - 1) / 8);
 }
 
 export function isPortraitLayout(viewport: Size): boolean {

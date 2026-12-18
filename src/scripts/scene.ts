@@ -38,6 +38,23 @@ export function initScene(): void {
   let timer = 0;
   // Green dot: the open window fills the viewport. Reset whenever another window opens.
   let zoomed = false;
+  // The zoomed window survives a refresh: this tab remembers which one it was.
+  const ZOOM_KEY = 'zoomed-window';
+  const rememberZoom = () => {
+    try {
+      if (zoomed && current) sessionStorage.setItem(ZOOM_KEY, current);
+      else sessionStorage.removeItem(ZOOM_KEY);
+    } catch {
+      // Storage can be blocked; the zoom then just does not outlast a refresh.
+    }
+  };
+  const zoomedBeforeRefresh = (): string | null => {
+    try {
+      return sessionStorage.getItem(ZOOM_KEY);
+    } catch {
+      return null;
+    }
+  };
   // Yellow dot: minimized windows, with what to restore when they open again.
   const docked = new Map<SectionId, { scroll: number }>();
   const dock = document.createElement('div');
@@ -176,7 +193,10 @@ export function initScene(): void {
     if (location.pathname !== path) history.pushState(null, '', path);
   }
 
-  function open(id: SectionId, opts: { push: boolean; animate: boolean; from?: HTMLElement | null }) {
+  function open(
+    id: SectionId,
+    opts: { push: boolean; animate: boolean; from?: HTMLElement | null; restoreZoom?: boolean },
+  ) {
     if (opts.from !== undefined) trigger = opts.from;
     if (opts.push) navigate(`/${id}`);
     if (current === id) return;
@@ -188,7 +208,8 @@ export function initScene(): void {
     const saved = docked.get(id);
     docked.delete(id);
     removeTab(id);
-    zoomed = false;
+    zoomed = !!opts.restoreZoom && zoomedBeforeRefresh() === id;
+    rememberZoom();
     const scroll = saved?.scroll ?? 0;
     for (const s of SECTIONS) if (s.id !== id) hideWindow(win(s.id));
     syncChrome();
@@ -229,8 +250,9 @@ export function initScene(): void {
     const gen = ++generation;
     clearTimeout(timer);
     const id = current;
-    current = null;
     zoomed = false;
+    rememberZoom();
+    current = null;
     syncChrome();
     const el = win(id);
     el.removeAttribute('role');
@@ -278,6 +300,7 @@ export function initScene(): void {
   function toggleZoom() {
     if (current === null) return;
     zoomed = !zoomed;
+    rememberZoom();
     const el = win(current);
     showZoom(el);
     setRect(el, windowBox(viewport(), current, zoomed));
@@ -404,7 +427,7 @@ export function initScene(): void {
   instantly(() => setStage(stageFor(null).t));
   const initial = root.dataset.initial;
   if (isSection(initial) && location.pathname.replace(/\/+$/, '') === `/${initial}`) {
-    open(initial, { push: false, animate: false, from: null });
+    open(initial, { push: false, animate: false, from: null, restoreZoom: true });
   }
   // Tells the fallback check in Base.astro that the scripted layout is live.
   root.dataset.scene = 'ready';
