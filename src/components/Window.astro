@@ -89,10 +89,20 @@ const { id } = Astro.props;
     stroke-width: 1.4;
     stroke-linecap: round;
     opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease;
   }
   .win .bar .close:hover svg,
   .win .bar .close:focus-visible svg {
     opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .win .bar .close svg {
+      transform: none;
+    }
   }
   .win .bar .close:focus-visible {
     outline: 2px solid var(--window-ink);
