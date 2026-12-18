@@ -233,15 +233,18 @@ const { id } = Astro.props;
   }
   /* Closing is the opening played backwards: the text fades out first, then the window shrinks
      back into its screen in the same 0.55s on the opening curve reversed, and is hidden there,
-     where it first appeared. */
+     where it first appeared. In the last few frames of the shrink it fades away, gone just as
+     it lands. */
   html.js .win.closing {
-    transition-delay: 0.05s, 0.05s, 0.05s, 0.05s, 0s;
+    opacity: 0;
+    transition-delay: 0.05s, 0.05s, 0.05s, 0.05s, 0.42s;
+    transition-duration: 0.55s, 0.55s, 0.55s, 0.55s, 0.12s;
     transition-timing-function:
       cubic-bezier(0.8, 0, 0.8, 0.2),
       cubic-bezier(0.8, 0, 0.8, 0.2),
       cubic-bezier(0.8, 0, 0.8, 0.2),
       cubic-bezier(0.8, 0, 0.8, 0.2),
-      ease;
+      linear;
   }
   html.js .win .bar .back {
     display: block;

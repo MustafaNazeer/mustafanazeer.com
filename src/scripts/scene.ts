@@ -17,8 +17,9 @@ import {
 const ZOOM_MS = 850;
 const SHRINK_MS = 550;
 // Closing is the opening played backwards: the text fades out, the shrink runs 50ms to 600ms
-// (Window.astro), and then the camera pulls back over ZOOM_MS.
-const CLOSE_MS = SHRINK_MS + 50;
+// with the window fading away over 420ms to 540ms (Window.astro), and then the camera pulls
+// back over ZOOM_MS.
+const CLOSE_MS = SHRINK_MS + 100;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
