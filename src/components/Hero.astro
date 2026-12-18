@@ -11,7 +11,7 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
 <div class="copy">
   <h1>
     <span class="who" aria-hidden="true"><b>$</b> whoami</span>
-    <span class="name"><span class="p" aria-hidden="true">~$</span>{first}<br /><em>{rest.join(' ')}</em><span class="block" aria-hidden="true"></span></span>
+    <span class="name"><span class="p" aria-hidden="true">~$</span>{first}<br /><em>{rest.join(' ')}</em></span>
   </h1>
   <p class="lede">
     {lines.map(({ key, text }) => (
@@ -95,15 +95,6 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
   .hint b {
     color: var(--accent);
     font-weight: 500;
-  }
-  /* A steady block after the name, like a terminal waiting at the prompt. */
-  h1 .block {
-    display: inline-block;
-    width: 0.5em;
-    height: 0.9em;
-    margin-left: 0.12em;
-    background: var(--accent);
-    vertical-align: -0.08em;
   }
   /* The blinking cursor at the end of the hint. */
   .cur {

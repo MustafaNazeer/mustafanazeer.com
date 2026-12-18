@@ -8,7 +8,7 @@ test('home renders name', async ({ page }) => {
   await expect(page).toHaveTitle('Mustafa Nazeer');
 });
 
-test('home shows the intro as now / prev / edu lines, a steady block on the name and a blinking hint cursor', async ({ page }) => {
+test('home shows the intro as now / prev / edu lines, and one cursor, blinking in the hint', async ({ page }) => {
   await page.goto('/');
   const lines = page.locator('.copy .lede .ln');
   await expect(lines).toHaveText([
@@ -18,6 +18,5 @@ test('home shows the intro as now / prev / edu lines, a steady block on the name
   ]);
   await expect(page.locator('.copy .cur')).toHaveCount(1);
   await expect(page.locator('.hint .cur')).toHaveCount(1);
-  await expect(page.locator('h1 .block')).toHaveCount(1);
-  expect(await page.locator('h1 .block').evaluate((c) => getComputedStyle(c).animationName)).toBe('none');
+  await expect(page.locator('h1 .cur, h1 .block')).toHaveCount(0);
 });
