@@ -92,10 +92,20 @@ test('no-JS reads top to bottom', async ({ page }) => {
 
 test('nav order', async ({ page }) => {
   await page.goto('/');
-  const texts = await page.locator('nav a').allInnerTexts();
+  const texts = await page.locator('nav a').allTextContents();
   expect(texts.map((t) => t.trim()).filter((t) => !t.includes('@'))).toEqual([
     'About', 'Research', 'Portfolio', 'Contact', 'Experiences', 'Resume', 'Skills',
   ]);
+});
+
+test('wide nav shows links as [about] but keeps plain link names', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const link = page.locator('nav ul a').first();
+  await expect(link).toHaveAccessibleName('About');
+  expect(await link.innerText()).toBe('about');
+  const marks = await link.evaluate((a) => [getComputedStyle(a, '::before').content, getComputedStyle(a, '::after').content]);
+  expect(marks.map((m) => m.slice(0, 3))).toEqual(['"["', '"]"']);
 });
 
 test('stage has one hotspot per section', async ({ page }) => {
