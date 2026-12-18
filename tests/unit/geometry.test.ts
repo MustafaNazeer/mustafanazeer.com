@@ -5,6 +5,7 @@ import {
   homeTransform,
   zoomTransform,
   windowBox,
+  zoomScale,
   isPortraitLayout,
 } from '../../src/lib/geometry';
 
@@ -163,5 +164,19 @@ describe('isPortraitLayout', () => {
   it('treats exactly 6:5 as portrait, matching the inclusive CSS max-aspect-ratio', () => {
     expect(isPortraitLayout({ w: 1200, h: 1000 })).toBe(true);
     expect(isPortraitLayout({ w: 1201, h: 1000 })).toBe(false);
+  });
+});
+
+describe('zoomScale', () => {
+  it('grows the contents by the smaller of the two growth ratios', () => {
+    // About: 1040 x 680 becomes 1440 x 900, so 900 / 680 limits it.
+    expect(zoomScale({ w: 1440, h: 900 }, 'about')).toBeCloseTo(900 / 680);
+    // Portfolio is already 1200 x 780: limited by the height again.
+    expect(zoomScale({ w: 1440, h: 900 }, 'portfolio')).toBeCloseTo(900 / 780);
+    expect(zoomScale({ w: 1920, h: 1080 }, 'about')).toBeCloseTo(1080 / 680);
+  });
+
+  it('does nothing on phones, where the window already fills the screen', () => {
+    expect(zoomScale({ w: 390, h: 844 }, 'about')).toBe(1);
   });
 });

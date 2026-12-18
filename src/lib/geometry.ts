@@ -85,6 +85,16 @@ export function windowBox(viewport: Size, id?: string, zoomed = false): Box {
   };
 }
 
+/**
+ * How much a zoomed window scales its contents: as much as the window grew, limited by the
+ * smaller of the two directions, so everything that showed before still shows, only bigger.
+ */
+export function zoomScale(viewport: Size, id?: string): number {
+  const usual = windowBox(viewport, id);
+  const full = windowBox(viewport, id, true);
+  return Math.min(full.width / usual.width, full.height / usual.height);
+}
+
 export function isPortraitLayout(viewport: Size): boolean {
   return viewport.w / viewport.h <= 1.2;
 }

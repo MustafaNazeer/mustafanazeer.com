@@ -4,6 +4,7 @@ import {
   homeTransform,
   zoomTransform,
   windowBox,
+  zoomScale,
   isPortraitLayout,
   type Box,
   type Size,
@@ -97,6 +98,7 @@ export function initScene(): void {
 
   function hideWindow(el: HTMLElement) {
     el.classList.remove('open', 'opening', 'max');
+    el.querySelector<HTMLElement>('.content')?.style.removeProperty('zoom');
     el.removeAttribute('style');
     el.removeAttribute('role');
     el.removeAttribute('aria-modal');
@@ -121,6 +123,9 @@ export function initScene(): void {
   /** Marks the window and its dots with the zoom state. */
   function showZoom(el: HTMLElement) {
     el.classList.toggle('max', zoomed);
+    // The contents scale with the window, so the same layout shows, only bigger.
+    const content = el.querySelector<HTMLElement>('.content');
+    if (content) content.style.zoom = zoomed ? String(zoomScale(viewport(), el.id)) : '';
     el.querySelector('.zoom')?.setAttribute('aria-label', zoomed ? 'Restore window size' : 'Zoom window');
     // As in Mac full screen, a zoomed window cannot be minimized until it is restored.
     const min = el.querySelector<HTMLButtonElement>('.min');
@@ -293,7 +298,10 @@ export function initScene(): void {
   function onResize() {
     instantly(() => {
       setStage(stageFor(current).t);
-      if (current && win(current).classList.contains('open')) setRect(win(current), windowBox(viewport(), current, zoomed));
+      if (current && win(current).classList.contains('open')) {
+        setRect(win(current), windowBox(viewport(), current, zoomed));
+        showZoom(win(current));
+      }
       syncChrome();
     });
   }

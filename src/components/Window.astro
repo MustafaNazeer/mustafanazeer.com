@@ -22,7 +22,10 @@ const { id } = Astro.props;
     <button class="back" type="button">esc / back</button>
   </div>
   <div class="body">
-    <slot />
+    <!-- Scaled up as a whole when the window is zoomed with the green dot. -->
+    <div class="content">
+      <slot />
+    </div>
   </div>
 </section>
 
@@ -247,6 +250,15 @@ const { id } = Astro.props;
   /* Zoomed with the green dot: the window fills the browser, so no rounded corners. */
   html.js .win.max {
     border-radius: 0;
+  }
+  /* The contents grow and shrink along with the window box. */
+  html.js .win .content {
+    transition: zoom 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .win .content {
+      transition: none;
+    }
   }
 
   /* Minimized windows wait here as tabs, like a dock. */

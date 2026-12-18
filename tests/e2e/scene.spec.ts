@@ -1,5 +1,5 @@
 import { test, expect, type Page } from './fixtures';
-import { windowBox } from '../../src/lib/geometry';
+import { windowBox, zoomScale } from '../../src/lib/geometry';
 
 const visibleWindowIds = (page: Page) =>
   page.locator('.win').evaluateAll((wins) =>
@@ -147,6 +147,24 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/research$/);
     await expect(page.locator('#dock')).toBeHidden();
     await expect.poll(() => page.locator('#research .body').evaluate((b) => b.scrollTop)).toBe(scrolled);
+  });
+
+  test('zooming scales the contents with the window, and restoring undoes it', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=contact]');
+    await waitOpen(page, 'contact');
+    const content = page.locator('#contact .content');
+    const title = page.locator('#contact-title');
+    const before = (await title.boundingBox())!.height;
+    await page.click('#contact .zoom');
+    await expect.poll(() => content.evaluate((c) => Number(getComputedStyle(c).zoom))).toBeCloseTo(zoomScale({ w: 1440, h: 900 }, 'contact'), 2);
+    await settled(page, 'contact');
+    expect((await title.boundingBox())!.height).toBeGreaterThan(before * 1.2);
+    // Contact still never scrolls when zoomed.
+    const body = page.locator('#contact .body');
+    expect(await body.evaluate((b) => b.scrollHeight <= b.clientHeight + 1)).toBe(true);
+    await page.click('#contact .zoom');
+    await expect.poll(() => content.evaluate((c) => getComputedStyle(c).zoom)).toBe('1');
   });
 
   test('a zoomed window cannot be minimized until it is restored', async ({ page }) => {
