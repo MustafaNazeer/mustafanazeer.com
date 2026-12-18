@@ -253,7 +253,19 @@ const { id } = Astro.props;
   }
   /* The contents grow and shrink along with the window box. */
   html.js .win .content {
-    transition: zoom 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition:
+      zoom 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      max-width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* Zoomed: the contents sit in the middle of the screen. Auto margins in a flex column center
+     short contents both ways, and fall back to the top when the contents scroll. */
+  html.js .win.max .body {
+    display: flex;
+    flex-direction: column;
+  }
+  html.js .win.max .content {
+    width: 100%;
+    margin: auto;
   }
   @media (prefers-reduced-motion: reduce) {
     html.js .win .content {
