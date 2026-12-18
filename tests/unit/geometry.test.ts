@@ -168,13 +168,14 @@ describe('isPortraitLayout', () => {
 });
 
 describe('zoomScale', () => {
-  it('grows the contents by half the window growth, capped at 1.25', () => {
+  it('grows the contents by a quarter of the window growth, capped at 1.15', () => {
     // About: 1040 x 680 becomes 1440 x 900, so the height (900 / 680) limits the growth.
-    expect(zoomScale({ w: 1440, h: 900 }, 'about')).toBeCloseTo(1 + (900 / 680 - 1) / 2);
+    expect(zoomScale({ w: 1440, h: 900 }, 'about')).toBeCloseTo(1 + (900 / 680 - 1) / 4);
     // Portfolio is already 1200 x 780: limited by the height again.
-    expect(zoomScale({ w: 1440, h: 900 }, 'portfolio')).toBeCloseTo(1 + (900 / 780 - 1) / 2);
-    // Big screens hit the cap.
-    expect(zoomScale({ w: 1920, h: 1080 }, 'about')).toBe(1.25);
+    expect(zoomScale({ w: 1440, h: 900 }, 'portfolio')).toBeCloseTo(1 + (900 / 780 - 1) / 4);
+    expect(zoomScale({ w: 1920, h: 1080 }, 'about')).toBeCloseTo(1 + (1080 / 680 - 1) / 4);
+    // Very big screens hit the cap.
+    expect(zoomScale({ w: 3840, h: 2160 }, 'about')).toBe(1.15);
   });
 
   it('does nothing on phones, where the window already fills the screen', () => {
