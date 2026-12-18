@@ -41,11 +41,10 @@ const { id } = Astro.props;
   /* Window dots in the usual order: close (red), minimize (yellow), zoom (green). */
   .win .bar .dot {
     flex: none;
-    width: 12px;
-    height: 12px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     display: inline-block;
-    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
   }
   .win .bar .red,
   .win .bar .close {
@@ -71,25 +70,11 @@ const { id } = Astro.props;
   html.js .win .bar .red {
     display: none;
   }
-  /* A bigger invisible target than the 12px dot. */
+  /* A bigger invisible target than the 9px dot. */
   .win .bar .close::before {
     content: '';
     position: absolute;
-    inset: -6px;
-  }
-  /* The x appears on hover or keyboard focus, as on a Mac. */
-  .win .bar .close::after {
-    content: '';
-    position: absolute;
-    inset: 3px;
-    opacity: 0;
-    background:
-      linear-gradient(45deg, transparent 43%, rgba(77, 0, 0, 0.75) 43% 57%, transparent 57%),
-      linear-gradient(-45deg, transparent 43%, rgba(77, 0, 0, 0.75) 43% 57%, transparent 57%);
-  }
-  .win .bar .close:hover::after,
-  .win .bar .close:focus-visible::after {
-    opacity: 1;
+    inset: -8px;
   }
   .win .bar .close:focus-visible {
     outline: 2px solid var(--window-ink);
