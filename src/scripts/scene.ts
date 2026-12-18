@@ -16,6 +16,8 @@ import {
 // and is hidden only after it has shrunk back into the screen.
 const ZOOM_MS = 850;
 const SHRINK_MS = 550;
+// A closing window keeps fading a little after it has shrunk, then is hidden.
+const CLOSE_MS = 700;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -38,6 +40,8 @@ export function initScene(): void {
   let timer = 0;
   // Green dot: the open window fills the viewport. Reset whenever another window opens.
   let zoomed = false;
+  // The open window came back from the dock, so the camera never moved to its screen.
+  let inPlace = false;
   // The zoomed window survives a refresh: this tab remembers which one it was.
   const ZOOM_KEY = 'zoomed-window';
   const rememberZoom = () => {
@@ -104,6 +108,11 @@ export function initScene(): void {
     el.style.width = `${r.width}px`;
     el.style.height = `${r.height}px`;
   }
+
+  const boxOf = (el: Element): Box => {
+    const r = el.getBoundingClientRect();
+    return { left: r.left, top: r.top, width: r.width, height: r.height };
+  };
 
   /** Where a window starts growing from and shrinks back into. */
   function originBox(id: SectionId): Box {
@@ -214,6 +223,10 @@ export function initScene(): void {
     // A minimized window comes back at the same scroll position. It cannot have been zoomed,
     // since a zoomed window cannot be minimized.
     const saved = docked.get(id);
+    // As on a Mac, a minimized window grows back out of its dock tab and the camera stays put.
+    const tabEl = dock.querySelector(`button[data-section="${id}"]`);
+    const fromTab = saved && tabEl ? boxOf(tabEl) : null;
+    inPlace = !!fromTab;
     docked.delete(id);
     removeTab(id);
     zoomed = !!opts.restoreZoom && zoomedBeforeRefresh() === id;
@@ -226,7 +239,7 @@ export function initScene(): void {
 
     if (!opts.animate || reduced()) {
       instantly(() => {
-        setStage(t);
+        if (!inPlace) setStage(t);
         showFinal(el, scroll);
       });
       return;
@@ -236,11 +249,11 @@ export function initScene(): void {
       if (gen !== generation) return;
       instantly(() => {
         el.classList.add('opening');
-        setRect(el, originBox(id));
+        setRect(el, fromTab ?? originBox(id));
       });
       showFinal(el, scroll);
     };
-    if (t) {
+    if (t && !fromTab) {
       setStage(t);
       timer = window.setTimeout(grow, ZOOM_MS);
     } else {
@@ -261,6 +274,9 @@ export function initScene(): void {
     zoomed = false;
     rememberZoom();
     current = null;
+    // A window restored from the dock shrinks into its screen where the screen sits now.
+    const stayed = inPlace;
+    inPlace = false;
     syncChrome();
     const el = win(id);
     el.removeAttribute('role');
@@ -287,8 +303,15 @@ export function initScene(): void {
     }
     el.classList.remove('open');
     el.classList.add('closing');
-    setRect(el, opts.into ? opts.into() : originBox(id));
-    timer = window.setTimeout(finish, SHRINK_MS);
+    const hot = document.querySelector(`a.hot[data-section="${id}"]`);
+    setRect(el, opts.into ? opts.into() : stayed && hot ? boxOf(hot) : originBox(id));
+    // The camera pulls back as soon as the window has shrunk; the window finishes fading first.
+    timer = window.setTimeout(() => {
+      if (gen === generation) setStage(stageFor(null).t);
+    }, SHRINK_MS);
+    window.setTimeout(() => {
+      if (gen === generation) hideWindow(el);
+    }, CLOSE_MS);
   }
 
   /** Yellow dot: shrinks the window into a dock tab that brings it back where it was left. */
@@ -298,10 +321,7 @@ export function initScene(): void {
     const body = win(id).querySelector<HTMLElement>('.body')!;
     docked.set(id, { scroll: body.scrollTop });
     const tab = addTab(id);
-    const into = (): Box => {
-      const r = tab.getBoundingClientRect();
-      return { left: r.left, top: r.top, width: r.width, height: r.height };
-    };
+    const into = (): Box => boxOf(tab);
     close({ push: true, animate: true, into, focus: tab });
   }
 
@@ -329,7 +349,7 @@ export function initScene(): void {
 
   function onResize() {
     instantly(() => {
-      setStage(stageFor(current).t);
+      setStage(stageFor(inPlace ? null : current).t);
       if (current && win(current).classList.contains('open')) {
         setRect(win(current), windowBox(viewport(), current, zoomed));
         showZoom(win(current));

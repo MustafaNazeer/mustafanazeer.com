@@ -231,12 +231,12 @@ const { id } = Astro.props;
   html.js .win.opening {
     display: flex;
   }
-  /* Closing: the window fades out during its shrink and is fully gone a beat before it is hidden,
-     instead of vanishing at full strength. */
+  /* Closing: the window fades out slowly as it shrinks and is fully gone just before it is
+     hidden (CLOSE_MS in scene.ts), instead of vanishing at full strength. */
   html.js .win.closing {
     opacity: 0;
-    transition-delay: 0s, 0s, 0s, 0s, 0.12s;
-    transition-duration: 0.55s, 0.55s, 0.55s, 0.55s, 0.33s;
+    transition-delay: 0s, 0s, 0s, 0s, 0.05s;
+    transition-duration: 0.55s, 0.55s, 0.55s, 0.55s, 0.6s;
     transition-timing-function:
       cubic-bezier(0.2, 0.8, 0.2, 1),
       cubic-bezier(0.2, 0.8, 0.2, 1),

@@ -632,20 +632,48 @@ test('a closing window fades out fully before it is hidden', async ({ page }) =>
   await page.goto('/about');
   const about = page.locator('#about');
   await expect(about).toHaveClass(/open/);
+  // Watch every frame from the start of the close until the window is hidden.
+  const frames = page.evaluate(
+    () =>
+      new Promise<number[]>((done) => {
+        const e = document.getElementById('about')!;
+        const seen: number[] = [];
+        const tick = () => {
+          const s = getComputedStyle(e);
+          if (s.display === 'none') return done(seen);
+          if (e.classList.contains('closing')) seen.push(parseFloat(s.opacity));
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }),
+  );
   await page.locator('#about .close').click();
-  await expect(about).toHaveClass(/closing/);
-  const fade = await about.evaluate((e) => {
-    const s = getComputedStyle(e);
-    const props = s.transitionProperty.split(',').map((x) => x.trim());
-    const i = props.indexOf('opacity');
-    const secs = (v: string) => parseFloat(v.split(',')[i]);
-    return secs(s.transitionDelay) + secs(s.transitionDuration);
-  });
-  // The window is hidden 0.55s after the close starts, so the fade has to end before then.
-  expect(fade).toBeLessThan(0.55);
-  // And it does reach fully transparent while still closing (once hidden it reads 1 again).
-  await expect
-    .poll(() => about.evaluate((e) => (e.classList.contains('closing') ? getComputedStyle(e).opacity : 'gone')), { intervals: [25] })
-    .toBe('0');
-  await expect(about).toBeHidden();
+  const seen = await frames;
+  expect(seen.length).toBeGreaterThan(5);
+  // It fades the whole way: the last frames before it disappears are clear.
+  expect(seen[seen.length - 1]).toBeLessThan(0.02);
+  expect(Math.max(...seen.slice(-3))).toBeLessThan(0.05);
+});
+
+test('a minimized window grows back out of its dock tab without moving the camera', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/about');
+  await expect(page.locator('#about')).toHaveClass(/open/);
+  await page.locator('#about .min').click();
+  const tab = page.locator('#dock button[data-section="about"]');
+  await expect(tab).toBeVisible();
+  await expect(page.locator('#about')).toBeHidden();
+  const stage = page.locator('#stage');
+  const home = await stage.evaluate((e) => e.style.transform);
+  await tab.click();
+  // Just after the click the window starts near the tab at the bottom, not at its screen.
+  const start = await page.locator('#about').evaluate((e) => e.getBoundingClientRect().top);
+  expect(start).toBeGreaterThan(600);
+  await expect(page.locator('#about')).toHaveClass(/open/);
+  await page.waitForTimeout(900);
+  expect(await stage.evaluate((e) => e.style.transform)).toBe(home);
+  // Closing it leaves the camera where it is too, and the window is hidden afterwards.
+  await page.locator('#about .close').click();
+  await expect(page.locator('#about')).toBeHidden();
+  expect(await stage.evaluate((e) => e.style.transform)).toBe(home);
 });
