@@ -15,7 +15,7 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
   </h1>
   <p class="lede">
     {lines.map(({ key, text }) => (
-      <span class="ln"><span class="k">{key}</span>{' '.repeat(5 - key.length)}<span class="g">= "</span>{text}<span class="g">"</span></span>
+      <span class="ln"><span class="k">{key}</span>{' '.repeat(5 - key.length)}<span class="g">=</span> <span class="k">"</span>{text}<span class="k">"</span></span>
     ))}
   </p>
   <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore</p>
@@ -65,7 +65,7 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
   }
   .lede {
     margin: 0;
-    font: clamp(12.5px, 0.95vw, 13.5px) / 1.75 var(--font-mono);
+    font: clamp(12.5px, 1.05vw, 15px) / 1.75 var(--font-mono);
     color: #e3e7ee;
     white-space: pre;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
