@@ -50,15 +50,15 @@ import { SECTIONS } from '../data/sections';
   #menu-button {
     display: none;
     font: 500 13px var(--font-mono);
-    background: rgba(11, 16, 32, 0.8);
+    background: rgba(3, 16, 31, 0.8);
     color: var(--accent);
-    border: 1px solid rgba(243, 239, 230, 0.25);
+    border: 1px solid rgba(236, 245, 251, 0.25);
     border-radius: 6px;
     padding: 6px 12px;
     cursor: pointer;
   }
   .zoomed nav {
-    background: rgba(11, 16, 32, 0.85);
+    background: rgba(3, 16, 31, 0.85);
     backdrop-filter: blur(8px);
   }
   /* On the home view the bar is clear, so its empty parts let clicks through to the
@@ -77,9 +77,9 @@ import { SECTIONS } from '../data/sections';
   @media (min-width: 701px) {
     nav ul {
       gap: 0;
-      background: rgba(8, 12, 28, 0.62);
+      background: rgba(3, 16, 31, 0.62);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(243, 239, 230, 0.18);
+      border: 1px solid rgba(236, 245, 251, 0.18);
       border-radius: 10px;
       padding: 0 5.5px;
     }
@@ -100,7 +100,7 @@ import { SECTIONS } from '../data/sections';
     nav ul li + li::before {
       content: '|';
       content: '|' / '';
-      color: rgba(243, 239, 230, 0.3);
+      color: rgba(236, 245, 251, 0.3);
     }
   }
   /* Narrow windows and small tablets: tighter, so the box still fits beside the mark. */
@@ -132,7 +132,7 @@ import { SECTIONS } from '../data/sections';
   @media (max-width: 700px) {
     nav {
       flex-wrap: wrap;
-      background: rgba(11, 16, 32, 0.85);
+      background: rgba(3, 16, 31, 0.85);
       backdrop-filter: blur(8px);
       padding: 14px 20px;
     }

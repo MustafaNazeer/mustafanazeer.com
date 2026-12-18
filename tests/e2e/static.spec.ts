@@ -160,7 +160,7 @@ test('hovering a screen lights its whole shape', async ({ page }) => {
   const hit = page.locator('a.hot[data-section="research"] .fill');
   await expect(hit).toHaveCSS('fill', 'rgba(0, 0, 0, 0)');
   await page.locator('a.hot[data-section="research"]').hover();
-  await expect(hit).toHaveCSS('fill', 'rgba(255, 226, 170, 0.16)');
+  await expect(hit).toHaveCSS('fill', 'rgba(200, 232, 250, 0.16)');
 });
 
 test('pointing at the person still selects Experiences', async ({ page }) => {

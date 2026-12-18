@@ -1,13 +1,13 @@
 import { IMAGE_W, IMAGE_H } from '../data/sections';
 
-/** Hover tint, as in the CSS for .fill: rgba(255, 226, 170, 0.16). */
-const TINT = [255, 226, 170, Math.round(0.16 * 255)];
+/** Hover tint, as in the CSS for .fill: rgba(200, 232, 250, 0.16). */
+const TINT = [200, 232, 250, Math.round(0.16 * 255)];
 /** Canvas pixels per image pixel. */
 const SCALE = 0.5;
 
-/** The cream screen and its background, as opposed to hair, skin, shirt or code text. */
+/** The pale ice blue screen, as opposed to hair, skin, shirt or code text. */
 export function isScreenPixel(r: number, g: number, b: number): boolean {
-  return r > 215 && g > 195 && b > 150 && r - b > 25;
+  return r > 190 && g > 210 && b > 220 && b - r > 12 && g - r > 8;
 }
 
 /**

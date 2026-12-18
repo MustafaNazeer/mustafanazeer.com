@@ -194,7 +194,8 @@ describe('experiences fill', () => {
     expect(SECTIONS.filter((s) => s.liveFill).map((s) => s.id)).toEqual(['experiences']);
   });
   it('tells screen pixels from the person', () => {
-    expect(isScreenPixel(252, 234, 204)).toBe(true); // cream screen
+    expect(isScreenPixel(224, 242, 252)).toBe(true); // ice blue screen
+    expect(isScreenPixel(252, 234, 204)).toBe(false); // the old cream, no longer on screen
     expect(isScreenPixel(12, 16, 38)).toBe(false); // hair
     expect(isScreenPixel(196, 128, 88)).toBe(false); // skin
     expect(isScreenPixel(236, 241, 250)).toBe(false); // white shirt
