@@ -1,4 +1,4 @@
-import { SECTIONS, IMAGE_ASPECT, ART_TOP, BOTTOM_CROP, type SectionId } from '../data/sections';
+import { SECTIONS, IMAGE_ASPECT, ART_TOP, BOTTOM_CROP, pageTitle, type SectionId } from '../data/sections';
 import {
   stageSize,
   homeTransform,
@@ -105,6 +105,8 @@ export function initScene(): void {
   /** Background and modal state that follows `current` immediately. */
   function syncChrome() {
     const open = current !== null;
+    // The tab title follows the open window, as it does when the page is loaded at that address.
+    document.title = pageTitle(current);
     root.classList.toggle('zoomed', open);
     hero.inert = open;
     // On phones the window covers the nav; on wider screens the nav stays usable to switch windows.

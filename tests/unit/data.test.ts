@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { profile } from '../../src/data/profile';
 import { projects } from '../../src/data/projects';
 import { experiences } from '../../src/data/experiences';
-import { SECTIONS, IMAGE_ASPECT, layer, localPoints } from '../../src/data/sections';
+import { SECTIONS, IMAGE_ASPECT, layer, localPoints, pageTitle } from '../../src/data/sections';
 import { skills } from '../../src/data/skills';
 import { badge, inkFor, CODE_PATH } from '../../src/lib/badges';
 import { isScreenPixel } from '../../src/scripts/livefill';
@@ -213,5 +213,12 @@ describe('repo cards', () => {
   it('live links come from the Portfolio data', () => {
     expect(liveFor('https://github.com/MustafaNazeer/AnabolicAI')).toBe('https://anabolicai.app');
     expect(liveFor('https://github.com/MustafaNazeer/SafeEyes')).toBeUndefined();
+  });
+});
+
+describe('pageTitle', () => {
+  it('names the window, or just the site at home', () => {
+    expect(pageTitle(null)).toBe('Mustafa Nazeer');
+    expect(pageTitle('contact')).toBe('Contact | Mustafa Nazeer');
   });
 });

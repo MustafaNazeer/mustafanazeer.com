@@ -23,6 +23,24 @@ test('section titles', async ({ page }) => {
   await expect(page).toHaveTitle('Portfolio | Mustafa Nazeer');
 });
 
+test('the tab title follows the window as you move around', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page).toHaveTitle('Mustafa Nazeer');
+  await page.click('nav a[data-section=contact]');
+  await expect(page).toHaveTitle('Contact | Mustafa Nazeer');
+  await page.click('nav a[data-section=about]');
+  await expect(page).toHaveTitle('About | Mustafa Nazeer');
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveTitle('Mustafa Nazeer');
+  await page.goBack();
+  await expect(page).toHaveTitle('About | Mustafa Nazeer');
+  await page.goto('/contact');
+  await expect(page).toHaveTitle('Contact | Mustafa Nazeer');
+  await page.click('#contact .close');
+  await expect(page).toHaveTitle('Mustafa Nazeer');
+});
+
 test('favicon is linked and served', async ({ page, request }) => {
   await page.goto('/');
   const hrefs = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));

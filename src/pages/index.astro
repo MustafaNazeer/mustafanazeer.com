@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Site from '../components/Site.astro';
 import { profile } from '../data/profile';
+import { pageTitle } from '../data/sections';
 ---
 
-<Base title="Mustafa Nazeer" description={profile.intro} path="/">
+<Base title={pageTitle(null)} description={profile.intro} path="/">
   <Site initial={null} />
 </Base>

@@ -1,16 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import Site from '../components/Site.astro';
-import { SECTIONS } from '../data/sections';
+import { SECTIONS, pageTitle } from '../data/sections';
 import { profile } from '../data/profile';
 
 export function getStaticPaths() {
-  return SECTIONS.map((s) => ({ params: { section: s.id }, props: { id: s.id, label: s.label } }));
+  return SECTIONS.map((s) => ({ params: { section: s.id }, props: { id: s.id } }));
 }
 
-const { id, label } = Astro.props;
+const { id } = Astro.props;
 ---
 
-<Base title={`${label} | Mustafa Nazeer`} description={profile.intro} path={`/${id}`} initial={id}>
+<Base title={pageTitle(id)} description={profile.intro} path={`/${id}`} initial={id}>
   <Site initial={id} />
 </Base>

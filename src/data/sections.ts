@@ -107,3 +107,9 @@ export function layer(s: Section): number {
   const area = (r: Rect) => r.w * r.h;
   return 1 + SECTIONS.filter((o) => area(o.screen) > area(s.screen)).length;
 }
+
+/** The browser tab title: the site name at home, or the open window's name in front of it. */
+export function pageTitle(id: SectionId | null): string {
+  const s = id && SECTIONS.find((x) => x.id === id);
+  return s ? `${s.label} | Mustafa Nazeer` : 'Mustafa Nazeer';
+}
