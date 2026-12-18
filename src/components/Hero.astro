@@ -53,13 +53,19 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
   h1 .name {
     display: block;
   }
+  /* The prompt takes a fixed width that the last name is indented by, so "nazeer" lines up
+     under "mustafa" and the prompt hangs to the left, as in a terminal. 1.85em of the prompt's
+     0.45em text is 0.8325em of the name's. */
   h1 .p {
+    display: inline-block;
+    width: 1.85em;
     color: var(--accent);
     font-size: 0.45em;
     vertical-align: 0.4em;
-    margin-right: 0.35em;
   }
   h1 em {
+    display: inline-block;
+    padding-left: 0.8325em;
     font-style: normal;
     color: var(--accent);
   }
