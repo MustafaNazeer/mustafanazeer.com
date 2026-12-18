@@ -15,8 +15,8 @@ describe('GET /api/me', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('text/plain');
     expect(await res.text()).toBe(
-      '  "now": "Undergraduate AI Researcher @ UTA",\n' +
-        '  "prev": "Full-Stack SWE Intern @ Lawly",\n' +
+      '  "now": "Undergraduate AI Researcher @ UTA"\n' +
+        '  "prev": "Full-Stack SWE Intern @ Lawly"\n' +
         '  "edu": "Computer Science @ UT Arlington ’27"\n',
     );
     expect(introReply(introFields(profile.intro))).toHaveLength(3);

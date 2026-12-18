@@ -17,7 +17,7 @@ export function introFields(intro: string): Intro {
   };
 }
 
-/** The reply as plain lines, `  "now": "...",` and so on: what /api/me prints and the hero shows. */
+/** The reply as plain lines, `  "now": "..."` and so on: what /api/me prints and the hero shows. */
 export function introReply(intro: Intro): string[] {
-  return INTRO_KEYS.map((key, i) => `  ${JSON.stringify(key)}: ${JSON.stringify(intro[key])}${i < INTRO_KEYS.length - 1 ? ',' : ''}`);
+  return INTRO_KEYS.map((key) => `  ${JSON.stringify(key)}: ${JSON.stringify(intro[key])}`);
 }

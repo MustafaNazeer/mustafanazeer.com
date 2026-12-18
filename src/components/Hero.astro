@@ -14,8 +14,8 @@ const intro = introFields(profile.intro);
   </h1>
   <p class="lede">
     <span class="ln"><span class="k">$</span> <span class="fn">curl</span> mustafanazeer.com/api/me</span>
-    {INTRO_KEYS.map((key, i) => (
-      <span class="ln">  <span class="k">"{key}"</span><span class="g">:</span> <span class="s">"{intro[key]}"</span>{i < INTRO_KEYS.length - 1 && <span class="g">,</span>}</span>
+    {INTRO_KEYS.map((key) => (
+      <span class="ln">  <span class="k">"{key}"</span><span class="g">:</span> <span class="s">"{intro[key]}"</span></span>
     ))}
   </p>
   <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore <span class="cur" aria-hidden="true"></span></p>
@@ -34,7 +34,7 @@ const intro = introFields(profile.intro);
   /* The name, as the answer to whoami in a terminal. */
   h1 {
     margin: 0 0 22px;
-    font: 500 clamp(40px, 4.6vw, 72px) / 1.02 var(--font-mono);
+    font: 500 clamp(36px, 4.15vw, 65px) / 1.02 var(--font-mono);
     letter-spacing: -0.03em;
     text-transform: lowercase;
     text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
@@ -42,7 +42,7 @@ const intro = introFields(profile.intro);
   h1 .who {
     display: block;
     margin: 0 0 14px 2px;
-    font: 500 clamp(12.5px, 0.95vw, 15px) / 1 var(--font-mono);
+    font: 500 clamp(11.5px, 0.85vw, 13.5px) / 1 var(--font-mono);
     letter-spacing: 0;
     color: #aeb8c8;
   }
@@ -71,7 +71,7 @@ const intro = introFields(profile.intro);
   }
   .lede {
     margin: 0;
-    font: clamp(12.5px, 1.05vw, 15px) / 1.75 var(--font-mono);
+    font: clamp(11.5px, 0.95vw, 13.5px) / 1.75 var(--font-mono);
     color: #e3e7ee;
     white-space: pre;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
@@ -96,7 +96,7 @@ const intro = introFields(profile.intro);
   .hint {
     display: inline-block;
     margin: 16px 0 0;
-    font: 13.5px/1.5 var(--font-mono);
+    font: 12.5px/1.5 var(--font-mono);
     background: rgba(8, 12, 28, 0.62);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(243, 239, 230, 0.18);
@@ -143,11 +143,11 @@ const intro = introFields(profile.intro);
       padding: 28px 20px 40px;
     }
     h1 {
-      font-size: clamp(36px, 10.6vw, 72px);
+      font-size: clamp(32px, 9.5vw, 65px);
     }
     /* The longest JSON line is 46 characters; this keeps it on screen down to small phones. */
     .lede {
-      font-size: min(12.5px, 3.2vw);
+      font-size: min(11.5px, 3.2vw);
     }
   }
 </style>

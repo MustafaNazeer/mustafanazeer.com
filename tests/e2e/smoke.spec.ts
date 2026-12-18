@@ -13,8 +13,8 @@ test('home shows the intro as the reply to curl /api/me, with one blinking curso
   const lines = page.locator('.copy .lede .ln');
   await expect(lines).toHaveText([
     '$ curl mustafanazeer.com/api/me',
-    '  "now": "Undergraduate AI Researcher @ UTA",',
-    '  "prev": "Full-Stack SWE Intern @ Lawly",',
+    '  "now": "Undergraduate AI Researcher @ UTA"',
+    '  "prev": "Full-Stack SWE Intern @ Lawly"',
     '  "edu": "Computer Science @ UT Arlington ’27"',
   ]);
   await expect(page.locator('.copy .cur')).toHaveCount(1);
