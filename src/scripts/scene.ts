@@ -16,9 +16,9 @@ import {
 // and is hidden only after it has shrunk back into the screen.
 const ZOOM_MS = 850;
 const SHRINK_MS = 550;
-// Closing is the opening backwards, a little slower: the shrink runs 50ms to 800ms, then the
-// window fades away on its screen from 800ms to 1100ms (Window.astro) before it is hidden.
-const CLOSE_MS = 1150;
+// Closing is the opening played backwards: the text fades out, the shrink runs 50ms to 600ms
+// (Window.astro), and then the camera pulls back over ZOOM_MS.
+const CLOSE_MS = SHRINK_MS + 50;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -220,7 +220,7 @@ export function initScene(): void {
     if (current === id) return;
     const gen = ++generation;
     clearTimeout(timer);
-    root.classList.remove('win-closing');
+    root.classList.remove('win-closing', 'cam-out');
     current = id;
     // A minimized window comes back at the same scroll position. It cannot have been zoomed,
     // since a zoomed window cannot be minimized.
@@ -300,6 +300,15 @@ export function initScene(): void {
       hideWindow(el);
       setStage(stageFor(null).t);
     };
+    // Animated, the camera then pulls back as the opening zoom reversed (cam-out in Site.astro).
+    const finishAnimated = () => {
+      if (gen !== generation) return;
+      root.classList.add('cam-out');
+      finish();
+      window.setTimeout(() => {
+        if (gen === generation) root.classList.remove('cam-out');
+      }, ZOOM_MS);
+    };
     if (!opts.animate || reduced() || !el.classList.contains('open')) {
       instantly(finish);
       return;
@@ -309,7 +318,7 @@ export function initScene(): void {
     root.classList.add('win-closing');
     const hot = document.querySelector(`a.hot[data-section="${id}"]`);
     setRect(el, opts.into ? opts.into() : stayed && hot ? boxOf(hot) : originBox(id));
-    timer = window.setTimeout(finish, CLOSE_MS);
+    timer = window.setTimeout(finishAnimated, CLOSE_MS);
   }
 
   /** Yellow dot: shrinks the window into a dock tab that brings it back where it was left. */

@@ -231,21 +231,17 @@ const { id } = Astro.props;
   html.js .win.opening {
     display: flex;
   }
-  /* Closing runs the opening backwards: the text fades out first, then the window shrinks into
-     its screen on the opening curve reversed, slow at first and fastest as it lands, so it meets
-     the screen in motion the way it leaves the screen when opening. Once it sits on the screen
-     it fades away over 0.3s, so it is clear before it is hidden at CLOSE_MS in scene.ts
-     instead of flashing off. */
+  /* Closing is the opening played backwards: the text fades out first, then the window shrinks
+     back into its screen in the same 0.55s on the opening curve reversed, and is hidden there,
+     where it first appeared. */
   html.js .win.closing {
-    opacity: 0;
-    transition-delay: 0.05s, 0.05s, 0.05s, 0.05s, 0.8s;
-    transition-duration: 0.75s, 0.75s, 0.75s, 0.75s, 0.3s;
+    transition-delay: 0.05s, 0.05s, 0.05s, 0.05s, 0s;
     transition-timing-function:
       cubic-bezier(0.8, 0, 0.8, 0.2),
       cubic-bezier(0.8, 0, 0.8, 0.2),
       cubic-bezier(0.8, 0, 0.8, 0.2),
       cubic-bezier(0.8, 0, 0.8, 0.2),
-      ease-out;
+      ease;
   }
   html.js .win .bar .back {
     display: block;

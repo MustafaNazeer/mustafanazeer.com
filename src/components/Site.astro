@@ -98,6 +98,17 @@ const { initial } = Astro.props;
   html.js.win-closing .shade {
     opacity: 0;
   }
+  /* The camera pulling back after a close is the opening zoom backwards: its curve reversed,
+     and the intro and shade return at its end, as they left at the start of the zoom in. */
+  html.js.cam-out .stage {
+    transition-timing-function: cubic-bezier(0.75, 0, 0.35, 1);
+  }
+  html.js.cam-out .copy {
+    transition-delay: 0.45s;
+  }
+  html.js.cam-out .shade {
+    transition-delay: 0.35s;
+  }
   /* Lets the script apply a state change in a single frame. */
   html.no-anim *,
   html.no-anim *::before,

@@ -655,12 +655,9 @@ test('closing runs the opening backwards', async ({ page }) => {
   await page.locator('#about .close').click();
   const seen = await frames;
   expect(seen.length).toBeGreaterThan(5);
-  // The window stays solid until it has shrunk all the way, then fades away at that size,
-  // fully clear before it is hidden.
+  // The window itself stays solid the whole way, as it is when it appears on opening.
   const landed = seen[seen.length - 1].w;
-  for (const f of seen) if (f.w > landed + 1) expect(f.win).toBe(1);
-  expect(seen.filter((f) => f.w <= landed + 1 && f.win > 0 && f.win < 1).length).toBeGreaterThan(2);
-  expect(seen[seen.length - 1].win).toBeLessThan(0.02);
+  for (const f of seen) expect(f.win).toBe(1);
   // The text is gone while the window is still more than half its size.
   const full = seen[0].w;
   const clear = seen.find((f) => f.text < 0.05)!;
