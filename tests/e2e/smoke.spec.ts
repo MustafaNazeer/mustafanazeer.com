@@ -7,3 +7,15 @@ test('home renders name', async ({ page }) => {
   await expect(h1).toContainText('Nazeer');
   await expect(page).toHaveTitle('Mustafa Nazeer');
 });
+
+test('home shows the intro as now / prev / edu lines, with one blinking cursor', async ({ page }) => {
+  await page.goto('/');
+  const lines = page.locator('.copy .lede .ln');
+  await expect(lines).toHaveText([
+    'now  = "Undergraduate AI Researcher @ UTA"',
+    'prev = "Full-Stack SWE Intern @ Lawly"',
+    'edu  = "Computer Science @ UT Arlington ’27"',
+  ]);
+  await expect(page.locator('.copy .cur')).toHaveCount(1);
+  await expect(page.locator('h1 .cur')).toHaveCount(1);
+});

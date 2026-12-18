@@ -2,12 +2,23 @@
 import { profile } from '../data/profile';
 
 const [first, ...rest] = profile.name.split(' ');
+// The intro lines, shown as code: now = "...", prev = "...", edu = "...".
+// "Prev." is dropped from the second line because its key already says it.
+const KEYS = ['now', 'prev', 'edu'];
+const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text: text.replace(/^Prev\. /, '') }));
 ---
 
 <div class="copy">
-  <h1>{first} <em>{rest.join(' ')}</em></h1>
-  <p class="lede">{profile.intro.split(' | ').map((line, i) => (i ? [<br />, line] : line))}</p>
-  <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore <span class="cur" aria-hidden="true"></span></p>
+  <h1>
+    <span class="who" aria-hidden="true"><b>$</b> whoami</span>
+    <span class="name"><span class="p" aria-hidden="true">~$</span>{first}<br /><em>{rest.join(' ')}</em><span class="cur" aria-hidden="true"></span></span>
+  </h1>
+  <p class="lede">
+    {lines.map(({ key, text }) => (
+      <span class="ln"><span class="k">{key}</span>{' '.repeat(5 - key.length)}<span class="g">= "</span>{text}<span class="g">"</span></span>
+    ))}
+  </p>
+  <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore</p>
 </div>
 
 <style>
@@ -20,29 +31,56 @@ const [first, ...rest] = profile.name.split(' ');
     max-width: min(36vw, 520px);
     transition: opacity 0.4s, transform 0.4s;
   }
+  /* The name, as the answer to whoami in a terminal. */
   h1 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(56px, 8vw, 128px);
-    line-height: 0.88;
-    letter-spacing: -0.01em;
-    margin: 0 0 20px;
+    margin: 0 0 22px;
+    font: 500 clamp(46px, 5.4vw, 84px) / 1.02 var(--font-mono);
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
     text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
   }
-  h1 em {
+  h1 .who {
     display: block;
-    font-style: italic;
+    margin: 0 0 14px 2px;
+    font: 500 clamp(14px, 1.1vw, 17px) / 1 var(--font-mono);
+    letter-spacing: 0;
+    color: #aeb8c8;
+  }
+  h1 .who b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  h1 .name {
+    display: block;
+  }
+  h1 .p {
+    color: var(--accent);
+    font-size: 0.45em;
+    vertical-align: 0.4em;
+    margin-right: 0.35em;
+  }
+  h1 em {
+    font-style: normal;
     color: var(--accent);
   }
   .lede {
     margin: 0;
-    font-size: clamp(16px, 1.3vw, 19px);
-    line-height: 1.6;
-    color: #e9e4da;
+    font: clamp(12.5px, 0.95vw, 13.5px) / 1.75 var(--font-mono);
+    color: #e3e7ee;
+    white-space: pre;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
   }
-  /* Styled as a terminal prompt with a blinking cursor. The blink fades nothing and moves
-     nothing, so it stays on even when the device asks for reduced motion. */
+  .ln {
+    display: block;
+  }
+  .k {
+    color: var(--accent);
+  }
+  .g {
+    color: #7f8aa0;
+  }
+  /* Styled as a terminal prompt. The name's cursor blinks; the blink fades nothing and
+     moves nothing, so it stays on even when the device asks for reduced motion. */
   .hint {
     display: inline-block;
     margin: 16px 0 0;
@@ -58,12 +96,14 @@ const [first, ...rest] = profile.name.split(' ');
     color: var(--accent);
     font-weight: 500;
   }
+  /* The block cursor after the name. */
   .cur {
     display: inline-block;
-    width: 8px;
-    height: 15px;
+    width: 0.5em;
+    height: 0.9em;
+    margin-left: 0.12em;
     background: var(--accent);
-    vertical-align: -2px;
+    vertical-align: -0.08em;
     animation: blink 1s steps(1) infinite;
   }
   @keyframes blink {
@@ -92,7 +132,7 @@ const [first, ...rest] = profile.name.split(' ');
       padding: 28px 20px 40px;
     }
     h1 {
-      font-size: clamp(56px, 16vw, 110px);
+      font-size: clamp(40px, 12.5vw, 84px);
     }
   }
 </style>
