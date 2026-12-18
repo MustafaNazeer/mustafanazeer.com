@@ -16,8 +16,9 @@ import {
 // and is hidden only after it has shrunk back into the screen.
 const ZOOM_MS = 850;
 const SHRINK_MS = 550;
-// Closing is the opening backwards: the shrink starts 50ms in, after the text begins fading.
-const CLOSE_MS = SHRINK_MS + 50;
+// Closing is the opening backwards, a little slower: the shrink runs 50ms to 800ms and the
+// window fades out over 600ms to 750ms (Window.astro), so it is clear before it is hidden.
+const CLOSE_MS = 820;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
