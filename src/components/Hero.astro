@@ -11,14 +11,14 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
 <div class="copy">
   <h1>
     <span class="who" aria-hidden="true"><b>$</b> whoami</span>
-    <span class="name"><span class="p" aria-hidden="true">~$</span>{first}<br /><em>{rest.join(' ')}</em><span class="cur" aria-hidden="true"></span></span>
+    <span class="name"><span class="p" aria-hidden="true">~$</span>{first}<br /><em>{rest.join(' ')}</em><span class="block" aria-hidden="true"></span></span>
   </h1>
   <p class="lede">
     {lines.map(({ key, text }) => (
       <span class="ln"><span class="k">{key}</span>{' '.repeat(5 - key.length)}<span class="g">=</span> <span class="k">"</span>{text}<span class="k">"</span></span>
     ))}
   </p>
-  <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore</p>
+  <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore <span class="cur" aria-hidden="true"></span></p>
 </div>
 
 <style>
@@ -79,8 +79,8 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
   .g {
     color: #7f8aa0;
   }
-  /* Styled as a terminal prompt. The name's cursor blinks; the blink fades nothing and
-     moves nothing, so it stays on even when the device asks for reduced motion. */
+  /* Styled as a terminal prompt with a blinking cursor. The blink fades nothing and moves
+     nothing, so it stays on even when the device asks for reduced motion. */
   .hint {
     display: inline-block;
     margin: 16px 0 0;
@@ -96,14 +96,22 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
     color: var(--accent);
     font-weight: 500;
   }
-  /* The block cursor after the name. */
-  .cur {
+  /* A steady block after the name, like a terminal waiting at the prompt. */
+  h1 .block {
     display: inline-block;
     width: 0.5em;
     height: 0.9em;
     margin-left: 0.12em;
     background: var(--accent);
     vertical-align: -0.08em;
+  }
+  /* The blinking cursor at the end of the hint. */
+  .cur {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--accent);
+    vertical-align: -2px;
     animation: blink 1s steps(1) infinite;
   }
   @keyframes blink {
