@@ -91,7 +91,6 @@ const ZOOM_SCALE_MAX = 1.08;
 const ZOOM_SCALE_ADJUST: Record<string, number> = {
   contact: 0.9,
   resume: 0.9,
-  skills: 1.12,
 };
 
 /**

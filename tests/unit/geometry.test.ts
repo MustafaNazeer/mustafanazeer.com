@@ -178,11 +178,11 @@ describe('zoomScale', () => {
     expect(zoomScale({ w: 3840, h: 2160 }, 'about')).toBe(1.08);
   });
 
-  it('makes Contact and Resume a little smaller and Skills a little bigger', () => {
+  it('makes Contact and Resume a little smaller, and leaves the rest alone', () => {
     const base = zoomScale({ w: 1440, h: 900 }, 'about');
     expect(zoomScale({ w: 1440, h: 900 }, 'contact')).toBeLessThan(base);
     expect(zoomScale({ w: 1440, h: 900 }, 'resume')).toBeLessThan(base);
-    expect(zoomScale({ w: 1440, h: 900 }, 'skills')).toBeGreaterThan(base);
+    expect(zoomScale({ w: 1440, h: 900 }, 'skills')).toBe(base);
   });
 
   it('does nothing on phones, where the window already fills the screen', () => {
