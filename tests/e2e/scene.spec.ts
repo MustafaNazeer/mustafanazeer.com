@@ -159,7 +159,7 @@ test.describe('desktop', () => {
     await page.click('#contact .zoom');
     await expect.poll(() => content.evaluate((c) => Number(getComputedStyle(c).zoom))).toBeCloseTo(zoomScale({ w: 1440, h: 900 }, 'contact'), 2);
     await settled(page, 'contact');
-    expect((await title.boundingBox())!.height).toBeGreaterThan(before * 1.2);
+    expect((await title.boundingBox())!.height).toBeGreaterThan(before * 1.1);
     // Contact still never scrolls when zoomed.
     const body = page.locator('#contact .body');
     expect(await body.evaluate((b) => b.scrollHeight <= b.clientHeight + 1)).toBe(true);
