@@ -655,9 +655,11 @@ test('closing runs the opening backwards', async ({ page }) => {
   await page.locator('#about .close').click();
   const seen = await frames;
   expect(seen.length).toBeGreaterThan(5);
-  // The window stays solid while it shrinks, then fades out at the very end, fully clear
-  // before it is hidden.
-  for (const f of seen.slice(0, Math.floor(seen.length / 2))) expect(f.win).toBe(1);
+  // The window stays solid until it has shrunk all the way, then fades away at that size,
+  // fully clear before it is hidden.
+  const landed = seen[seen.length - 1].w;
+  for (const f of seen) if (f.w > landed + 1) expect(f.win).toBe(1);
+  expect(seen.filter((f) => f.w <= landed + 1 && f.win > 0 && f.win < 1).length).toBeGreaterThan(2);
   expect(seen[seen.length - 1].win).toBeLessThan(0.02);
   // The text is gone while the window is still more than half its size.
   const full = seen[0].w;
@@ -665,7 +667,8 @@ test('closing runs the opening backwards', async ({ page }) => {
   expect(clear.w).toBeGreaterThan(full / 2);
   // The shrink speeds up into the screen: the last stretch moves more than the first.
   const firstStep = seen[0].w - seen[Math.min(3, seen.length - 1)].w;
-  const lastStep = seen[Math.max(0, seen.length - 4)].w - seen[seen.length - 1].w;
+  const moving = seen.filter((f) => f.w > landed + 1);
+  const lastStep = moving[Math.max(0, moving.length - 4)].w - landed;
   expect(lastStep).toBeGreaterThan(firstStep);
 });
 
