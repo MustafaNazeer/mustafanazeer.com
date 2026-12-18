@@ -98,14 +98,14 @@ test('nav order', async ({ page }) => {
   ]);
 });
 
-test('wide nav shows links as [about] but keeps plain link names', async ({ page }) => {
+test('wide nav shows plain lowercase links without brackets', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const link = page.locator('nav ul a').first();
   await expect(link).toHaveAccessibleName('About');
   expect(await link.innerText()).toBe('about');
   const marks = await link.evaluate((a) => [getComputedStyle(a, '::before').content, getComputedStyle(a, '::after').content]);
-  expect(marks.map((m) => m.slice(0, 3))).toEqual(['"["', '"]"']);
+  expect(marks).toEqual(['none', 'none']);
 });
 
 test('stage has one hotspot per section', async ({ page }) => {

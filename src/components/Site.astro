@@ -70,6 +70,8 @@ const { initial } = Astro.props;
       height: auto;
       min-height: 0;
       overflow: visible;
+      /* Hover labels of screens near the edge would otherwise widen the page sideways. */
+      overflow-x: clip;
       padding-top: 72px;
     }
     .shade {

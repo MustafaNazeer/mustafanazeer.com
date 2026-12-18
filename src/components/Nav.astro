@@ -97,21 +97,6 @@ import { SECTIONS } from '../data/sections';
       opacity: 1;
       text-transform: lowercase;
     }
-    /* Each link reads as [about]. The brackets are drawn, not text, so screen readers
-       still announce plain names. */
-    nav ul a::before,
-    nav ul a::after {
-      color: var(--accent);
-      opacity: 0.8;
-    }
-    nav ul a::before {
-      content: '[';
-      content: '[' / '';
-    }
-    nav ul a::after {
-      content: ']';
-      content: ']' / '';
-    }
     nav ul li + li::before {
       content: '|';
       content: '|' / '';

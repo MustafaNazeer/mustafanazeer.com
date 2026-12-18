@@ -1,11 +1,10 @@
 ---
 import { profile } from '../data/profile';
+import { INTRO_KEYS, introFields } from '../lib/intro';
 
 const [first, ...rest] = profile.name.split(' ');
-// The intro lines, shown as code: now = "...", prev = "...", edu = "...".
-// "Prev." is dropped from the second line because its key already says it.
-const KEYS = ['now', 'prev', 'edu'];
-const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text: text.replace(/^Prev\. /, '') }));
+// The intro, shown as the JSON reply to a curl call. The site really serves it at /api/me.
+const intro = introFields(profile.intro);
 ---
 
 <div class="copy">
@@ -14,9 +13,12 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
     <span class="name"><span class="p" aria-hidden="true">~$</span>{first}<br /><em>{rest.join(' ')}</em></span>
   </h1>
   <p class="lede">
-    {lines.map(({ key, text }) => (
-      <span class="ln"><span class="k">{key}</span>{' '.repeat(5 - key.length)}<span class="g">=</span> <span class="k">"</span>{text}<span class="k">"</span></span>
+    <span class="ln"><span class="k">$</span> <span class="fn">curl</span> mustafanazeer.com/api/me</span>
+    <span class="ln g">{'{'}</span>
+    {INTRO_KEYS.map((key, i) => (
+      <span class="ln">  <span class="k">"{key}"</span><span class="g">:</span> <span class="s">"{intro[key]}"</span>{i < INTRO_KEYS.length - 1 && <span class="g">,</span>}</span>
     ))}
+    <span class="ln g">{'}'}</span>
   </p>
   <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore <span class="cur" aria-hidden="true"></span></p>
 </div>
@@ -85,6 +87,12 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
   .g {
     color: #7f8aa0;
   }
+  .fn {
+    color: #7fc8f8;
+  }
+  .s {
+    color: #b9dc8f;
+  }
   /* Styled as a terminal prompt with a blinking cursor. The blink fades nothing and moves
      nothing, so it stays on even when the device asks for reduced motion. */
   .hint {
@@ -138,6 +146,10 @@ const lines = profile.intro.split(' | ').map((text, i) => ({ key: KEYS[i], text:
     }
     h1 {
       font-size: clamp(36px, 10.6vw, 72px);
+    }
+    /* The longest JSON line is 46 characters; this keeps it on screen down to small phones. */
+    .lede {
+      font-size: min(12.5px, 3.2vw);
     }
   }
 </style>
