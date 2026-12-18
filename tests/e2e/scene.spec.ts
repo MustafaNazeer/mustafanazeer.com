@@ -159,7 +159,8 @@ test.describe('desktop', () => {
     await page.click('#contact .zoom');
     await expect.poll(() => content.evaluate((c) => Number(getComputedStyle(c).zoom))).toBeCloseTo(zoomScale({ w: 1440, h: 900 }, 'contact'), 2);
     await settled(page, 'contact');
-    expect((await title.boundingBox())!.height).toBeGreaterThan(before * 1.02);
+    const scale = zoomScale({ w: 1440, h: 900 }, 'contact');
+    expect(Math.abs((await title.boundingBox())!.height / before - scale)).toBeLessThan(0.03);
     // The contents keep their usual width and sit in the middle of the screen.
     const box = (await content.boundingBox())!;
     expect(Math.abs(box.x + box.width / 2 - 720)).toBeLessThan(2);
