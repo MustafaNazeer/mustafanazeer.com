@@ -35,6 +35,16 @@ export function initScene(): void {
   let generation = 0;
   let trigger: HTMLElement | null = null;
   let timer = 0;
+  // Green dot: the open window fills the viewport. Reset whenever another window opens.
+  let zoomed = false;
+  // Yellow dot: minimized windows, with what to restore when they open again.
+  const docked = new Map<SectionId, { scroll: number; zoomed: boolean }>();
+  const dock = document.createElement('div');
+  dock.id = 'dock';
+  dock.hidden = true;
+  dock.setAttribute('role', 'group');
+  dock.setAttribute('aria-label', 'Minimized windows');
+  document.body.append(dock);
 
   const viewport = (): Size => ({ w: window.innerWidth, h: window.innerHeight });
   const portrait = () => isPortraitLayout(viewport());
@@ -86,7 +96,7 @@ export function initScene(): void {
   }
 
   function hideWindow(el: HTMLElement) {
-    el.classList.remove('open', 'opening');
+    el.classList.remove('open', 'opening', 'max');
     el.removeAttribute('style');
     el.removeAttribute('role');
     el.removeAttribute('aria-modal');
@@ -98,7 +108,7 @@ export function initScene(): void {
     root.classList.toggle('zoomed', open);
     hero.inert = open;
     // On phones the window covers the nav; on wider screens the nav stays usable to switch windows.
-    nav.inert = open && windowBox(viewport()).top === 0;
+    nav.inert = open && windowBox(viewport(), current ?? undefined, zoomed).top === 0;
     document.body.style.overflow = open ? 'hidden' : '';
     for (const a of document.querySelectorAll<HTMLElement>('nav a[data-section]')) {
       if (a.dataset.section === current) a.setAttribute('aria-current', 'page');
@@ -106,14 +116,50 @@ export function initScene(): void {
     }
   }
 
-  function showFinal(el: HTMLElement) {
+  /** Marks the window and its green dot with the zoom state. */
+  function showZoom(el: HTMLElement) {
+    el.classList.toggle('max', zoomed);
+    el.querySelector('.zoom')?.setAttribute('aria-label', zoomed ? 'Restore window size' : 'Zoom window');
+  }
+
+  function showFinal(el: HTMLElement, scroll = 0) {
     el.classList.add('opening', 'open');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
-    setRect(el, windowBox(viewport(), el.id));
+    showZoom(el);
+    setRect(el, windowBox(viewport(), el.id, zoomed));
     const body = el.querySelector<HTMLElement>('.body')!;
+    body.scrollTop = scroll;
+    // Text reflows while the window grows and the browser shifts the scroll to follow it, so
+    // a restored position is set again once the window has its final size.
+    if (scroll) {
+      const gen = generation;
+      window.setTimeout(() => {
+        if (gen === generation) body.scrollTop = scroll;
+      }, SHRINK_MS);
+    }
     body.tabIndex = body.scrollHeight > body.clientHeight ? 0 : -1;
     el.querySelector<HTMLElement>('.back')!.focus({ preventScroll: true });
+  }
+
+  /** The dock tab for a minimized window, made if it does not exist yet. */
+  function addTab(id: SectionId): HTMLButtonElement {
+    let tab = dock.querySelector<HTMLButtonElement>(`button[data-section="${id}"]`);
+    if (!tab) {
+      tab = document.createElement('button');
+      tab.type = 'button';
+      tab.dataset.section = id;
+      tab.setAttribute('aria-label', `Restore the ${byId.get(id)!.label} window`);
+      tab.append(document.createElement('i'), `~/${id}`);
+      dock.append(tab);
+    }
+    dock.hidden = false;
+    return tab;
+  }
+
+  function removeTab(id: SectionId) {
+    dock.querySelector(`button[data-section="${id}"]`)?.remove();
+    dock.hidden = !dock.children.length;
   }
 
   function navigate(path: string) {
@@ -127,6 +173,12 @@ export function initScene(): void {
     const gen = ++generation;
     clearTimeout(timer);
     current = id;
+    // A minimized window comes back as it was left: same scroll position and zoom.
+    const saved = docked.get(id);
+    docked.delete(id);
+    removeTab(id);
+    zoomed = saved?.zoomed ?? false;
+    const scroll = saved?.scroll ?? 0;
     for (const s of SECTIONS) if (s.id !== id) hideWindow(win(s.id));
     syncChrome();
     const el = win(id);
@@ -135,7 +187,7 @@ export function initScene(): void {
     if (!opts.animate || reduced()) {
       instantly(() => {
         setStage(t);
-        showFinal(el);
+        showFinal(el, scroll);
       });
       return;
     }
@@ -146,7 +198,7 @@ export function initScene(): void {
         el.classList.add('opening');
         setRect(el, originBox(id));
       });
-      showFinal(el);
+      showFinal(el, scroll);
     };
     if (t) {
       setStage(t);
@@ -156,21 +208,27 @@ export function initScene(): void {
     }
   }
 
-  function close(opts: { push: boolean; animate: boolean }) {
+  /**
+   * `into` is where the window shrinks to (its screen in the scene by default), and `focus`
+   * is where focus goes afterwards (by default what opened it).
+   */
+  function close(opts: { push: boolean; animate: boolean; into?: () => Box; focus?: HTMLElement }) {
     if (opts.push) navigate('/');
     if (current === null) return;
     const gen = ++generation;
     clearTimeout(timer);
     const id = current;
     current = null;
+    zoomed = false;
     syncChrome();
     const el = win(id);
     el.removeAttribute('role');
     el.removeAttribute('aria-modal');
     const back = trigger;
     trigger = null;
-    const target =
-      back && back.isConnected && back.checkVisibility()
+    const target = opts.focus
+      ? opts.focus
+      : back && back.isConnected && back.checkVisibility()
         ? back
         : portrait() && menuButton.checkVisibility()
           ? menuButton
@@ -187,8 +245,32 @@ export function initScene(): void {
       return;
     }
     el.classList.remove('open');
-    setRect(el, originBox(id));
+    setRect(el, opts.into ? opts.into() : originBox(id));
     timer = window.setTimeout(finish, SHRINK_MS);
+  }
+
+  /** Yellow dot: shrinks the window into a dock tab that brings it back as it was. */
+  function minimize() {
+    if (current === null) return;
+    const id = current;
+    const body = win(id).querySelector<HTMLElement>('.body')!;
+    docked.set(id, { scroll: body.scrollTop, zoomed });
+    const tab = addTab(id);
+    const into = (): Box => {
+      const r = tab.getBoundingClientRect();
+      return { left: r.left, top: r.top, width: r.width, height: r.height };
+    };
+    close({ push: true, animate: true, into, focus: tab });
+  }
+
+  /** Green dot: the window fills the viewport, or goes back to its usual size. */
+  function toggleZoom() {
+    if (current === null) return;
+    zoomed = !zoomed;
+    const el = win(current);
+    showZoom(el);
+    setRect(el, windowBox(viewport(), current, zoomed));
+    syncChrome();
   }
 
   function syncToLocation(animate: boolean) {
@@ -205,7 +287,7 @@ export function initScene(): void {
   function onResize() {
     instantly(() => {
       setStage(stageFor(current).t);
-      if (current && win(current).classList.contains('open')) setRect(win(current), windowBox(viewport(), current));
+      if (current && win(current).classList.contains('open')) setRect(win(current), windowBox(viewport(), current, zoomed));
       syncChrome();
     });
   }
@@ -266,6 +348,15 @@ export function initScene(): void {
     if (copy) return copyEmail(copy);
     // The back button and the red dot both close the window.
     if (t.closest('.win .back, .win .close')) return close({ push: true, animate: true });
+    if (t.closest('.win .min')) return minimize();
+    if (t.closest('.win .zoom')) return toggleZoom();
+    // A dock tab reopens its window, even over another open one.
+    const tab = t.closest<HTMLButtonElement>('#dock button');
+    if (tab) {
+      const id = tab.dataset.section;
+      if (isSection(id)) open(id, { push: true, animate: true, from: null });
+      return;
+    }
     if (t.closest('#menu-button')) return setMenu(!menu.classList.contains('open'));
     // A click anywhere outside the open window, other than the menu, closes it.
     if (pressedOutside && outsideOpenWindow(t)) {

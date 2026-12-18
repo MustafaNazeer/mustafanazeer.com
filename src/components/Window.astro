@@ -10,6 +10,13 @@ const { id } = Astro.props;
     <button class="dot close" type="button" aria-label="Close window">
       <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.75 3.75l4.5 4.5m0-4.5l-4.5 4.5" /></svg>
     </button>
+    <button class="dot min" type="button" aria-label="Minimize window">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 6h5.5" /></svg>
+    </button>
+    <button class="dot zoom" type="button" aria-label="Zoom window">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 3.25v5.5M3.25 6h5.5" /></svg>
+    </button>
+    <!-- Plain dots where the buttons do nothing: without scripting, and green on phones. -->
     <i class="dot red"></i><i class="dot yellow"></i><i class="dot green"></i>
     <span class="t">~/{id}</span>
     <button class="back" type="button">esc / back</button>
@@ -52,40 +59,49 @@ const { id } = Astro.props;
   .win .bar .close {
     background: #ff5f57;
   }
-  .win .bar .yellow {
+  .win .bar .yellow,
+  .win .bar .min {
     background: #febc2e;
   }
-  .win .bar .green {
+  .win .bar .green,
+  .win .bar .zoom {
     background: #28c840;
   }
-  /* Without scripting there is nothing to close, so a plain red dot stands in for the button. */
-  .win .bar .close {
+  .win .bar button.dot {
     display: none;
     position: relative;
     padding: 0;
     border: 0;
     cursor: pointer;
   }
-  html.js .win .bar .close {
+  html.js .win .bar button.dot {
     display: inline-block;
   }
-  html.js .win .bar .red {
+  html.js .win .bar i.dot {
     display: none;
   }
+  /* Phones: the window already fills the screen, so green has nothing to do. */
+  @media (max-width: 700px) {
+    html.js .win .bar button.zoom {
+      display: none;
+    }
+    html.js .win .bar i.green {
+      display: inline-block;
+    }
+  }
   /* A bigger invisible target than the 12px dot. */
-  .win .bar .close::before {
+  .win .bar button.dot::before {
     content: '';
     position: absolute;
-    inset: -6px;
+    inset: -4px;
   }
-  /* The X shows on hover or keyboard focus. */
-  .win .bar .close svg {
+  /* The symbol fades in on hover or keyboard focus. */
+  .win .bar button.dot svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     fill: none;
-    stroke: rgba(70, 0, 0, 0.7);
     stroke-width: 1.4;
     stroke-linecap: round;
     opacity: 0;
@@ -94,17 +110,26 @@ const { id } = Astro.props;
       opacity 0.18s ease,
       transform 0.18s ease;
   }
-  .win .bar .close:hover svg,
-  .win .bar .close:focus-visible svg {
+  .win .bar .close svg {
+    stroke: rgba(70, 0, 0, 0.7);
+  }
+  .win .bar .min svg {
+    stroke: rgba(90, 50, 0, 0.75);
+  }
+  .win .bar .zoom svg {
+    stroke: rgba(0, 70, 0, 0.7);
+  }
+  .win .bar button.dot:hover svg,
+  .win .bar button.dot:focus-visible svg {
     opacity: 1;
     transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .win .bar .close svg {
+    .win .bar button.dot svg {
       transform: none;
     }
   }
-  .win .bar .close:focus-visible {
+  .win .bar button.dot:focus-visible {
     outline: 2px solid var(--window-ink);
     outline-offset: 2px;
   }
@@ -209,6 +234,62 @@ const { id } = Astro.props;
   @media (max-width: 700px) {
     html.js .win {
       border-radius: 0;
+    }
+  }
+  /* Zoomed with the green dot: the window fills the browser, so no rounded corners. */
+  html.js .win.max {
+    border-radius: 0;
+  }
+
+  /* Minimized windows wait here as tabs, like a dock. */
+  #dock {
+    position: fixed;
+    z-index: 25;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+  #dock[hidden] {
+    display: none;
+  }
+  #dock button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--window-bar);
+    color: #3a2a14;
+    font: 500 13px var(--font-mono);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    animation: dock-in 0.25s ease;
+  }
+  #dock button:hover {
+    filter: brightness(1.05);
+  }
+  #dock button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  #dock button i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #febc2e;
+  }
+  @keyframes dock-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #dock button {
+      animation: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {

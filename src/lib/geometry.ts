@@ -69,8 +69,9 @@ const WINDOW_MAX_FOR: Record<string, Size> = {
   research: { w: 1200, h: 900 },
 };
 
-export function windowBox(viewport: Size, id?: string): Box {
-  if (viewport.w <= 700) {
+/** `zoomed` is the green dot's state: the window then fills the whole viewport, as on phones. */
+export function windowBox(viewport: Size, id?: string, zoomed = false): Box {
+  if (zoomed || viewport.w <= 700) {
     return { left: 0, top: 0, width: viewport.w, height: viewport.h };
   }
   const max = (id && WINDOW_MAX_FOR[id]) || WINDOW_MAX;

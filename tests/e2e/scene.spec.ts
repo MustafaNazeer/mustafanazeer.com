@@ -9,6 +9,11 @@ const visibleWindowIds = (page: Page) =>
 /** Waits until the window has finished growing, so geometry checks see its final box. */
 async function waitOpen(page: Page, id: string) {
   await expect(page.locator(`#${id} .back`)).toBeFocused();
+  await settled(page, id);
+}
+
+/** Waits until the window has stopped moving or resizing. */
+async function settled(page: Page, id: string) {
   await page.waitForFunction(
     (sel) => document.querySelector(sel)!.getAnimations({ subtree: true }).length === 0,
     `#${id}`,
@@ -105,6 +110,58 @@ test.describe('desktop', () => {
     await page.click('#about .close');
     await expect.poll(() => visibleWindowIds(page)).toEqual([]);
     await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('the green dot zooms the window to fill the browser and back', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    await page.click('#about .zoom');
+    await settled(page, 'about');
+    await expect.poll(() => page.locator('#about').boundingBox()).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
+    await expect(page.locator('#about .zoom')).toHaveAttribute('aria-label', 'Restore window size');
+    // The window now covers the nav, so the nav is out of reach.
+    await expect.poll(() => page.locator('nav').evaluate((n) => (n as HTMLElement).inert)).toBe(true);
+    await page.click('#about .zoom');
+    await settled(page, 'about');
+    const usual = windowBox({ w: 1440, h: 900 }, 'about');
+    await expect.poll(() => page.locator('#about').boundingBox()).toEqual({ x: usual.left, y: usual.top, width: usual.width, height: usual.height });
+    await expect.poll(() => page.locator('nav').evaluate((n) => (n as HTMLElement).inert)).toBe(false);
+  });
+
+  test('the yellow dot minimizes to a dock tab that restores the window as it was', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=research]');
+    await waitOpen(page, 'research');
+    await page.click('#research .zoom');
+    await settled(page, 'research');
+    await expect.poll(() => page.locator('#research').boundingBox()).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
+    await page.locator('#research .body').evaluate((b) => (b.scrollTop = 200));
+    const scrolled = await page.locator('#research .body').evaluate((b) => b.scrollTop);
+    expect(scrolled).toBeGreaterThan(0);
+    await page.click('#research .min');
+    await expect.poll(() => visibleWindowIds(page)).toEqual([]);
+    await expect(page).toHaveURL(/\/$/);
+    const tab = page.locator('#dock button');
+    await expect(tab).toHaveText('~/research');
+    await expect(tab).toBeFocused();
+    await tab.click();
+    await waitOpen(page, 'research');
+    await expect(page).toHaveURL(/\/research$/);
+    await expect(page.locator('#dock')).toBeHidden();
+    await expect.poll(() => page.locator('#research .body').evaluate((b) => b.scrollTop)).toBe(scrolled);
+    await expect.poll(() => page.locator('#research').boundingBox()).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
+  });
+
+  test('a dock tab goes away when its window opens another way', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    await page.click('#about .min');
+    await expect(page.locator('#dock button')).toHaveText('~/about');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    await expect(page.locator('#dock')).toBeHidden();
   });
 
   test('back and forward', async ({ page }) => {
@@ -209,6 +266,16 @@ test('long content scrolls inside', async ({ page }) => {
   await page.mouse.wheel(0, 400);
   await expect.poll(() => body.evaluate((b) => b.scrollTop)).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('phones show green as a plain dot, since the window already fills the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/about');
+  await waitOpen(page, 'about');
+  await expect(page.locator('#about .zoom')).toBeHidden();
+  await expect(page.locator('#about i.green')).toBeVisible();
+  await expect(page.locator('#about .close')).toBeVisible();
+  await expect(page.locator('#about .min')).toBeVisible();
 });
 
 test('phone menu', async ({ page }) => {

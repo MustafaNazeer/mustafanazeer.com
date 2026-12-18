@@ -130,6 +130,9 @@ describe('windowBox', () => {
 
   it('the Portfolio and Research windows may grow larger on big screens', () => {
     expect(windowBox({ w: 1440, h: 900 }, 'portfolio')).toEqual({ left: 120, top: 80, width: 1200, height: 780 });
+    // Zoomed with the green dot: the whole viewport, whatever the window.
+    expect(windowBox({ w: 1440, h: 900 }, 'about', true)).toEqual({ left: 0, top: 0, width: 1440, height: 900 });
+    expect(windowBox({ w: 1440, h: 900 }, 'portfolio', true)).toEqual({ left: 0, top: 0, width: 1440, height: 900 });
     expect(windowBox({ w: 1920, h: 1080 }, 'portfolio')).toEqual({ left: 360, top: 90, width: 1200, height: 900 });
     expect(windowBox({ w: 1440, h: 900 }, 'research')).toEqual(windowBox({ w: 1440, h: 900 }, 'portfolio'));
     expect(windowBox({ w: 1440, h: 900 }, 'about')).toEqual(windowBox({ w: 1440, h: 900 }));
