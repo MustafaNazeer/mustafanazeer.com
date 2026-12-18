@@ -627,7 +627,7 @@ test('phones keep the Portfolio window at full size', async ({ page }) => {
   expect(box.width / box.height).toBeCloseTo(1.6, 1);
 });
 
-test('a closing window fades out fully before it is hidden', async ({ page }) => {
+test('closing runs the opening backwards', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/about');
   const about = page.locator('#about');
@@ -635,13 +635,18 @@ test('a closing window fades out fully before it is hidden', async ({ page }) =>
   // Watch every frame from the start of the close until the window is hidden.
   const frames = page.evaluate(
     () =>
-      new Promise<number[]>((done) => {
+      new Promise<{ win: number; text: number; w: number }[]>((done) => {
         const e = document.getElementById('about')!;
-        const seen: number[] = [];
+        const body = e.querySelector('.body')!;
+        const seen: { win: number; text: number; w: number }[] = [];
         const tick = () => {
-          const s = getComputedStyle(e);
-          if (s.display === 'none') return done(seen);
-          if (e.classList.contains('closing')) seen.push(parseFloat(s.opacity));
+          if (getComputedStyle(e).display === 'none') return done(seen);
+          if (e.classList.contains('closing'))
+            seen.push({
+              win: parseFloat(getComputedStyle(e).opacity),
+              text: parseFloat(getComputedStyle(body).opacity),
+              w: e.getBoundingClientRect().width,
+            });
           requestAnimationFrame(tick);
         };
         tick();
@@ -650,9 +655,16 @@ test('a closing window fades out fully before it is hidden', async ({ page }) =>
   await page.locator('#about .close').click();
   const seen = await frames;
   expect(seen.length).toBeGreaterThan(5);
-  // It fades the whole way: the last frames before it disappears are clear.
-  expect(seen[seen.length - 1]).toBeLessThan(0.02);
-  expect(Math.max(...seen.slice(-3))).toBeLessThan(0.05);
+  // The window itself stays solid, as it is when it first appears on opening.
+  for (const f of seen) expect(f.win).toBe(1);
+  // The text is gone while the window is still more than half its size.
+  const full = seen[0].w;
+  const clear = seen.find((f) => f.text < 0.05)!;
+  expect(clear.w).toBeGreaterThan(full / 2);
+  // The shrink speeds up into the screen: the last stretch moves more than the first.
+  const firstStep = seen[0].w - seen[Math.min(3, seen.length - 1)].w;
+  const lastStep = seen[Math.max(0, seen.length - 4)].w - seen[seen.length - 1].w;
+  expect(lastStep).toBeGreaterThan(firstStep);
 });
 
 test('a minimized window grows back out of its dock tab without moving the camera', async ({ page }) => {

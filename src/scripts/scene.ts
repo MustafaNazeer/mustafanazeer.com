@@ -16,8 +16,8 @@ import {
 // and is hidden only after it has shrunk back into the screen.
 const ZOOM_MS = 850;
 const SHRINK_MS = 550;
-// A closing window keeps fading a little after it has shrunk, then is hidden.
-const CLOSE_MS = 700;
+// Closing is the opening backwards: the shrink starts 50ms in, after the text begins fading.
+const CLOSE_MS = SHRINK_MS + 50;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -219,6 +219,7 @@ export function initScene(): void {
     if (current === id) return;
     const gen = ++generation;
     clearTimeout(timer);
+    root.classList.remove('win-closing');
     current = id;
     // A minimized window comes back at the same scroll position. It cannot have been zoomed,
     // since a zoomed window cannot be minimized.
@@ -294,6 +295,7 @@ export function initScene(): void {
 
     const finish = () => {
       if (gen !== generation) return;
+      root.classList.remove('win-closing');
       hideWindow(el);
       setStage(stageFor(null).t);
     };
@@ -303,15 +305,10 @@ export function initScene(): void {
     }
     el.classList.remove('open');
     el.classList.add('closing');
+    root.classList.add('win-closing');
     const hot = document.querySelector(`a.hot[data-section="${id}"]`);
     setRect(el, opts.into ? opts.into() : stayed && hot ? boxOf(hot) : originBox(id));
-    // The camera pulls back as soon as the window has shrunk; the window finishes fading first.
-    timer = window.setTimeout(() => {
-      if (gen === generation) setStage(stageFor(null).t);
-    }, SHRINK_MS);
-    window.setTimeout(() => {
-      if (gen === generation) hideWindow(el);
-    }, CLOSE_MS);
+    timer = window.setTimeout(finish, CLOSE_MS);
   }
 
   /** Yellow dot: shrinks the window into a dock tab that brings it back where it was left. */

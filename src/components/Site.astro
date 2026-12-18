@@ -87,11 +87,15 @@ const { initial } = Astro.props;
   html.js .windows {
     display: contents;
   }
-  html.js.zoomed .copy {
+  /* While a window is open, and while it is closing (the intro comes back only once the camera
+     starts pulling out, the reverse of how it leaves on opening). */
+  html.js.zoomed .copy,
+  html.js.win-closing .copy {
     opacity: 0;
     transform: translateY(20px);
   }
-  html.js.zoomed .shade {
+  html.js.zoomed .shade,
+  html.js.win-closing .shade {
     opacity: 0;
   }
   /* Lets the script apply a state change in a single frame. */
