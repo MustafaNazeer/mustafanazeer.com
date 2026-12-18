@@ -17,9 +17,9 @@ import {
 const ZOOM_MS = 850;
 const SHRINK_MS = 550;
 // Closing is the opening played backwards: the text fades out, the shrink runs 50ms to 600ms
-// with the window fading away over 420ms to 540ms (Window.astro), and then the camera pulls
-// back over ZOOM_MS.
-const CLOSE_MS = SHRINK_MS + 100;
+// with the window fading away over 500ms to 640ms as it lands (Window.astro), and then the
+// camera pulls back over ZOOM_MS. The window is hidden when its fade ends; this is a fallback.
+const CLOSE_MS = 800;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -319,7 +319,21 @@ export function initScene(): void {
     root.classList.add('win-closing');
     const hot = document.querySelector(`a.hot[data-section="${id}"]`);
     setRect(el, opts.into ? opts.into() : stayed && hot ? boxOf(hot) : originBox(id));
-    timer = window.setTimeout(finishAnimated, CLOSE_MS);
+    // Hidden once the fade has really finished, so it never vanishes while still showing.
+    let ended = false;
+    const end = () => {
+      if (ended) return;
+      ended = true;
+      el.removeEventListener('transitionend', onFaded);
+      finishAnimated();
+    };
+    // Two frames later, so the fully clear window is drawn before it is hidden.
+    const onFaded = (e: TransitionEvent) => {
+      if (e.target === el && e.propertyName === 'opacity')
+        requestAnimationFrame(() => requestAnimationFrame(end));
+    };
+    el.addEventListener('transitionend', onFaded);
+    timer = window.setTimeout(end, CLOSE_MS);
   }
 
   /** Yellow dot: shrinks the window into a dock tab that brings it back where it was left. */
