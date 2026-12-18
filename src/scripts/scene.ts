@@ -38,7 +38,7 @@ export function initScene(): void {
   // Green dot: the open window fills the viewport. Reset whenever another window opens.
   let zoomed = false;
   // Yellow dot: minimized windows, with what to restore when they open again.
-  const docked = new Map<SectionId, { scroll: number; zoomed: boolean }>();
+  const docked = new Map<SectionId, { scroll: number }>();
   const dock = document.createElement('div');
   dock.id = 'dock';
   dock.hidden = true;
@@ -116,10 +116,13 @@ export function initScene(): void {
     }
   }
 
-  /** Marks the window and its green dot with the zoom state. */
+  /** Marks the window and its dots with the zoom state. */
   function showZoom(el: HTMLElement) {
     el.classList.toggle('max', zoomed);
     el.querySelector('.zoom')?.setAttribute('aria-label', zoomed ? 'Restore window size' : 'Zoom window');
+    // As in Mac full screen, a zoomed window cannot be minimized until it is restored.
+    const min = el.querySelector<HTMLButtonElement>('.min');
+    if (min) min.disabled = zoomed;
   }
 
   function showFinal(el: HTMLElement, scroll = 0) {
@@ -173,11 +176,12 @@ export function initScene(): void {
     const gen = ++generation;
     clearTimeout(timer);
     current = id;
-    // A minimized window comes back as it was left: same scroll position and zoom.
+    // A minimized window comes back at the same scroll position. It cannot have been zoomed,
+    // since a zoomed window cannot be minimized.
     const saved = docked.get(id);
     docked.delete(id);
     removeTab(id);
-    zoomed = saved?.zoomed ?? false;
+    zoomed = false;
     const scroll = saved?.scroll ?? 0;
     for (const s of SECTIONS) if (s.id !== id) hideWindow(win(s.id));
     syncChrome();
@@ -249,12 +253,12 @@ export function initScene(): void {
     timer = window.setTimeout(finish, SHRINK_MS);
   }
 
-  /** Yellow dot: shrinks the window into a dock tab that brings it back as it was. */
+  /** Yellow dot: shrinks the window into a dock tab that brings it back where it was left. */
   function minimize() {
-    if (current === null) return;
+    if (current === null || zoomed) return;
     const id = current;
     const body = win(id).querySelector<HTMLElement>('.body')!;
-    docked.set(id, { scroll: body.scrollTop, zoomed });
+    docked.set(id, { scroll: body.scrollTop });
     const tab = addTab(id);
     const into = (): Box => {
       const r = tab.getBoundingClientRect();

@@ -119,6 +119,14 @@ const { id } = Astro.props;
   .win .bar .zoom svg {
     stroke: rgba(0, 70, 0, 0.7);
   }
+  /* Grayed out while the window is zoomed, like a Mac window in full screen. */
+  .win .bar button.dot:disabled {
+    background: rgba(58, 42, 20, 0.22);
+    cursor: default;
+  }
+  .win .bar button.dot:disabled svg {
+    display: none;
+  }
   .win .bar button.dot:hover svg,
   .win .bar button.dot:focus-visible svg {
     opacity: 1;

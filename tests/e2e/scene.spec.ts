@@ -133,9 +133,6 @@ test.describe('desktop', () => {
     await page.goto('/');
     await page.click('nav a[data-section=research]');
     await waitOpen(page, 'research');
-    await page.click('#research .zoom');
-    await settled(page, 'research');
-    await expect.poll(() => page.locator('#research').boundingBox()).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
     await page.locator('#research .body').evaluate((b) => (b.scrollTop = 200));
     const scrolled = await page.locator('#research .body').evaluate((b) => b.scrollTop);
     expect(scrolled).toBeGreaterThan(0);
@@ -150,7 +147,19 @@ test.describe('desktop', () => {
     await expect(page).toHaveURL(/\/research$/);
     await expect(page.locator('#dock')).toBeHidden();
     await expect.poll(() => page.locator('#research .body').evaluate((b) => b.scrollTop)).toBe(scrolled);
-    await expect.poll(() => page.locator('#research').boundingBox()).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
+  });
+
+  test('a zoomed window cannot be minimized until it is restored', async ({ page }) => {
+    await page.goto('/');
+    await page.click('nav a[data-section=about]');
+    await waitOpen(page, 'about');
+    await page.click('#about .zoom');
+    await expect(page.locator('#about .min')).toBeDisabled();
+    await page.locator('#about .min').click({ force: true });
+    await expect.poll(() => visibleWindowIds(page)).toEqual(['about']);
+    await expect(page.locator('#dock')).toBeHidden();
+    await page.click('#about .zoom');
+    await expect(page.locator('#about .min')).toBeEnabled();
   });
 
   test('a dock tab goes away when its window opens another way', async ({ page }) => {
