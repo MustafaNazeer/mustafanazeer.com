@@ -80,28 +80,28 @@ import { SECTIONS } from '../data/sections';
       background: rgba(8, 12, 28, 0.62);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(243, 239, 230, 0.18);
-      border-radius: 10px;
-      padding: 9px 18px;
+      border-radius: 9px;
+      padding: 7px 14px;
     }
     nav ul a {
-      font: 500 13.5px var(--font-mono);
+      font: 500 12px var(--font-mono);
       color: #d9e2ee;
       opacity: 1;
     }
     nav ul li + li::before {
       content: '|';
       content: '|' / '';
-      margin: 0 12px;
+      margin: 0 9px;
       color: rgba(243, 239, 230, 0.3);
     }
   }
   /* Narrow windows and small tablets: tighter, so the box still fits beside the mark. */
   @media (min-width: 701px) and (max-width: 959px) {
     nav ul {
-      padding: 7px 10px;
+      padding: 6px 9px;
     }
     nav ul a {
-      font-size: 12px;
+      font-size: 11px;
     }
     nav ul li + li::before {
       margin: 0 6px;
