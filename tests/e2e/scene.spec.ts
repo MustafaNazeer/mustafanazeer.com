@@ -626,3 +626,26 @@ test('phones keep the Portfolio window at full size', async ({ page }) => {
   const box = (await page.locator('#portfolio .shot').first().boundingBox())!;
   expect(box.width / box.height).toBeCloseTo(1.6, 1);
 });
+
+test('a closing window fades out fully before it is hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/about');
+  const about = page.locator('#about');
+  await expect(about).toHaveClass(/open/);
+  await page.locator('#about .close').click();
+  await expect(about).toHaveClass(/closing/);
+  const fade = await about.evaluate((e) => {
+    const s = getComputedStyle(e);
+    const props = s.transitionProperty.split(',').map((x) => x.trim());
+    const i = props.indexOf('opacity');
+    const secs = (v: string) => parseFloat(v.split(',')[i]);
+    return secs(s.transitionDelay) + secs(s.transitionDuration);
+  });
+  // The window is hidden 0.55s after the close starts, so the fade has to end before then.
+  expect(fade).toBeLessThan(0.55);
+  // And it does reach fully transparent while still closing (once hidden it reads 1 again).
+  await expect
+    .poll(() => about.evaluate((e) => (e.classList.contains('closing') ? getComputedStyle(e).opacity : 'gone')), { intervals: [25] })
+    .toBe('0');
+  await expect(about).toBeHidden();
+});

@@ -114,7 +114,7 @@ export function initScene(): void {
   }
 
   function hideWindow(el: HTMLElement) {
-    el.classList.remove('open', 'opening', 'max');
+    el.classList.remove('open', 'opening', 'max', 'closing');
     el.querySelector<HTMLElement>('.content')?.style.removeProperty('zoom');
     el.querySelector<HTMLElement>('.content')?.style.removeProperty('max-width');
     el.removeAttribute('style');
@@ -157,6 +157,7 @@ export function initScene(): void {
   }
 
   function showFinal(el: HTMLElement, scroll = 0) {
+    el.classList.remove('closing');
     el.classList.add('opening', 'open');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
@@ -285,6 +286,7 @@ export function initScene(): void {
       return;
     }
     el.classList.remove('open');
+    el.classList.add('closing');
     setRect(el, opts.into ? opts.into() : originBox(id));
     timer = window.setTimeout(finish, SHRINK_MS);
   }

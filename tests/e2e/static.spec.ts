@@ -207,3 +207,17 @@ test('skills window lists every group', async ({ page }) => {
   await expect(win.locator('.tags li', { hasText: 'Python' })).toHaveCSS('background-color', 'rgb(55, 118, 171)');
 });
 
+
+test('the whole space between two nav bars is clickable', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const cells = await page.evaluate(() => {
+    const bar = document.querySelector('nav ul')!.getBoundingClientRect();
+    const links = [...document.querySelectorAll('nav ul a')].map((a) => a.getBoundingClientRect());
+    return { barH: bar.height, linkH: links.map((r) => r.height), gaps: links.slice(1).map((r, i) => r.left - links[i].right) };
+  });
+  // Each link fills the bar top to bottom (less its 1px border), and the only space between
+  // two links is the bar character itself.
+  for (const h of cells.linkH) expect(h).toBeGreaterThanOrEqual(cells.barH - 2);
+  for (const g of cells.gaps) expect(g).toBeLessThan(9);
+});
