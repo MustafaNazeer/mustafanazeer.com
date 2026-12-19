@@ -128,6 +128,9 @@ test('contact buttons lift and links turn teal on hover', async ({ page }) => {
   expect(body).toBe('#f5ecd9');
   await expect(send).toHaveCSS('background-color', 'rgb(245, 236, 217)');
   const esc = page.locator('#contact .bar .back');
+  // The window focuses esc on open; it stays dark until the pointer is on it.
+  await page.mouse.move(5, 450);
+  await expect(esc).toHaveCSS('background-color', 'rgb(10, 26, 46)');
   await esc.hover();
   await expect(esc).toHaveCSS('background-color', 'rgb(245, 236, 217)');
   await expect(esc).not.toHaveCSS('transform', 'none');
