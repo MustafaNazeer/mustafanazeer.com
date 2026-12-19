@@ -171,38 +171,7 @@ const c = profile.contact;
     font-size: 15px;
     padding: 11px 28px;
   }
-  /* Hover and keyboard focus: buttons lift with a shadow, links turn teal. */
-  #contact .pill {
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-  }
-  #contact .pill:hover,
-  #contact .pill:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 0 rgba(10, 26, 46, 0.2), 0 6px 14px rgba(10, 26, 46, 0.25);
-  }
-  /* Dark buttons flip to an outline, the reverse of Copy and Download. esc reacts to hover
-     only: the window focuses it on open, and it should not look hovered then. */
-  #contact .pill.filled:hover,
-  #contact .pill.filled:focus-visible,
-  #contact .bar .back:hover {
-    background: var(--window-body);
-    color: var(--window-ink);
-    box-shadow: inset 0 0 0 1.5px var(--window-ink), 0 4px 0 rgba(10, 26, 46, 0.2), 0 6px 14px rgba(10, 26, 46, 0.25);
-  }
-  /* The window focuses esc on open, so its focus ring shows only once the keyboard is in use. */
-  #contact .bar .back:focus {
-    outline: none;
-  }
-  html.kbd #contact .bar .back:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  #contact .bar .back {
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-  }
-  #contact .bar .back:hover {
-    transform: translateY(-2px);
-  }
+  /* Contact links turn teal on hover, like the other links in the windows. */
   #contact .contact-list a.v {
     transition: color 0.15s ease;
   }
@@ -210,13 +179,6 @@ const c = profile.contact;
   #contact .contact-list a.v:focus-visible {
     color: #0d9488;
     text-decoration-thickness: 2px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #contact .pill:hover,
-    #contact .pill:focus-visible,
-    #contact .bar .back:hover {
-      transform: none;
-    }
   }
   html:not(.js) .win .form-title,
   html:not(.js) .win .contact-form {

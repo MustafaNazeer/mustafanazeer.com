@@ -703,3 +703,34 @@ test('screen hover labels are lowercase, like the nav', async ({ page }) => {
   await expect(hot.locator('span')).toHaveCSS('opacity', '1');
   expect(await hot.locator('span').innerText()).toBe('portfolio');
 });
+
+test('every window uses the same hover: buttons lift, dark ones flip, titles turn teal', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/resume');
+  await waitOpen(page, 'resume');
+  const esc = page.locator('#resume .bar .back');
+  // The window focuses esc on open; it stays dark with no ring until hovered.
+  await expect(esc).toHaveCSS('background-color', 'rgb(10, 26, 46)');
+  await expect(esc).toHaveCSS('outline-style', 'none');
+  await esc.hover();
+  await expect(esc).toHaveCSS('background-color', 'rgb(245, 236, 217)');
+  const open = page.locator('#resume a.pill', { hasText: 'Open PDF' });
+  await open.hover();
+  await expect(open).not.toHaveCSS('transform', 'none');
+  const dl = page.locator('#resume a.pill.filled');
+  await dl.hover();
+  await expect(dl).toHaveCSS('background-color', 'rgb(245, 236, 217)');
+
+  await page.goto('/portfolio');
+  await waitOpen(page, 'portfolio');
+  const title = page.locator('#portfolio .info h3 a').first();
+  await title.hover();
+  await expect(title).toHaveCSS('color', 'rgb(13, 148, 136)');
+
+  // A minimized window's dock tab lifts too.
+  await page.click('#portfolio .min');
+  const tab = page.locator('#dock button');
+  await expect(tab).toBeVisible();
+  await tab.hover();
+  await expect(tab).not.toHaveCSS('transform', 'none');
+});
