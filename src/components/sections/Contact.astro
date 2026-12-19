@@ -171,6 +171,33 @@ const c = profile.contact;
     font-size: 15px;
     padding: 11px 28px;
   }
+  /* Hover and keyboard focus: buttons lift with a shadow, links turn teal. */
+  #contact .pill {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  #contact .pill:hover,
+  #contact .pill:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 rgba(10, 26, 46, 0.2), 0 6px 14px rgba(10, 26, 46, 0.25);
+  }
+  #contact .pill.filled:hover,
+  #contact .pill.filled:focus-visible {
+    background: #1d3550;
+  }
+  #contact .contact-list a.v {
+    transition: color 0.15s ease;
+  }
+  #contact .contact-list a.v:hover,
+  #contact .contact-list a.v:focus-visible {
+    color: #0d9488;
+    text-decoration-thickness: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #contact .pill:hover,
+    #contact .pill:focus-visible {
+      transform: none;
+    }
+  }
   html:not(.js) .win .form-title,
   html:not(.js) .win .contact-form {
     display: none;

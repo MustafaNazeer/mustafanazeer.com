@@ -112,3 +112,21 @@ test('a message clears on its own after 10 seconds', async ({ page }) => {
   await page.clock.runFor(1_500);
   await expect(status).toHaveText('');
 });
+
+test('contact buttons lift and links turn teal on hover', async ({ page }) => {
+  await fakeTurnstile(page);
+  await page.goto('/contact');
+  const send = page.locator('#contact button[type="submit"]');
+  await expect(send).toBeVisible();
+  const before = await send.evaluate((e) => getComputedStyle(e).backgroundColor);
+  await send.hover();
+  await expect(send).not.toHaveCSS('transform', 'none');
+  await expect(send).not.toHaveCSS('box-shadow', 'none');
+  await expect.poll(() => send.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(before);
+  const copy = page.locator('#contact .copy-email');
+  await copy.hover();
+  await expect(copy).not.toHaveCSS('transform', 'none');
+  const link = page.locator('#contact .contact-list a.v').first();
+  await link.hover();
+  await expect(link).toHaveCSS('color', 'rgb(13, 148, 136)');
+});
