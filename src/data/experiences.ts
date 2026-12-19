@@ -15,7 +15,7 @@ export const experiences: Experience[] = [
     group: 'experience',
     role: 'Undergraduate AI Researcher',
     org: 'University of Texas at Arlington',
-    dates: 'Jun 2026 to Present',
+    dates: 'Jun 2026 - present',
     place: 'Arlington, TX',
     stack: 'Python, PyTorch, PyTorch Geometric, NumPy, SciPy',
     bullets: [
@@ -30,7 +30,7 @@ export const experiences: Experience[] = [
     group: 'experience',
     role: 'Full Stack Software Engineer Intern',
     org: 'Lawly',
-    dates: 'Aug 2026 to Dec 2026',
+    dates: 'Aug 2026 - Dec 2026',
     place: 'Remote',
     stack: 'TypeScript, React, Next.js, Node.js, Fastify, Drizzle ORM, PostgreSQL, Vitest',
     bullets: [
@@ -45,7 +45,7 @@ export const experiences: Experience[] = [
     group: 'leadership',
     role: 'Lead Systems Engineer',
     org: "NASA L'SPACE Mission Concept Academy",
-    dates: 'May 2026 to Sep 2026',
+    dates: 'May 2026 - Sep 2026',
     place: 'Remote',
     stack: 'Python, Matplotlib, LaTeX, Excel, Google Sheets',
     bullets: [
@@ -57,7 +57,7 @@ export const experiences: Experience[] = [
     group: 'leadership',
     role: 'Software Intern',
     org: 'Red Canyon Engineering & Software',
-    dates: 'Jun 2026 to Aug 2026',
+    dates: 'Jun 2026 - Aug 2026',
     place: 'Remote',
     stack: 'C, cFS, Git, Linux',
     bullets: [
@@ -69,7 +69,7 @@ export const experiences: Experience[] = [
     group: 'leadership',
     role: 'Research Officer',
     org: 'ACM at UT Arlington',
-    dates: 'Feb 2026 to Mar 2026',
+    dates: 'Feb 2026 - Mar 2026',
     place: 'Arlington, TX',
     stack: 'Python',
     bullets: [

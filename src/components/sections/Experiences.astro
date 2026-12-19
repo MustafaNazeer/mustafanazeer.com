@@ -21,7 +21,7 @@ const GROUPS = [
           .map((e) => (
             <article class="exp">
               <h4>{e.role}</h4>
-              <p class="meta">{e.org} · {e.dates} · {e.place}</p>
+              <p class="meta"><span class="where">{e.org}, {e.place}</span><span class="when">{e.dates}</span></p>
               {e.stack && (
                 <ul class="tags badges stack" aria-label="Technologies">
                   {e.stack.split(',').map((s) => badge(s.trim())).map((b) => (
@@ -67,10 +67,21 @@ const GROUPS = [
     margin: 0 0 4px;
     font: 700 28px / 1.1 var(--font-serif);
   }
+  /* Organization and place on the left, dates on the right, as on a resume. On narrow
+     screens the dates wrap under the place. */
   .win .exp .meta {
     margin: 0 0 6px;
     color: #5b5446;
     font-size: 14.5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 24px;
+  }
+  @media (max-width: 600px) {
+    .win .exp .meta {
+      flex-direction: column;
+    }
   }
 
   .win .exp ul {
