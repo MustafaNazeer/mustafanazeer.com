@@ -36,8 +36,8 @@ const c = profile.contact;
   </ul>
 
   <form class="contact-form" id="contact-form" aria-labelledby="contact-form-title" data-sitekey={TURNSTILE_SITE_KEY} novalidate>
-    <label>Name <input name="name" autocomplete="name" maxlength="100" required /></label>
-    <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+    <label class="bold">Name <input name="name" autocomplete="name" maxlength="100" required /></label>
+    <label class="bold">Email <input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
     <label>Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
     <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
     <div class="turnstile"></div>
@@ -108,7 +108,7 @@ const c = profile.contact;
   }
   .win .contact-list .k {
     flex: 0 0 90px;
-    font: 500 13px var(--font-mono);
+    font: 700 13px var(--font-mono);
     color: #5b5446;
   }
   .win .contact-list .v {
@@ -126,10 +126,14 @@ const c = profile.contact;
     font: 500 15px var(--font-mono);
     color: #5b5446;
   }
+  .win .contact-form label.bold {
+    font-weight: 700;
+  }
   .win .contact-form input,
   .win .contact-form textarea {
     font: 17px/1.5 inherit;
     font-family: inherit;
+    font-weight: 400;
     color: var(--window-ink);
     background: rgba(255, 255, 255, 0.55);
     border: 1px solid #d6bf95;

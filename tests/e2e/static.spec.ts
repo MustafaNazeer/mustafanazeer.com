@@ -221,3 +221,12 @@ test('the whole space between two nav bars is clickable', async ({ page }) => {
   for (const h of cells.linkH) expect(h).toBeGreaterThanOrEqual(cells.barH - 2);
   for (const g of cells.gaps) expect(g).toBeLessThan(9);
 });
+
+test('contact labels and the name and email fields are bold, the typed text is not', async ({ page }) => {
+  await page.goto('/contact');
+  const w = page.locator('#contact');
+  for (const k of await w.locator('.contact-list .k').all()) await expect(k).toHaveCSS('font-weight', '700');
+  await expect(w.locator('label', { hasText: 'Name' })).toHaveCSS('font-weight', '700');
+  await expect(w.locator('label', { hasText: 'Email' }).first()).toHaveCSS('font-weight', '700');
+  await expect(w.locator('input[name="email"]')).toHaveCSS('font-weight', '400');
+});
