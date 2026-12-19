@@ -180,9 +180,21 @@ const c = profile.contact;
     transform: translateY(-2px);
     box-shadow: 0 4px 0 rgba(10, 26, 46, 0.2), 0 6px 14px rgba(10, 26, 46, 0.25);
   }
+  /* Dark buttons flip to an outline, the reverse of Copy and Download. */
   #contact .pill.filled:hover,
-  #contact .pill.filled:focus-visible {
-    background: #1d3550;
+  #contact .pill.filled:focus-visible,
+  #contact .bar .back:hover,
+  #contact .bar .back:focus-visible {
+    background: var(--window-body);
+    color: var(--window-ink);
+    box-shadow: inset 0 0 0 1.5px var(--window-ink), 0 4px 0 rgba(10, 26, 46, 0.2), 0 6px 14px rgba(10, 26, 46, 0.25);
+  }
+  #contact .bar .back {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  #contact .bar .back:hover,
+  #contact .bar .back:focus-visible {
+    transform: translateY(-2px);
   }
   #contact .contact-list a.v {
     transition: color 0.15s ease;
@@ -194,7 +206,9 @@ const c = profile.contact;
   }
   @media (prefers-reduced-motion: reduce) {
     #contact .pill:hover,
-    #contact .pill:focus-visible {
+    #contact .pill:focus-visible,
+    #contact .bar .back:hover,
+    #contact .bar .back:focus-visible {
       transform: none;
     }
   }

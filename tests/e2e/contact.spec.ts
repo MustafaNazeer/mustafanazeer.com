@@ -123,6 +123,14 @@ test('contact buttons lift and links turn teal on hover', async ({ page }) => {
   await expect(send).not.toHaveCSS('transform', 'none');
   await expect(send).not.toHaveCSS('box-shadow', 'none');
   await expect.poll(() => send.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(before);
+  // Send and esc flip to the window's light fill with dark text.
+  const body = await page.evaluate(() => getComputedStyle(document.querySelector('#contact')!).getPropertyValue('--window-body').trim());
+  expect(body).toBe('#f5ecd9');
+  await expect(send).toHaveCSS('background-color', 'rgb(245, 236, 217)');
+  const esc = page.locator('#contact .bar .back');
+  await esc.hover();
+  await expect(esc).toHaveCSS('background-color', 'rgb(245, 236, 217)');
+  await expect(esc).not.toHaveCSS('transform', 'none');
   const copy = page.locator('#contact .copy-email');
   await copy.hover();
   await expect(copy).not.toHaveCSS('transform', 'none');
