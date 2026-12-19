@@ -228,5 +228,14 @@ test('contact labels and the name and email fields are bold, the typed text is n
   for (const k of await w.locator('.contact-list .k').all()) await expect(k).toHaveCSS('font-weight', '700');
   await expect(w.locator('label', { hasText: 'Name' })).toHaveCSS('font-weight', '700');
   await expect(w.locator('label', { hasText: 'Email' }).first()).toHaveCSS('font-weight', '700');
+  await expect(w.locator('label', { hasText: 'Message' })).toHaveCSS('font-weight', '700');
   await expect(w.locator('input[name="email"]')).toHaveCSS('font-weight', '400');
+  await expect(w.locator('textarea')).toHaveCSS('font-weight', '400');
+});
+
+test('skills group titles are bold', async ({ page }) => {
+  await page.goto('/skills');
+  const titles = page.locator('#skills .skills dt');
+  await expect(titles.first()).toBeVisible();
+  for (const t of await titles.all()) await expect(t).toHaveCSS('font-weight', '700');
 });

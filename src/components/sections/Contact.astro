@@ -38,7 +38,7 @@ const c = profile.contact;
   <form class="contact-form" id="contact-form" aria-labelledby="contact-form-title" data-sitekey={TURNSTILE_SITE_KEY} novalidate>
     <label class="bold">Name <input name="name" autocomplete="name" maxlength="100" required /></label>
     <label class="bold">Email <input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
-    <label>Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+    <label class="bold">Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
     <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
     <div class="turnstile"></div>
     <div class="row">
