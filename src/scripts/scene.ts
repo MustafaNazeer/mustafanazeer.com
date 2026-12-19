@@ -461,6 +461,12 @@ export function initScene(): void {
     else close({ push: true, animate: true });
   });
 
+  // Focus rings only for keyboard users: Tab turns them on, a click or tap turns them off.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') root.classList.add('kbd');
+  });
+  document.addEventListener('pointerdown', () => root.classList.remove('kbd'));
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (menu.classList.contains('open')) {

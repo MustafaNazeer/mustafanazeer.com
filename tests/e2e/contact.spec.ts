@@ -131,6 +131,7 @@ test('contact buttons lift and links turn teal on hover', async ({ page }) => {
   // The window focuses esc on open; it stays dark until the pointer is on it.
   await page.mouse.move(5, 450);
   await expect(esc).toHaveCSS('background-color', 'rgb(10, 26, 46)');
+  await expect(esc).toHaveCSS('outline-style', 'none');
   await esc.hover();
   await expect(esc).toHaveCSS('background-color', 'rgb(245, 236, 217)');
   await expect(esc).not.toHaveCSS('transform', 'none');
@@ -140,4 +141,15 @@ test('contact buttons lift and links turn teal on hover', async ({ page }) => {
   const link = page.locator('#contact .contact-list a.v').first();
   await link.hover();
   await expect(link).toHaveCSS('color', 'rgb(13, 148, 136)');
+});
+
+test('esc shows a focus ring only after the keyboard is used', async ({ page }) => {
+  await page.goto('/contact');
+  const esc = page.locator('#contact .bar .back');
+  await expect(esc).toBeFocused();
+  await expect(esc).toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(esc).toBeFocused();
+  await expect(esc).toHaveCSS('outline-style', 'solid');
 });

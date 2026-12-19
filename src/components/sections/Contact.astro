@@ -189,6 +189,14 @@ const c = profile.contact;
     color: var(--window-ink);
     box-shadow: inset 0 0 0 1.5px var(--window-ink), 0 4px 0 rgba(10, 26, 46, 0.2), 0 6px 14px rgba(10, 26, 46, 0.25);
   }
+  /* The window focuses esc on open, so its focus ring shows only once the keyboard is in use. */
+  #contact .bar .back:focus {
+    outline: none;
+  }
+  html.kbd #contact .bar .back:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   #contact .bar .back {
     transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
