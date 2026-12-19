@@ -244,7 +244,7 @@ test('experience lines put the dates on the right, and under the place on phones
   await page.goto('/experiences');
   const meta = page.locator('#experiences .meta').first();
   await expect(meta.locator('.where')).toHaveText('University of Texas at Arlington, Arlington, TX');
-  await expect(meta.locator('.when')).toHaveText('Jun 2026 - present');
+  await expect(meta.locator('.when')).toHaveText('Jun. 2026 – Present');
   const [m, when, where] = await Promise.all([meta.boundingBox(), meta.locator('.when').boundingBox(), meta.locator('.where').boundingBox()]);
   expect(Math.abs(when!.x + when!.width - (m!.x + m!.width))).toBeLessThan(2);
   expect(Math.abs(when!.y - where!.y)).toBeLessThan(2);

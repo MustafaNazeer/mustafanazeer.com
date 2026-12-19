@@ -71,9 +71,9 @@ describe('experiences', () => {
       'ACM at UT Arlington',
     ]);
     expect(experiences.map((e) => e.group)).toEqual(['experience', 'experience', 'leadership', 'leadership', 'leadership']);
-    expect(experiences[3]).toMatchObject({ role: 'Software Intern', dates: 'Jun 2026 - Aug 2026', stack: 'C, cFS, Git, Linux' });
-    expect(experiences[1].dates).toBe('Aug 2026 - Dec 2026');
-    expect(experiences[0].dates).toBe('Jun 2026 - present');
+    expect(experiences[3]).toMatchObject({ role: 'Software Intern', dates: 'Jun. 2026 – Aug. 2026', stack: 'C, cFS, Git, Linux' });
+    expect(experiences[1].dates).toBe('Aug. 2026 – Dec. 2026');
+    expect(experiences[0].dates).toBe('Jun. 2026 – Present');
     expect(experiences.map((e) => e.bullets.length)).toEqual([5, 5, 2, 2, 2]);
   });
 
