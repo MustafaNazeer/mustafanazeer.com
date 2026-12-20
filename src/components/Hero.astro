@@ -15,7 +15,7 @@ const intro = introFields(profile.intro);
   <p class="lede">
     <span class="ln"><span class="k">$</span> <span class="fn">curl</span> mustafanazeer.com/api/me</span>
     {INTRO_KEYS.map((key) => (
-      <span class="ln">  <span class="k">"{key}"</span><span class="g">:</span> <span class="s">"{intro[key]}"</span></span>
+      <span class="ln">  <span class="key">"{key}"</span><span class="g">:</span> <span class="s">"{intro[key]}"</span></span>
     ))}
   </p>
   <p class="hint"><b>$</b> <span class="mouse">click</span><span class="touch">tap</span> any screen to explore <span class="cur" aria-hidden="true"></span></p>
@@ -85,7 +85,8 @@ const intro = introFields(profile.intro);
   .g {
     color: #7f8aa0;
   }
-  .fn {
+  .fn,
+  .key {
     color: #fcd34d;
   }
   .s {
