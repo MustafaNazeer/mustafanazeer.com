@@ -734,3 +734,17 @@ test('every window uses the same hover: buttons lift, dark ones flip, titles tur
   await tab.hover();
   await expect(tab).not.toHaveCSS('transform', 'none');
 });
+
+test('portfolio descriptions wrap before the live and code buttons on wide screens', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/portfolio');
+  await waitOpen(page, 'portfolio');
+  const card = page.locator('#portfolio .repo').first();
+  const right = await card.locator('.desc').evaluate((d) => {
+    const r = document.createRange();
+    r.selectNodeContents(d);
+    return Math.max(...[...r.getClientRects()].map((x) => x.right));
+  });
+  const live = await card.locator('.links').boundingBox();
+  expect(right).toBeLessThanOrEqual(live!.x);
+});

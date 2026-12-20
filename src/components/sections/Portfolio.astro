@@ -231,6 +231,13 @@ const cards = repos.map((r) => {
     font-size: 17px;
     line-height: 1.5;
   }
+  /* On wide cards the text wraps where the live and code buttons start, at the same
+     point on every card. Phones keep the full width. */
+  @media (min-width: 701px) {
+    .desc {
+      padding-right: 136px;
+    }
+  }
   .links {
     display: flex;
     gap: 8px;
