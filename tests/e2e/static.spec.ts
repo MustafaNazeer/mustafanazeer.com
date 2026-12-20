@@ -257,3 +257,11 @@ test('experience lines put the dates on the right, and under the place on phones
   await page.goto('/experiences');
   await expect.poll(async () => (await layout()).drop).toBeGreaterThan(5);
 });
+
+test('portfolio cards use the site wording, not the GitHub description', async ({ page }) => {
+  await page.goto('/portfolio');
+  const card = page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: 'Meridian' }) });
+  await expect(card.locator('.desc')).toHaveText(
+    'A simulated stock exchange that matches buy and sell orders the way real markets do, with a live page where you can watch it trade.',
+  );
+});

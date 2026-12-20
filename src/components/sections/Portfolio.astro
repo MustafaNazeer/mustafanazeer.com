@@ -27,6 +27,8 @@ const cards = repos.map((r) => {
   const extra = REPO_CARDS[r.name];
   return {
     ...r,
+    // The site's own plain wording wins over the GitHub description, which stays technical.
+    description: extra?.description ?? r.description,
     title: r.name.replace(/-/g, ' '),
     extra,
     badges: (extra?.tech ?? []).map(badge),
