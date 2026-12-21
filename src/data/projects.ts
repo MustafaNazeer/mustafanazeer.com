@@ -32,6 +32,13 @@ export const projects: Project[] = [
     repo: GH + 'BaselineMS',
   },
   {
+    name: 'SpaceFlux',
+    blurb:
+      'A system that watches live satellite and space weather data and flags possible satellite near misses and solar storms as the data arrives.',
+    tags: ['Go', 'Java', 'Kafka'],
+    repo: GH + 'SpaceFlux',
+  },
+  {
     name: 'SafeEyes',
     blurb:
       'A Raspberry Pi camera system that flags driver fatigue and distraction in real time at 10.3 fps using ONNX.',

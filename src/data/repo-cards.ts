@@ -44,6 +44,12 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     description:
       'An Android app that gives people with multiple sclerosis a short weekly check of their walking, hands, vision, thinking and speech, with results kept private on their phone.',
   },
+  SpaceFlux: {
+    tech: ['Go', 'Java', 'Spring Boot', 'Kafka', 'MySQL', 'Docker', 'Angular'],
+    tagline: 'Live satellite and space weather risk alerts',
+    description:
+      'A system that watches live satellite and space weather data and flags possible satellite near misses and solar storms as the data arrives.',
+  },
   'Boids-Simulation-Research': {
     tech: ['Python', 'NumPy', 'SciPy', 'Matplotlib', 'PyTorch'],
     tagline: 'Boids flocking and emergent multi agent behavior',

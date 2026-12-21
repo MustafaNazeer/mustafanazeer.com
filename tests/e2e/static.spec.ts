@@ -265,3 +265,12 @@ test('portfolio cards use the site wording, not the GitHub description', async (
     'A simulated stock exchange that matches buy and sell orders the way real markets do, with a live page where you can watch it trade.',
   );
 });
+
+test('portfolio has a SpaceFlux card with its code link', async ({ page }) => {
+  await page.goto('/portfolio');
+  const card = page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: 'SpaceFlux' }) });
+  await expect(card.locator('.desc')).toHaveText(
+    'A system that watches live satellite and space weather data and flags possible satellite near misses and solar storms as the data arrives.',
+  );
+  await expect(card.locator('a.pill', { hasText: 'code' })).toHaveAttribute('href', 'https://github.com/MustafaNazeer/SpaceFlux');
+});

@@ -45,6 +45,7 @@ describe('projects', () => {
       'Meridian',
       'Vega',
       'BaselineMS',
+      'SpaceFlux',
       'SafeEyes',
       'AdrenalineAI',
       'AnabolicAI',

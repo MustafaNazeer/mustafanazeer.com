@@ -68,4 +68,6 @@ export const EXTRA_ICONS: Record<string, string | null> = {
   Excel: null,
   // cFS is NASA's flight software framework, so it borrows the NASA logo.
   cFS: 'NASA',
+  'Spring Boot': 'Spring Boot',
+  Angular: 'Angular',
 };
