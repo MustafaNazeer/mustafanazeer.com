@@ -4,11 +4,12 @@ import { projects } from './projects';
  * Extra detail for each project's card in the Portfolio window. Keyed by the repo name
  * on GitHub. `tech` comes from each repo's own dependency files and is drawn with the
  * same badges as the Skills window. Repos with a live site show its screenshot
- * (public/projects/<image>.webp, made by scripts/project-shots.mjs); the rest show a
- * title card built from `tagline`. `description` is the plain wording shown on the card,
+ * (public/projects/<image>.webp; meridian and vega come from scripts/project-shots.mjs); the rest show a
+ * title card built from `tagline`. `video` names a silent looping clip
+ * (public/projects/<video>.mp4, with <video>.webp as its still frame) shown in place of a picture. `description` is the plain wording shown on the card,
  * in place of the repo's GitHub description.
  */
-export type RepoCard = { tech: string[]; tagline: string; image?: string; description?: string };
+export type RepoCard = { tech: string[]; tagline: string; image?: string; video?: string; description?: string };
 
 export const REPO_CARDS: Record<string, RepoCard> = {
   Meridian: {
@@ -53,12 +54,14 @@ export const REPO_CARDS: Record<string, RepoCard> = {
   'Boids-Simulation-Research': {
     tech: ['Python', 'NumPy', 'SciPy', 'Matplotlib', 'PyTorch'],
     tagline: 'Boids flocking and emergent multi agent behavior',
+    video: 'boids',
     description:
       'A flocking simulation from my undergraduate AI research, used to train a machine learning model on how groups of agents move together.',
   },
   AdrenalineAI: {
     tech: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'Streamlit'],
     tagline: 'UFC fight prediction with an XGBoost classifier',
+    image: 'adrenalineai',
     description:
       'Predicts the outcome of simulated UFC fights from actual fighter statistics. Each prediction comes with a confidence rating and a side by side comparison of the two fighters.',
   },

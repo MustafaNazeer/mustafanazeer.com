@@ -73,7 +73,15 @@ export function initScene(): void {
   const viewport = (): Size => ({ w: window.innerWidth, h: window.innerHeight });
   const portrait = () => isPortraitLayout(viewport());
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const win = (id: SectionId) => document.getElementById(id) as HTMLElement;
+  // Project clips loop on their own; someone who asked for less motion sees the still frame instead.
+  if (reduced()) {
+    document.querySelectorAll<HTMLVideoElement>('.shot video').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.currentTime = 0;
+    });
+  }
+  const win =(id: SectionId) => document.getElementById(id) as HTMLElement;
   const isSection = (id: string | undefined | null): id is SectionId => !!id && byId.has(id as SectionId);
 
   /** Runs DOM changes with every CSS transition switched off, so they land in one frame. */

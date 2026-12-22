@@ -57,7 +57,9 @@ const cards = repos.map((r) => {
     {cards.map((c) => (
       <li class="repo">
         <a class="shot" href={c.live ?? c.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          {c.extra?.image ? (
+          {c.extra?.video ? (
+            <video src={`/projects/${c.extra.video}.mp4`} poster={`/projects/${c.extra.video}.webp`} autoplay muted loop playsinline preload="metadata" width="676" height="350"></video>
+          ) : c.extra?.image ? (
             <img src={`/projects/${c.extra.image}.webp`} alt="" width="1200" height="750" loading="lazy" decoding="async" />
           ) : (
             <span class="cover">
@@ -148,7 +150,8 @@ const cards = repos.map((r) => {
     border-right: 1px solid rgba(10, 26, 46, 0.22);
   }
   /* The text sets the card's height; the picture fills it, cropped from the top. */
-  .shot img {
+  .shot img,
+  .shot video {
     position: absolute;
     inset: 0;
     display: block;
@@ -158,7 +161,8 @@ const cards = repos.map((r) => {
     object-position: top;
     transition: transform 0.4s ease;
   }
-  .repo:hover .shot img {
+  .repo:hover .shot img,
+  .repo:hover .shot video {
     transform: scale(1.03);
   }
   .cover {

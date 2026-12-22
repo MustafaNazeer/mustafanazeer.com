@@ -559,7 +559,7 @@ test('the Portfolio window shows a card per project', async ({ page }) => {
   expect(await cards.count()).toBeGreaterThanOrEqual(7);
   await expect(cards.filter({ hasText: 'AdrenalineAI' })).toHaveCount(1);
   for (const card of await cards.all()) {
-    expect(await card.locator('.shot img, .shot .cover').count()).toBe(1);
+    expect(await card.locator('.shot img, .shot video, .shot .cover').count()).toBe(1);
     expect(await card.locator('a.pill', { hasText: 'code' }).count()).toBe(1);
   }
   await expect(page.locator('#portfolio .langs')).toHaveCount(0);
@@ -747,4 +747,22 @@ test('portfolio descriptions wrap before the live and code buttons on wide scree
   });
   const live = await card.locator('.links').boundingBox();
   expect(right).toBeLessThanOrEqual(live!.x);
+});
+
+test('the Boids clip plays, and stays on its still frame for reduced motion', async ({ browser }) => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    const ctx = await browser.newContext({ reducedMotion, viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto('/portfolio');
+    await waitOpen(page, 'portfolio');
+    const clip = page.locator('#portfolio .shot video');
+    await clip.scrollIntoViewIfNeeded();
+    if (reducedMotion === 'reduce') {
+      await page.waitForTimeout(1000);
+      expect(await clip.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    } else {
+      await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true);
+    }
+    await ctx.close();
+  }
 });

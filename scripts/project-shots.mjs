@@ -36,26 +36,7 @@ try {
     magick(png, '-resize', `${W}x${H}^`, '-gravity', 'north', '-extent', `${W}x${H}`, '-quality', '82', join(OUT, `${name}.webp`));
     await ctx.close();
   }
-
-  // AnabolicAI is a phone app: open its demo, then place the phone screen on its own background.
-  const ctx = await browser.newContext({
-    viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
-  });
-  const p = await ctx.newPage();
-  await p.goto('https://anabolicai.app/sign-in', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await p.getByText('Try the demo').click();
-  await p.waitForURL((u) => !u.pathname.startsWith('/sign-in'), { timeout: 60000 });
-  await p.waitForTimeout(6000);
-  const phone = join(tmp, 'anabolicai.png');
-  await p.screenshot({ path: phone, clip: { x: 0, y: 0, width: 390, height: 640 } });
-  await ctx.close();
-  const screen = join(tmp, 'anabolicai-screen.png');
-  magick(phone, '-resize', 'x690', '(', '+clone', '-alpha', 'extract', '-draw',
-    'fill black polygon 0,0 0,28 28,0 fill white circle 28,28 28,0', '(', '+clone', '-flip', ')',
-    '-compose', 'Multiply', '-composite', '(', '+clone', '-flop', ')', '-compose', 'Multiply', '-composite',
-    ')', '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', screen);
-  magick('-size', `${W}x${H}`, 'gradient:#fbeceb-#efcfce', screen, '-gravity', 'south', '-geometry', '+0+0',
-    '-compose', 'over', '-composite', '-quality', '82', join(OUT, 'anabolicai.webp'));
+  // anabolicai.webp, adrenalineai.webp and boids.mp4 are composed by hand, not by this script.
 } finally {
   await browser.close();
   rmSync(tmp, { recursive: true, force: true });

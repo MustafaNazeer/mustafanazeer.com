@@ -274,3 +274,17 @@ test('portfolio has a SpaceFlux card with its code link', async ({ page }) => {
   );
   await expect(card.locator('a.pill', { hasText: 'code' })).toHaveAttribute('href', 'https://github.com/MustafaNazeer/SpaceFlux');
 });
+
+test('AdrenalineAI and AnabolicAI cards show their pictures, Boids shows its clip', async ({ page, request }) => {
+  await page.goto('/portfolio');
+  const card = (name: string) => page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: name }) });
+  await expect(card('AdrenalineAI').locator('.shot img')).toHaveAttribute('src', '/projects/adrenalineai.webp');
+  await expect(card('AnabolicAI').locator('.shot img')).toHaveAttribute('src', '/projects/anabolicai.webp');
+  const clip = card('Boids Simulation Research').locator('.shot video');
+  await expect(clip).toHaveAttribute('src', '/projects/boids.mp4');
+  await expect(clip).toHaveAttribute('poster', '/projects/boids.webp');
+  for (const attr of ['muted', 'loop', 'playsinline']) await expect(clip).toHaveAttribute(attr, '');
+  for (const f of ['adrenalineai.webp', 'anabolicai.webp', 'boids.mp4', 'boids.webp']) {
+    expect((await request.get(`/projects/${f}`)).status()).toBe(200);
+  }
+});
