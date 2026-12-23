@@ -68,6 +68,12 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     description:
       'Predicts the outcome of simulated UFC fights from actual fighter statistics. Each prediction comes with a confidence rating and a side by side comparison of the two fighters.',
   },
+  Rootflake: {
+    tech: ['Python', 'Docker', 'pytest'],
+    tagline: 'Finds and fixes flaky tests in open source Java projects',
+    description:
+      'Uses AI agents to find tests in open source Java projects that randomly fail, figure out why, and fix them. Each fix must pass hundreds of reruns in a sealed sandbox before it counts.',
+  },
 };
 
 /** The live site for a repo, taken from the Portfolio data so the two never disagree. */

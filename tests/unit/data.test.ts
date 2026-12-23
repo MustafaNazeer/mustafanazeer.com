@@ -50,6 +50,7 @@ describe('projects', () => {
       'AdrenalineAI',
       'AnabolicAI',
       'Boids Simulation Research',
+      'Rootflake',
     ]);
     for (const p of projects) expect(p.repo.startsWith('https://github.com/MustafaNazeer/')).toBe(true);
     const live = Object.fromEntries(projects.filter((p) => p.live).map((p) => [p.name, p.live]));

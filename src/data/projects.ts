@@ -66,4 +66,11 @@ export const projects: Project[] = [
     tags: ['Python', 'simulation'],
     repo: GH + 'Boids-Simulation-Research',
   },
+  {
+    name: 'Rootflake',
+    blurb:
+      'Uses AI agents to find tests in open source Java projects that randomly fail, figure out why, and fix them. Each fix must pass hundreds of reruns in a sealed sandbox before it counts.',
+    tags: ['Python', 'Docker'],
+    repo: GH + 'Rootflake',
+  },
 ];

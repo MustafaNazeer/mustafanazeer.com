@@ -275,6 +275,15 @@ test('portfolio has a SpaceFlux card with its code link', async ({ page }) => {
   await expect(card.locator('a.pill', { hasText: 'code' })).toHaveAttribute('href', 'https://github.com/MustafaNazeer/SpaceFlux');
 });
 
+test('portfolio has a Rootflake card with its code link', async ({ page }) => {
+  await page.goto('/portfolio');
+  const card = page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: 'Rootflake' }) });
+  await expect(card.locator('.desc')).toHaveText(
+    'Uses AI agents to find tests in open source Java projects that randomly fail, figure out why, and fix them. Each fix must pass hundreds of reruns in a sealed sandbox before it counts.',
+  );
+  await expect(card.locator('a.pill', { hasText: 'code' })).toHaveAttribute('href', 'https://github.com/MustafaNazeer/Rootflake');
+});
+
 test('AdrenalineAI, AnabolicAI and BaselineMS cards show their pictures, Boids, SpaceFlux and SafeEyes show clips', async ({ page, request }) => {
   await page.goto('/portfolio');
   const card = (name: string) => page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: name }) });
