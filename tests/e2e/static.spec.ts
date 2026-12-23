@@ -270,7 +270,7 @@ test('portfolio has a SpaceFlux card with its code link', async ({ page }) => {
   await page.goto('/portfolio');
   const card = page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: 'SpaceFlux' }) });
   await expect(card.locator('.desc')).toHaveText(
-    'A system that watches live satellite and space weather data and flags possible satellite near misses and solar storms as the data arrives.',
+    'A system that watches live satellite and space weather data and spots satellite close calls and solar storms in real time.',
   );
   await expect(card.locator('a.pill', { hasText: 'code' })).toHaveAttribute('href', 'https://github.com/MustafaNazeer/SpaceFlux');
 });

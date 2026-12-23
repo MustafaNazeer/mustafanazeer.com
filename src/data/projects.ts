@@ -34,7 +34,7 @@ export const projects: Project[] = [
   {
     name: 'SpaceFlux',
     blurb:
-      'A system that watches live satellite and space weather data and flags possible satellite near misses and solar storms as the data arrives.',
+      'A system that watches live satellite and space weather data and spots satellite close calls and solar storms in real time.',
     tags: ['Go', 'Java', 'Kafka'],
     repo: GH + 'SpaceFlux',
   },
