@@ -29,6 +29,7 @@ export const REPO_CARDS: Record<string, RepoCard> = {
   SafeEyes: {
     tech: ['Python', 'OpenCV', 'MediaPipe', 'PyTorch', 'ONNX', 'Raspberry Pi'],
     tagline: 'On device drowsiness detection on a Raspberry Pi 4B',
+    video: 'safeeyes',
     description:
       'A dashboard camera that warns drivers when they start to look drowsy or take their eyes off the road, running entirely on a Raspberry Pi with no internet needed.',
   },
