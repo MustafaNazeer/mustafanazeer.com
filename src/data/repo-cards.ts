@@ -48,6 +48,7 @@ export const REPO_CARDS: Record<string, RepoCard> = {
   SpaceFlux: {
     tech: ['Go', 'Java', 'Spring Boot', 'Kafka', 'MySQL', 'Docker', 'Angular'],
     tagline: 'Live satellite and space weather risk alerts',
+    video: 'spaceflux',
     description:
       'A system that watches live satellite and space weather data and flags possible satellite near misses and solar storms as the data arrives.',
   },

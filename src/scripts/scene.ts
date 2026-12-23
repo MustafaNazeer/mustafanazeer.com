@@ -73,15 +73,24 @@ export function initScene(): void {
   const viewport = (): Size => ({ w: window.innerWidth, h: window.innerHeight });
   const portrait = () => isPortraitLayout(viewport());
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Project clips loop on their own; someone who asked for less motion sees the still frame instead.
-  if (reduced()) {
-    document.querySelectorAll<HTMLVideoElement>('.shot video').forEach((v) => {
-      v.removeAttribute('autoplay');
-      v.pause();
-      v.currentTime = 0;
+  // Project clips download once the page has finished loading, so they never hold up the
+  // first view, then play only while on screen. Reduced motion keeps the still frame.
+  const clips = [...document.querySelectorAll<HTMLVideoElement>('.shot video')];
+  if (clips.length) {
+    const fetchClips = () => clips.forEach((v) => { v.preload = 'auto'; v.load(); });
+    const later = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn) : setTimeout(fn, 200));
+    if (document.readyState === 'complete') later(fetchClips);
+    else window.addEventListener('load', () => later(fetchClips), { once: true });
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting && !reduced()) v.play().catch(() => {});
+        else v.pause();
+      }
     });
+    clips.forEach((v) => seen.observe(v));
   }
-  const win =(id: SectionId) => document.getElementById(id) as HTMLElement;
+  const win = (id: SectionId) => document.getElementById(id) as HTMLElement;
   const isSection = (id: string | undefined | null): id is SectionId => !!id && byId.has(id as SectionId);
 
   /** Runs DOM changes with every CSS transition switched off, so they land in one frame. */

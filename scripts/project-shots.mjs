@@ -36,7 +36,7 @@ try {
     magick(png, '-resize', `${W}x${H}^`, '-gravity', 'north', '-extent', `${W}x${H}`, '-quality', '82', join(OUT, `${name}.webp`));
     await ctx.close();
   }
-  // anabolicai.webp, adrenalineai.webp and boids.mp4 are composed by hand, not by this script.
+  // anabolicai.webp, adrenalineai.webp and the boids and spaceflux clips are made by hand, not by this script.
 } finally {
   await browser.close();
   rmSync(tmp, { recursive: true, force: true });

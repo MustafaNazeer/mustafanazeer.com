@@ -755,7 +755,7 @@ test('the Boids clip plays, and stays on its still frame for reduced motion', as
     const page = await ctx.newPage();
     await page.goto('/portfolio');
     await waitOpen(page, 'portfolio');
-    const clip = page.locator('#portfolio .shot video');
+    const clip = page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: 'Boids' }) }).locator('.shot video');
     await clip.scrollIntoViewIfNeeded();
     if (reducedMotion === 'reduce') {
       await page.waitForTimeout(1000);
@@ -765,4 +765,19 @@ test('the Boids clip plays, and stays on its still frame for reduced motion', as
     }
     await ctx.close();
   }
+});
+
+test('project clips wait for the page to finish loading before downloading', async ({ page }) => {
+  const times: number[] = [];
+  page.on('request', (r) => { if (r.url().endsWith('.mp4')) times.push(Date.now()); });
+  const html = await (await page.request.get('/')).text();
+  expect(html).toContain('preload="none"');
+  await page.goto('/');
+  const loadedAt = await page.evaluate(() => new Promise<number>((r) => {
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+    if (document.readyState === 'complete') r(performance.timeOrigin + nav.loadEventStart);
+    else addEventListener('load', () => r(Date.now()), { once: true });
+  }));
+  await expect.poll(() => times.length).toBeGreaterThan(0);
+  expect(Math.min(...times)).toBeGreaterThanOrEqual(Math.floor(loadedAt) - 5);
 });
