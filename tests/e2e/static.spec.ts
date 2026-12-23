@@ -275,11 +275,12 @@ test('portfolio has a SpaceFlux card with its code link', async ({ page }) => {
   await expect(card.locator('a.pill', { hasText: 'code' })).toHaveAttribute('href', 'https://github.com/MustafaNazeer/SpaceFlux');
 });
 
-test('AdrenalineAI and AnabolicAI cards show their pictures, Boids, SpaceFlux and SafeEyes show clips', async ({ page, request }) => {
+test('AdrenalineAI, AnabolicAI and BaselineMS cards show their pictures, Boids, SpaceFlux and SafeEyes show clips', async ({ page, request }) => {
   await page.goto('/portfolio');
   const card = (name: string) => page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: name }) });
   await expect(card('AdrenalineAI').locator('.shot img')).toHaveAttribute('src', '/projects/adrenalineai.webp');
   await expect(card('AnabolicAI').locator('.shot img')).toHaveAttribute('src', '/projects/anabolicai.webp');
+  await expect(card('BaselineMS').locator('.shot img')).toHaveAttribute('src', '/projects/baselinems.webp');
   const clip = card('Boids Simulation Research').locator('.shot video');
   await expect(clip).toHaveAttribute('src', '/projects/boids.mp4');
   await expect(clip).toHaveAttribute('poster', '/projects/boids.webp');
@@ -287,7 +288,7 @@ test('AdrenalineAI and AnabolicAI cards show their pictures, Boids, SpaceFlux an
   await expect(card('SpaceFlux').locator('.shot video')).toHaveAttribute('src', '/projects/spaceflux.mp4');
   await expect(card('SafeEyes').locator('.shot video')).toHaveAttribute('src', '/projects/safeeyes.mp4');
   await expect(card('SafeEyes').locator('.shot video')).toHaveAttribute('poster', '/projects/safeeyes.webp');
-  for (const f of ['adrenalineai.webp', 'anabolicai.webp', 'boids.mp4', 'boids.webp', 'spaceflux.mp4', 'spaceflux.webp', 'safeeyes.mp4', 'safeeyes.webp']) {
+  for (const f of ['adrenalineai.webp', 'anabolicai.webp', 'boids.mp4', 'boids.webp', 'spaceflux.mp4', 'spaceflux.webp', 'safeeyes.mp4', 'safeeyes.webp', 'baselinems.webp']) {
     expect((await request.get(`/projects/${f}`)).status()).toBe(200);
   }
 });

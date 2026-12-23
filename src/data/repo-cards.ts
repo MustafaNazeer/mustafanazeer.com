@@ -43,6 +43,7 @@ export const REPO_CARDS: Record<string, RepoCard> = {
   BaselineMS: {
     tech: ['Kotlin', 'Jetpack Compose', 'Room'],
     tagline: 'Weekly five test battery for MS, no internet permission',
+    image: 'baselinems',
     description:
       'An Android app that gives people with multiple sclerosis a short weekly check of their walking, hands, vision, thinking and speech, with results kept private on their phone.',
   },
