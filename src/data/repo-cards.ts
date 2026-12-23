@@ -52,7 +52,7 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     tagline: 'Live satellite and space weather risk alerts',
     video: 'spaceflux',
     description:
-      'A system that watches live satellite and space weather data and spots satellite close calls and solar storms in real time.',
+      'A system that watches live satellite and space weather data and spots satellites on course to pass dangerously close to the space station, and solar storms, as new data arrives.',
   },
   'Boids-Simulation-Research': {
     tech: ['Python', 'NumPy', 'SciPy', 'Matplotlib', 'PyTorch'],
