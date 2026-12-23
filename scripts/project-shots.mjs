@@ -9,14 +9,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'projects');
-const W = 1200;
-const H = 750;
+const W = 1352;
+const H = 700;
 const tmp = mkdtempSync(join(tmpdir(), 'shots-'));
 const magick = (...args) => execFileSync('magick', args, { stdio: 'inherit' });
 
 const browser = await chromium.launch();
 try {
-  // Desktop sites: one 1280x800 screen, scaled to the card size.
+  // Desktop sites: one screen in the card's 338:175 shape, so nothing is cropped on the page.
   for (const [name, url, prepare] of [
     ['meridian', 'https://meridian-orderbook.pages.dev/', async () => {}],
     ['vega', 'https://vega-2rd.pages.dev/', async (p) => {
@@ -24,9 +24,11 @@ try {
       await p.getByRole('button', { name: /calculate/i }).click();
       await p.getByRole('button', { name: /^\s*calculate\s*$/i }).waitFor({ timeout: 90000 });
       await p.getByText(/calculating/i).first().waitFor({ state: 'hidden', timeout: 90000 });
+      // A cold API can answer before it is ready; wait for real prices, not the $0.0000 placeholders.
+      await p.waitForFunction(() => !document.body.innerText.includes('$0.0000'), null, { timeout: 90000 });
     }],
   ]) {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+    const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
     const p = await ctx.newPage();
     await p.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
     await prepare(p);
