@@ -71,6 +71,7 @@ export const REPO_CARDS: Record<string, RepoCard> = {
   Rootflake: {
     tech: ['Python', 'Docker', 'pytest'],
     tagline: 'Finds and fixes flaky tests in open source Java projects',
+    image: 'rootflake',
     description:
       'Uses AI agents to find tests in open source Java projects that randomly fail, figure out why, and fix them. Each fix must pass hundreds of reruns in a sealed sandbox before it counts.',
   },
