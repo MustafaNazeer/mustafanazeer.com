@@ -2,15 +2,19 @@
 import Window from '../Window.astro';
 import ContributionGraph from '../ContributionGraph.astro';
 import { profile } from '../../data/profile';
-import { REPO_CARDS, liveFor } from '../../data/repo-cards';
+import { REPO_CARDS, CARD_ORDER, liveFor } from '../../data/repo-cards';
 import { badge } from '../../lib/badges';
 import { loadGithubOnce } from '../../lib/github';
 
 const data = await loadGithubOnce('MustafaNazeer', import.meta.env.GITHUB_TOKEN);
 
-// Pinned repos in their GitHub order, then any project with a card that is not pinned.
+// Pinned repos, then any project with a card that is not pinned, sorted into CARD_ORDER.
 // Without GitHub data, every card still shows from local detail.
 const pinned = data?.pinned ?? [];
+const rank = (name: string) => {
+  const i = CARD_ORDER.indexOf(name);
+  return i === -1 ? CARD_ORDER.length : i;
+};
 const repos = [
   ...pinned,
   ...Object.entries(REPO_CARDS)
@@ -21,7 +25,7 @@ const repos = [
       url: `${profile.contact.github.replace(/\/+$/, '')}/${name}`,
       language: null,
     })),
-];
+].sort((a, b) => rank(a.name) - rank(b.name));
 
 const cards = repos.map((r) => {
   const extra = REPO_CARDS[r.name];

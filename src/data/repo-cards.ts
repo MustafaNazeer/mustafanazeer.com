@@ -77,6 +77,19 @@ export const REPO_CARDS: Record<string, RepoCard> = {
   },
 };
 
+/** The order the project cards show in, by repo name. Projects not listed here follow, in GitHub's order. */
+export const CARD_ORDER = [
+  'Rootflake',
+  'SafeEyes',
+  'Meridian',
+  'SpaceFlux',
+  'BaselineMS',
+  'Vega',
+  'AnabolicAI',
+  'Boids-Simulation-Research',
+  'AdrenalineAI',
+];
+
 /** The live site for a repo, taken from the Portfolio data so the two never disagree. */
 export function liveFor(repoUrl: string): string | undefined {
   const clean = (u: string) => u.replace(/\/+$/, '').toLowerCase();

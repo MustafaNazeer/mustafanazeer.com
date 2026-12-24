@@ -275,6 +275,21 @@ test('portfolio has a SpaceFlux card with its code link', async ({ page }) => {
   await expect(card.locator('a.pill', { hasText: 'code' })).toHaveAttribute('href', 'https://github.com/MustafaNazeer/SpaceFlux');
 });
 
+test('portfolio cards show in the chosen order', async ({ page }) => {
+  await page.goto('/portfolio');
+  await expect(page.locator('#portfolio .repo h3')).toHaveText([
+    'Rootflake',
+    'SafeEyes',
+    'Meridian',
+    'SpaceFlux',
+    'BaselineMS',
+    'Vega',
+    'AnabolicAI',
+    'Boids Simulation Research',
+    'AdrenalineAI',
+  ]);
+});
+
 test('portfolio has a Rootflake card with its code link', async ({ page }) => {
   await page.goto('/portfolio');
   const card = page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: 'Rootflake' }) });
