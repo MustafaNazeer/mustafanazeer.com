@@ -57,12 +57,27 @@ test('research shows the write up and links to the simulation code', async ({ pa
   await page.goto('/research');
   const w = page.locator('#research');
   await expect(w.locator('h2')).toHaveText('Research');
-  await expect(w.locator('.stats li')).toHaveCount(4);
-  await expect(w.locator('article h3')).toHaveText('Learning how flocks interact');
+  await expect(w.locator('h3.title')).toHaveText('Learning how flocks interact');
+  await expect(w.locator('article h3')).toHaveText('The full write up');
   await expect(w.locator('a.pill', { hasText: 'Simulation code on GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/MustafaNazeer/Boids-Simulation-Research',
   );
+});
+
+test('research shows simulation clips and the poster', async ({ page, request }) => {
+  await page.goto('/research');
+  const w = page.locator('#research');
+  await expect(w.locator('.shot video')).toHaveCount(4);
+  for (const name of ['leaders', 'foraging', 'obstacles']) {
+    await expect(w.locator(`video[src="/research/${name}.mp4"]`)).toHaveAttribute('poster', `/research/${name}.webp`);
+  }
+  await expect(w.locator('video[src="/projects/boids.mp4"]')).toHaveCount(1);
+  await expect(w.locator('a.poster img')).toHaveAttribute('src', '/research/poster.webp');
+  await expect(w.locator('a.poster')).toHaveAttribute('href', '/research/poster-full.webp');
+  for (const f of ['leaders.mp4', 'leaders.webp', 'foraging.mp4', 'foraging.webp', 'obstacles.mp4', 'obstacles.webp', 'poster.webp', 'poster-full.webp']) {
+    expect((await request.get(`/research/${f}`)).status(), f).toBe(200);
+  }
 });
 
 test('contact shows details without a phone', async ({ page }) => {

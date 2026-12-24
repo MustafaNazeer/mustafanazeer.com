@@ -2,11 +2,11 @@
 import Window from '../Window.astro';
 
 // Every number here comes from the research repo's results files and paper draft.
-const stats = [
-  ['0.93 AUC', 'interaction graph from motion alone'],
-  ['3 labs', 'Anthropic, OpenAI and Google models benchmarked'],
-  ['4,320', 'candidate rules in the main benchmark'],
-  ['0.999', 'exact rule recovered blind'],
+// Each clip is recorded from the research simulator itself.
+const clips = [
+  ['leaders', 'Leaders'],
+  ['foraging', 'Foraging'],
+  ['obstacles', 'Obstacles'],
 ];
 const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
 ---
@@ -15,15 +15,50 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
   <div class="research">
     <h2 id="research-title">Research</h2>
     <p class="sub">Undergraduate AI Researcher, University of Texas at Arlington. June 2026 to now.</p>
+    <h3 class="title">Learning how flocks interact</h3>
 
-    <ul class="stats">
-      {stats.map(([n, l]) => (
-        <li><b>{n}</b><span>{l}</span></li>
-      ))}
-    </ul>
+    <div class="top">
+      <div class="lede">
+        <p>
+          Birds, fish and insects move as a group without anyone directing them. My research asks whether the
+          rules they follow can be recovered from trajectories alone, by a neural network, by regression, and by
+          frontier language models.
+        </p>
+        <p>
+          A GRU and graph neural network scored 0.999 AUC, and so did distance alone. With every position input
+          removed it still recovers the interaction graph at 0.93. Frontier models from three labs then tried to
+          rediscover the rule itself; one run in six found it exactly, blind.
+        </p>
+        <p class="links">
+          <a href="#research-more">Read the full write up &darr;</a>
+          <a href="/research/poster-full.webp" target="_blank" rel="noopener">Poster &rarr;</a>
+          <a href="https://github.com/MustafaNazeer/Boids-Simulation-Research" target="_blank" rel="noopener">Code &rarr;</a>
+        </p>
+      </div>
+      <div class="media">
+        <div class="shot big">
+          <video src="/projects/boids.mp4" poster="/projects/boids.webp" muted loop playsinline preload="none" width="966" height="500" aria-label="Simulated flock escaping hawks around obstacles"></video>
+        </div>
+        <ul class="clips">
+          {clips.map(([name, label]) => (
+            <li>
+              <div class="shot">
+                <video src={`/research/${name}.mp4`} poster={`/research/${name}.webp`} muted loop playsinline preload="none" width="400" height="400" aria-label={`Simulated flock: ${label}`}></video>
+              </div>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
 
-    <article>
-      <h3>Learning how flocks interact</h3>
+    <a class="poster" href="/research/poster-full.webp" target="_blank" rel="noopener">
+      <img src="/research/poster.webp" width="1600" height="1280" alt="Research poster: Learning Emerging Behaviors of Dynamic Multi-Agent Systems using Graph Neural Networks" loading="lazy" />
+    </a>
+    <p class="caption">Research poster, UTA CSE, with J. Pampam and Dr. D. Pati&ntilde;o. Click to see it whole.</p>
+
+    <article id="research-more">
+      <h3>The full write up</h3>
       <p>
         Birds, fish and insects move as a group without anyone directing them. Each one follows a few local
         rules: keep some distance, match its neighbors' heading, stay with the group. My research asks whether
@@ -94,38 +129,95 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
 </Window>
 
 <style>
-  .research {
-    max-width: 860px;
-  }
-  /* Zoomed with the green dot: the reading column sits in the middle of the screen. */
+  /* Zoomed with the green dot: the column sits in the middle of the screen. */
   :global(.win.max) .research {
+    max-width: 1180px;
     margin-inline: auto;
   }
   .sub {
+    margin: 0 0 22px;
     font-size: 17px;
   }
-  .stats {
+  .title {
+    margin: 0 0 14px;
+    font: 400 32px / 1.1 var(--font-serif);
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .lede p {
+    margin: 0 0 12px;
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 16px !important;
+  }
+  .links a {
+    font: 500 13px var(--font-mono);
+    color: inherit;
+  }
+  .shot {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #03101f;
+  }
+  .shot video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .big video {
+    aspect-ratio: 966 / 500;
+    object-fit: cover;
+  }
+  .clips {
     list-style: none;
-    margin: 0 0 30px;
+    margin: 10px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
-  .stats li {
-    border: 1px solid rgba(10, 26, 46, 0.22);
-    border-radius: 12px;
-    padding: 14px 16px;
-    background: rgba(255, 255, 255, 0.28);
+  .clips .shot {
+    border-radius: 8px;
   }
-  .stats b {
+  .clips video {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .clips span,
+  .caption {
     display: block;
-    font: 400 30px / 1.05 var(--font-serif);
-    margin-bottom: 6px;
-  }
-  .stats span {
-    font: 500 12.5px / 1.4 var(--font-mono);
+    margin-top: 6px;
+    font: 500 12px var(--font-mono);
     color: #5b5446;
+  }
+  .poster {
+    display: block;
+    margin-top: 26px;
+    border: 1px solid #c9b48a;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .poster img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: top;
+  }
+  article {
+    margin-top: 36px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(10, 26, 46, 0.2);
+    scroll-margin-top: 16px;
   }
   article h3 {
     margin: 0 0 12px;
@@ -145,8 +237,11 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
     margin-top: 18px;
   }
   @media (max-width: 860px) {
-    .stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .poster img {
+      height: 160px;
     }
   }
 </style>

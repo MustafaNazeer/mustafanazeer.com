@@ -781,3 +781,11 @@ test('project clips wait for the page to finish loading before downloading', asy
   await expect.poll(() => times.length).toBeGreaterThan(0);
   expect(Math.min(...times)).toBeGreaterThanOrEqual(Math.floor(loadedAt) - 5);
 });
+
+test('the full write up link scrolls to the write up', async ({ page }) => {
+  await page.goto('/research');
+  const body = page.locator('#research .body');
+  await page.locator('#research a[href="#research-more"]').click();
+  await expect.poll(() => body.evaluate((b) => b.scrollTop)).toBeGreaterThan(200);
+  await expect(page).toHaveURL(/\/research(#research-more)?$/);
+});
