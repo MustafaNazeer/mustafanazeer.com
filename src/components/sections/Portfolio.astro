@@ -62,7 +62,7 @@ const cards = repos.map((r) => {
       <li class="repo">
         <a class="shot" href={c.live ?? c.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           {c.extra?.video ? (
-            <video src={`/projects/${c.extra.video}.mp4`} poster={`/projects/${c.extra.video}.webp`} muted loop playsinline preload="none" width="676" height="350"></video>
+            <video src={`/projects/${c.extra.video}.mp4`} poster={`/projects/${c.extra.video}.webp`} class:list={[{ contain: c.extra.fit === 'contain' }]} style={c.extra.fitBg ? `background:${c.extra.fitBg}` : undefined} muted loop playsinline preload="none" width="676" height="350"></video>
           ) : c.extra?.image ? (
             <img src={`/projects/${c.extra.image}.webp`} class:list={[{ contain: c.extra.fit === 'contain' }]} style={c.extra.fitBg ? `background:${c.extra.fitBg}` : undefined} alt="" width="1200" height="750" loading="lazy" decoding="async" />
           ) : (
@@ -165,7 +165,8 @@ const cards = repos.map((r) => {
     object-position: top;
     transition: transform 0.4s ease;
   }
-  .shot img.contain {
+  .shot img.contain,
+  .shot video.contain {
     object-fit: contain;
     object-position: center;
   }
