@@ -76,7 +76,7 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     tagline: 'UFC fight prediction with an XGBoost classifier',
     image: 'adrenalineai',
     fit: 'contain',
-    fitBg: '#0b0b0b',
+    fitBg: '#0e0e10',
     description:
       'Predicts the outcome of simulated UFC fights from actual fighter statistics. Each prediction comes with a confidence rating and a side by side comparison of the two fighters.',
   },
