@@ -17,6 +17,8 @@ export type RepoCard = {
   description?: string;
   /** 'contain' shows the whole picture at every card shape instead of cropping it to fill. */
   fit?: 'contain';
+  /** Fills the space around a contained picture, so it matches the picture's own background. */
+  fitBg?: string;
 };
 
 export const REPO_CARDS: Record<string, RepoCard> = {
@@ -73,6 +75,8 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     tech: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'Streamlit'],
     tagline: 'UFC fight prediction with an XGBoost classifier',
     image: 'adrenalineai',
+    fit: 'contain',
+    fitBg: '#0b0b0b',
     description:
       'Predicts the outcome of simulated UFC fights from actual fighter statistics. Each prediction comes with a confidence rating and a side by side comparison of the two fighters.',
   },
