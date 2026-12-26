@@ -54,6 +54,8 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     tech: ['Kotlin', 'Jetpack Compose', 'Room'],
     tagline: 'Weekly five test battery for MS, no internet permission',
     image: 'baselinems',
+    fit: 'contain',
+    fitBg: '#eae4f8',
     description:
       'An Android app that gives people with multiple sclerosis a short weekly check of their walking, hands, vision, thinking and speech, with results kept private on their phone.',
   },
