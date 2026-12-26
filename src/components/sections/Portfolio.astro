@@ -64,7 +64,7 @@ const cards = repos.map((r) => {
           {c.extra?.video ? (
             <video src={`/projects/${c.extra.video}.mp4`} poster={`/projects/${c.extra.video}.webp`} muted loop playsinline preload="none" width="676" height="350"></video>
           ) : c.extra?.image ? (
-            <img src={`/projects/${c.extra.image}.webp`} alt="" width="1200" height="750" loading="lazy" decoding="async" />
+            <img src={`/projects/${c.extra.image}.webp`} class:list={[{ contain: c.extra.fit === 'contain' }]} alt="" width="1200" height="750" loading="lazy" decoding="async" />
           ) : (
             <span class="cover">
               <span class="cn">{c.title}</span>
@@ -164,6 +164,10 @@ const cards = repos.map((r) => {
     object-fit: cover;
     object-position: top;
     transition: transform 0.4s ease;
+  }
+  .shot img.contain {
+    object-fit: contain;
+    object-position: center;
   }
   .repo:hover .shot img,
   .repo:hover .shot video {

@@ -9,7 +9,15 @@ import { projects } from './projects';
  * (public/projects/<video>.mp4, with <video>.webp as its still frame) shown in place of a picture. `description` is the plain wording shown on the card,
  * in place of the repo's GitHub description.
  */
-export type RepoCard = { tech: string[]; tagline: string; image?: string; video?: string; description?: string };
+export type RepoCard = {
+  tech: string[];
+  tagline: string;
+  image?: string;
+  video?: string;
+  description?: string;
+  /** 'contain' shows the whole picture at every card shape instead of cropping it to fill. */
+  fit?: 'contain';
+};
 
 export const REPO_CARDS: Record<string, RepoCard> = {
   Meridian: {
@@ -72,6 +80,7 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     tech: ['Python', 'Docker', 'pytest'],
     tagline: 'Finds and fixes flaky tests in open source Java projects',
     image: 'rootflake',
+    fit: 'contain',
     description:
       'Uses AI agents to find tests in open source Java projects that randomly fail, figure out why, and fix them. Each fix must pass hundreds of reruns in a sealed sandbox before it counts.',
   },

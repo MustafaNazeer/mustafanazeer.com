@@ -321,6 +321,7 @@ test('AdrenalineAI, AnabolicAI, BaselineMS and Rootflake cards show their pictur
   await expect(card('AnabolicAI').locator('.shot img')).toHaveAttribute('src', '/projects/anabolicai.webp');
   await expect(card('BaselineMS').locator('.shot img')).toHaveAttribute('src', '/projects/baselinems.webp');
   await expect(card('Rootflake').locator('.shot img')).toHaveAttribute('src', '/projects/rootflake.webp');
+  await expect(card('Rootflake').locator('.shot img')).toHaveCSS('object-fit', 'contain');
   const clip = card('Boids Simulation Research').locator('.shot video');
   await expect(clip).toHaveAttribute('src', '/projects/boids.mp4');
   await expect(clip).toHaveAttribute('poster', '/projects/boids.webp');
