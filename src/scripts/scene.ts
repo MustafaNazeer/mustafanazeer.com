@@ -77,13 +77,22 @@ export function initScene(): void {
   // first view, then play only while on screen. Reduced motion keeps the still frame.
   const clips = [...document.querySelectorAll<HTMLVideoElement>('.shot video')];
   if (clips.length) {
-    const fetchClips = () => clips.forEach((v) => { v.preload = 'auto'; v.load(); });
+    // load() stops a clip that is already playing, so a clip on screen starts again once it has loaded.
+    const onScreen = new Set<HTMLVideoElement>();
+    const fetchClips = () =>
+      clips.forEach((v) => {
+        v.preload = 'auto';
+        v.load();
+        if (onScreen.has(v) && !reduced()) v.play().catch(() => {});
+      });
     const later = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn) : setTimeout(fn, 200));
     if (document.readyState === 'complete') later(fetchClips);
     else window.addEventListener('load', () => later(fetchClips), { once: true });
     const seen = new IntersectionObserver((entries) => {
       for (const e of entries) {
         const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) onScreen.add(v);
+        else onScreen.delete(v);
         if (e.isIntersecting && !reduced()) v.play().catch(() => {});
         else v.pause();
       }

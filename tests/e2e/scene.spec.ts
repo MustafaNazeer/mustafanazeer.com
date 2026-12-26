@@ -789,3 +789,13 @@ test('the full write up link scrolls to the write up', async ({ page }) => {
   await expect.poll(() => body.evaluate((b) => b.scrollTop)).toBeGreaterThan(200);
   await expect(page).toHaveURL(/\/research(#research-more)?$/);
 });
+
+test('a project clip on screen is playing once the page has loaded', async ({ page }) => {
+  await page.goto('/portfolio');
+  await page.evaluate(() => new Promise((r) => (document.readyState === 'complete' ? r(0) : addEventListener('load', r, { once: true }))));
+  const clip = page.locator('#portfolio .repo', { has: page.locator('h3', { hasText: 'SafeEyes' }) }).locator('video');
+  await clip.scrollIntoViewIfNeeded();
+  await expect.poll(() => clip.evaluate((v) => !v.paused && v.currentTime > 0.3), { timeout: 15000 }).toBe(true);
+  await page.waitForTimeout(2500);
+  expect(await clip.evaluate((v) => !v.paused && v.currentTime > 0.3)).toBe(true);
+});
