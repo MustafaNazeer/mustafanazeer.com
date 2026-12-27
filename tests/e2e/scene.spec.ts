@@ -337,34 +337,16 @@ test('phones show green as a plain dot, since the window already fills the scree
   await expect(page.locator('#about .min')).toBeVisible();
 });
 
-test('hovering the wide menu slides a block behind the link and hides it on leave', async ({ page }) => {
+test('hovering a menu link makes it glow, and leaving turns the glow off', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const list = page.locator('nav ul');
-  const block = () =>
-    list.evaluate((ul) => {
-      const s = getComputedStyle(ul, '::after');
-      const u = ul.getBoundingClientRect();
-      return { x: u.left + ul.clientLeft + parseFloat(s.left), w: parseFloat(s.width), o: s.opacity };
-    });
-  for (const id of ['research', 'skills']) {
-    const link = page.locator(`nav ul a[data-section="${id}"]`);
-    await link.hover();
-    const r = (await link.boundingBox())!;
-    await expect.poll(async () => {
-      const b = await block();
-      return Math.abs(b.x - r.x) < 1 && Math.abs(b.w - r.width) < 1 && b.o === '1';
-    }).toBe(true);
-  }
+  const link = page.locator('nav ul a[data-section="research"]');
+  const glow = () => link.evaluate((a) => getComputedStyle(a).textShadow);
+  expect(await glow()).toBe('none');
+  await link.hover();
+  await expect.poll(glow).toContain('rgba(45, 212, 191, 0.9)');
   await page.mouse.move(700, 600);
-  await expect.poll(async () => (await block()).o).toBe('0');
-});
-
-test('the phone menu has no hover block', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  const content = await page.locator('nav ul').evaluate((ul) => getComputedStyle(ul, '::after').content);
-  expect(content).toBe('none');
+  await expect.poll(glow).toBe('none');
 });
 
 test('phone menu', async ({ page }) => {

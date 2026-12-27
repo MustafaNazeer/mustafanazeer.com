@@ -40,12 +40,27 @@ import { SECTIONS } from '../data/sections';
     color: var(--ink);
     text-decoration: none;
     opacity: 0.85;
+    transition:
+      color 0.25s,
+      text-shadow 0.25s;
   }
   nav ul a:hover,
   nav ul a:focus-visible,
   nav ul a[aria-current] {
     opacity: 1;
     color: var(--accent);
+  }
+  /* Hover lights the word up with a soft glow, like a lit screen. */
+  nav ul a:hover,
+  nav ul a:focus-visible {
+    text-shadow:
+      0 0 6px rgba(45, 212, 191, 0.9),
+      0 0 16px rgba(45, 212, 191, 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    nav ul a {
+      transition: none;
+    }
   }
   #menu-button {
     display: none;
@@ -101,40 +116,6 @@ import { SECTIONS } from '../data/sections';
       content: '|';
       content: '|' / '';
       color: rgba(236, 245, 251, 0.3);
-    }
-    /* The hover block: placed by scripts/slide.ts, it glides from link to link. */
-    nav ul {
-      position: relative;
-    }
-    nav ul li {
-      position: relative;
-      z-index: 1;
-    }
-    nav ul::after {
-      content: '';
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: var(--hl-x, 0);
-      width: var(--hl-w, 0);
-      opacity: var(--hl-o, 0);
-      box-sizing: border-box;
-      border-radius: 6px;
-      background: rgba(45, 212, 191, 0.16);
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      pointer-events: none;
-      transition:
-        left 0.28s cubic-bezier(0.3, 0.7, 0.2, 1),
-        width 0.28s cubic-bezier(0.3, 0.7, 0.2, 1),
-        opacity 0.2s;
-    }
-    nav ul.hl-jump::after {
-      transition: opacity 0.2s;
-    }
-  }
-  @media (min-width: 701px) and (prefers-reduced-motion: reduce) {
-    nav ul::after {
-      transition: none;
     }
   }
   /* Narrow windows and small tablets: tighter, so the box still fits beside the mark. */
