@@ -685,9 +685,10 @@ test('phones keep the Portfolio window at full size', async ({ page }) => {
   await page.goto('/portfolio');
   await expect(page.locator('#portfolio')).toBeVisible();
   expect(await page.locator('#portfolio .gh').evaluate((e) => (e as HTMLElement).style.zoom)).toBe('');
-  // Pictures keep their 16:10 shape on phones.
-  const box = (await page.locator('#portfolio .shot').first().boundingBox())!;
-  expect(box.width / box.height).toBeCloseTo(1.6, 1);
+  // On phones every picture frame has the pictures' own 338:175 shape, so none is cropped.
+  for (const box of await page.locator('#portfolio .shot').evaluateAll((s) => s.map((e) => e.getBoundingClientRect().toJSON()))) {
+    expect(box.width / box.height).toBeCloseTo(338 / 175, 1);
+  }
 });
 
 test('closing runs the opening backwards', async ({ page }) => {
