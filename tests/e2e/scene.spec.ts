@@ -349,6 +349,19 @@ test('hovering a menu link makes it glow, and leaving turns the glow off', async
   await expect.poll(glow).toBe('none');
 });
 
+test('the phone menu uses the same lettering as the wide menu', async ({ page }) => {
+  const look = async (w: number) => {
+    await page.setViewportSize({ width: w, height: 844 });
+    await page.goto('/');
+    if (w <= 700) await page.click('#menu-button');
+    return page.locator('nav ul a').first().evaluate((a) => {
+      const s = getComputedStyle(a);
+      return [s.fontFamily, s.fontWeight, s.textTransform, s.color];
+    });
+  };
+  expect(await look(390)).toEqual(await look(1440));
+});
+
 test('phone menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
