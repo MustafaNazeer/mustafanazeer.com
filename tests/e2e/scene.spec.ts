@@ -362,6 +362,19 @@ test('the phone menu uses the same lettering as the wide menu', async ({ page })
   expect(await look(390)).toEqual(await look(1440));
 });
 
+test('a tapped phone menu link glows before the menu closes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.click('#menu-button');
+  const link = page.locator('#menu a[data-section=skills]');
+  await link.click();
+  await expect(link).toHaveClass(/tapped/);
+  expect(await link.evaluate((a) => getComputedStyle(a).textShadow)).not.toBe('none');
+  await expect(page.locator('#menu')).toBeHidden();
+  await expect(link).not.toHaveClass(/tapped/);
+  await waitOpen(page, 'skills');
+});
+
 test('phone menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

@@ -52,7 +52,9 @@ import { SECTIONS } from '../data/sections';
   }
   /* Hover lights the word up with a soft glow, like a lit screen. */
   nav ul a:hover,
-  nav ul a:focus-visible {
+  nav ul a:focus-visible,
+  nav ul a.tapped {
+    color: var(--accent);
     text-shadow:
       0 0 6px rgba(45, 212, 191, 0.9),
       0 0 16px rgba(45, 212, 191, 0.45);

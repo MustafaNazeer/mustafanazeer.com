@@ -390,7 +390,10 @@ export function initScene(): void {
     else close({ push: false, animate });
   }
 
+  let menuCloseTimer = 0;
   function setMenu(openMenu: boolean) {
+    clearTimeout(menuCloseTimer);
+    menu.querySelector('a.tapped')?.classList.remove('tapped');
     menu.classList.toggle('open', openMenu);
     menuButton.setAttribute('aria-expanded', String(openMenu));
   }
@@ -481,7 +484,13 @@ export function initScene(): void {
     const link = t.closest<HTMLAnchorElement>('a.hot[data-section], nav a[data-section], nav a[href="/"]');
     if (!link) return;
     e.preventDefault();
-    setMenu(false);
+    if (menu.classList.contains('open') && menu.contains(link)) {
+      // On the phone menu the tapped link glows for a moment before the menu closes, the
+      // way hovering lights it up on the wide menu. The window opens behind it meanwhile.
+      setMenu(true);
+      link.classList.add('tapped');
+      menuCloseTimer = window.setTimeout(() => setMenu(false), 260);
+    } else setMenu(false);
     const id = link.dataset.section;
     if (isSection(id)) open(id, { push: true, animate: true, from: link });
     else close({ push: true, animate: true });
