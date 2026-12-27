@@ -337,6 +337,38 @@ test('phones show green as a plain dot, since the window already fills the scree
   await expect(page.locator('#about .min')).toBeVisible();
 });
 
+test('hovering a wide menu link scrambles it and settles back on the word', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const link = page.locator('nav ul a[data-section="research"]');
+  await expect(link).toHaveAttribute('aria-label', 'Research');
+  const seen = page.evaluate(
+    () =>
+      new Promise<string[]>((done) => {
+        const a = document.querySelector('nav ul a[data-section="research"]')!;
+        const texts: string[] = [];
+        const obs = new MutationObserver(() => texts.push(a.textContent ?? ''));
+        obs.observe(a, { childList: true, characterData: true, subtree: true });
+        setTimeout(() => (obs.disconnect(), done(texts)), 700);
+      }),
+  );
+  await link.hover();
+  const texts = await seen;
+  expect(texts.some((t) => t !== 'Research')).toBe(true);
+  expect(texts.every((t) => t.length === 'Research'.length)).toBe(true);
+  await expect(link).toHaveText('Research');
+});
+
+test('reduced motion keeps the menu words still', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const link = page.locator('nav ul a[data-section="about"]');
+  await link.hover();
+  await page.waitForTimeout(100);
+  await expect(link).toHaveText('About');
+});
+
 test('phone menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
