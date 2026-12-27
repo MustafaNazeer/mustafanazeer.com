@@ -19,6 +19,11 @@ export type RepoCard = {
   fit?: 'contain';
   /** Fills the space around a contained picture, so it matches the picture's own background. */
   fitBg?: string;
+  /**
+   * A status badge pinned to the card's top left corner over a clip. Each entry starts at `at`
+   * seconds into the clip and lasts until the next, so the badge follows what the clip shows.
+   */
+  states?: { at: number; text: string; color: string }[];
 };
 
 export const REPO_CARDS: Record<string, RepoCard> = {
@@ -40,6 +45,12 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     tech: ['Python', 'OpenCV', 'MediaPipe', 'PyTorch', 'ONNX', 'Raspberry Pi'],
     tagline: 'On device drowsiness detection on a Raspberry Pi 4B',
     video: 'safeeyes',
+    states: [
+      { at: 0, text: 'Alert', color: '#27c164' },
+      { at: 1.35, text: 'Low vigilance', color: '#ea9807' },
+      { at: 5.8, text: 'Drowsy', color: '#e6433d' },
+      { at: 7.4, text: 'Alert', color: '#27c164' },
+    ],
     description:
       'A dashboard camera that warns drivers when they start to look drowsy or take their eyes off the road, running entirely on a Raspberry Pi with no internet needed.',
   },

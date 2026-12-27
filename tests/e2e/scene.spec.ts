@@ -375,6 +375,31 @@ test('a tapped phone menu link glows before the menu closes', async ({ page }) =
   await waitOpen(page, 'skills');
 });
 
+test('the SafeEyes badge sits in the card corner and follows the clip', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/portfolio');
+  const shot = page.locator('#portfolio .repo').filter({ hasText: 'SafeEyes' }).first().locator('.shot');
+  const badge = shot.locator('.clip-badge');
+  await expect(badge.locator('.cb-state')).toHaveText('Alert');
+  const s = (await shot.boundingBox())!;
+  const b = (await badge.boundingBox())!;
+  expect(Math.round(b.x - s.x)).toBe(10);
+  expect(Math.round(b.y - s.y)).toBe(10);
+  for (const [t, text] of [[3, 'Low vigilance'], [6.5, 'Drowsy'], [0.5, 'Alert']] as const) {
+    await shot.locator('video').evaluate(
+      (v: HTMLVideoElement, t) =>
+        new Promise((r) => {
+          v.preload = 'auto';
+          v.pause();
+          v.addEventListener('seeked', r, { once: true });
+          v.currentTime = t;
+        }),
+      t,
+    );
+    await expect(badge.locator('.cb-state')).toHaveText(text);
+  }
+});
+
 test('phone menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

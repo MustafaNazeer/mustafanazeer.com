@@ -63,7 +63,14 @@ const cards = repos.map((r) => {
         <a class="shot" href={c.live ?? c.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           {c.extra?.video ? (
             <video src={`/projects/${c.extra.video}.mp4`} poster={`/projects/${c.extra.video}.webp`} class:list={[{ contain: c.extra.fit === 'contain' }]} style={c.extra.fitBg ? `background:${c.extra.fitBg}` : undefined} muted loop playsinline preload="none" width="676" height="350"></video>
-          ) : c.extra?.image ? (
+          ) : null}
+          {c.extra?.video && c.extra.states ? (
+            <span class="clip-badge" data-states={JSON.stringify(c.extra.states)} style={`--c:${c.extra.states[0].color}`}>
+              <span class="cb-name">{c.title}</span>
+              <span class="cb-state">{c.extra.states[0].text}</span>
+            </span>
+          ) : null}
+          {c.extra?.video ? null : c.extra?.image ? (
             <img src={`/projects/${c.extra.image}.webp`} class:list={[{ contain: c.extra.fit === 'contain' }]} style={c.extra.fitBg ? `background:${c.extra.fitBg}` : undefined} alt="" width="1200" height="750" loading="lazy" decoding="async" />
           ) : (
             <span class="cover">
@@ -164,6 +171,48 @@ const cards = repos.map((r) => {
     object-fit: cover;
     object-position: top;
     transition: transform 0.4s ease;
+  }
+  /* A clip's status badge, kept in the card's top left corner whatever the card's shape. */
+  .clip-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 5px 10px 6px;
+    border: 1.5px solid var(--c);
+    border-radius: 7px;
+    background: rgba(8, 12, 18, 0.72);
+    color: #fff;
+    font-family: var(--font-sans);
+    line-height: 1.1;
+    pointer-events: none;
+  }
+  .cb-name {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .cb-state {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--c);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cb-state::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c);
   }
   .shot img.contain,
   .shot video.contain {
