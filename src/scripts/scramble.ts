@@ -3,7 +3,7 @@
 // name as aria-label, so screen readers never hear the shuffled letters.
 
 const GLYPHS = 'abcdefghijklmnopqrstuvwxyz#%&*+=<>/';
-const DURATION = 340;
+const DURATION = 500;
 
 /** The text shown at progress t (0 to 1): the first part is the word, the rest random glyphs. */
 export function scrambleFrame(word: string, t: number, rand: () => number = Math.random): string {

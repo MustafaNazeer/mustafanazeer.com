@@ -349,7 +349,7 @@ test('hovering a wide menu link scrambles it and settles back on the word', asyn
         const texts: string[] = [];
         const obs = new MutationObserver(() => texts.push(a.textContent ?? ''));
         obs.observe(a, { childList: true, characterData: true, subtree: true });
-        setTimeout(() => (obs.disconnect(), done(texts)), 700);
+        setTimeout(() => (obs.disconnect(), done(texts)), 900);
       }),
   );
   await link.hover();
