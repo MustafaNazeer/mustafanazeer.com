@@ -26,6 +26,8 @@ export const REPO_CARDS: Record<string, RepoCard> = {
     tech: ['C++', 'CMake', 'React', 'TypeScript', 'Docker'],
     tagline: 'Limit order book and matching engine in C++20',
     image: 'meridian',
+    fit: 'contain',
+    fitBg: '#0e1127',
     description:
       'A simulated stock exchange that matches buy and sell orders the way real markets do, with a live page where you can watch it trade.',
   },
