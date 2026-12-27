@@ -337,36 +337,34 @@ test('phones show green as a plain dot, since the window already fills the scree
   await expect(page.locator('#about .min')).toBeVisible();
 });
 
-test('hovering a wide menu link scrambles it and settles back on the word', async ({ page }) => {
+test('hovering the wide menu slides a block behind the link and hides it on leave', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const link = page.locator('nav ul a[data-section="research"]');
-  await expect(link).toHaveAttribute('aria-label', 'Research');
-  const seen = page.evaluate(
-    () =>
-      new Promise<string[]>((done) => {
-        const a = document.querySelector('nav ul a[data-section="research"]')!;
-        const texts: string[] = [];
-        const obs = new MutationObserver(() => texts.push(a.textContent ?? ''));
-        obs.observe(a, { childList: true, characterData: true, subtree: true });
-        setTimeout(() => (obs.disconnect(), done(texts)), 900);
-      }),
-  );
-  await link.hover();
-  const texts = await seen;
-  expect(texts.some((t) => t !== 'Research')).toBe(true);
-  expect(texts.every((t) => t.length === 'Research'.length)).toBe(true);
-  await expect(link).toHaveText('Research');
+  const list = page.locator('nav ul');
+  const block = () =>
+    list.evaluate((ul) => {
+      const s = getComputedStyle(ul, '::after');
+      const u = ul.getBoundingClientRect();
+      return { x: u.left + ul.clientLeft + parseFloat(s.left), w: parseFloat(s.width), o: s.opacity };
+    });
+  for (const id of ['research', 'skills']) {
+    const link = page.locator(`nav ul a[data-section="${id}"]`);
+    await link.hover();
+    const r = (await link.boundingBox())!;
+    await expect.poll(async () => {
+      const b = await block();
+      return Math.abs(b.x - r.x) < 1 && Math.abs(b.w - r.width) < 1 && b.o === '1';
+    }).toBe(true);
+  }
+  await page.mouse.move(700, 600);
+  await expect.poll(async () => (await block()).o).toBe('0');
 });
 
-test('reduced motion keeps the menu words still', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 1440, height: 900 });
+test('the phone menu has no hover block', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const link = page.locator('nav ul a[data-section="about"]');
-  await link.hover();
-  await page.waitForTimeout(100);
-  await expect(link).toHaveText('About');
+  const content = await page.locator('nav ul').evaluate((ul) => getComputedStyle(ul, '::after').content);
+  expect(content).toBe('none');
 });
 
 test('phone menu', async ({ page }) => {
