@@ -9,6 +9,12 @@ const clips = [
   ['obstacles', 'Obstacles'],
 ];
 const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
+// Headline results, each stated in full in the write up below.
+const stats = [
+  ['0.999', 'AUC, matched by distance alone'],
+  ['0.93', 'AUC from motion alone, with no positions'],
+  ['1 in 6', 'language model runs found the exact rule, blind'],
+];
 ---
 
 <Window id="research">
@@ -24,42 +30,42 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
           rules they follow can be recovered from trajectories alone, by a neural network, by regression, and by
           frontier language models.
         </p>
-        <p>
-          A GRU and graph neural network scored 0.999 AUC, and so did distance alone. With every position input
-          removed it still recovers the interaction graph at 0.93. Frontier models from three labs then tried to
-          rediscover the rule itself; one run in six found it exactly, blind.
-        </p>
+        <ul class="stats">
+          {stats.map(([n, label]) => (
+            <li><b>{n}</b><span>{label}</span></li>
+          ))}
+        </ul>
+        <ul class="tags">{tools.map((t) => <li>{t}</li>)}</ul>
         <p class="links">
           <a href="#research-more">Read the full write up &darr;</a>
           <a href="/research/poster-full.webp" target="_blank" rel="noopener">Poster &rarr;</a>
           <a href="https://github.com/MustafaNazeer/Boids-Simulation-Research" target="_blank" rel="noopener">Code &rarr;</a>
         </p>
       </div>
-      <div class="media">
-        <div class="shot big">
-          <video src="/projects/boids.mp4" poster="/projects/boids.webp" muted loop playsinline preload="none" width="966" height="500" aria-label="Simulated flock escaping hawks around obstacles"></video>
-        </div>
-        <ul class="clips">
-          {clips.map(([name, label]) => (
-            <li>
-              <div class="shot">
-                <video src={`/research/${name}.mp4`} poster={`/research/${name}.webp`} muted loop playsinline preload="none" width="400" height="400" aria-label={`Simulated flock: ${label}`}></video>
-              </div>
-              <span>{label}</span>
-            </li>
-          ))}
-        </ul>
+      <div class="shot big">
+        <video src="/projects/boids.mp4" poster="/projects/boids.webp" muted loop playsinline preload="none" width="966" height="500" aria-label="Simulated flock escaping hawks around obstacles"></video>
       </div>
     </div>
 
-    <figure class="poster-fig">
-      <a class="poster" href="/research/poster-full.webp" target="_blank" rel="noopener">
-        <img src="/research/poster.webp" width="1600" height="1280" alt="Research poster: Learning Emerging Behaviors of Dynamic Multi-Agent Systems using Graph Neural Networks" loading="lazy" />
-      </a>
-      <figcaption class="caption">Research poster, UTA CSE, with J. Pampam and Dr. D. Pati&ntilde;o.<br />Click to open it full size.</figcaption>
-    </figure>
+    <ul class="tiles">
+      {clips.map(([name, label]) => (
+        <li>
+          <div class="shot">
+            <video src={`/research/${name}.mp4`} poster={`/research/${name}.webp`} muted loop playsinline preload="none" width="400" height="400" aria-label={`Simulated flock: ${label}`}></video>
+          </div>
+          <span>{label}</span>
+        </li>
+      ))}
+      <li>
+        <a class="poster" href="/research/poster-full.webp" target="_blank" rel="noopener">
+          <img src="/research/poster.webp" width="1600" height="1280" alt="Research poster: Learning Emerging Behaviors of Dynamic Multi-Agent Systems using Graph Neural Networks" loading="lazy" />
+        </a>
+        <span>Poster with J. Pampam and Dr. D. Pati&ntilde;o</span>
+      </li>
+    </ul>
 
     <article id="research-more">
+      <div class="prose">
       <h3>The full write up</h3>
       <p>
         Birds, fish and insects move as a group without anyone directing them. Each one follows a few local
@@ -68,7 +74,7 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
         frontier language models.
       </p>
 
-      <h4>A simulator that knows the answer</h4>
+      <h4 id="rw-a-simulator-that-knows-the-answer">A simulator that knows the answer</h4>
       <p>
         I built a pure Python boids simulation with eight behaviors: separation, alignment and cohesion, plus
         obstacles, a predator, preplanned paths, leaders and followers, and food foraging, in bounded, wrapping
@@ -77,7 +83,7 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
         boids pipeline, so both feed the same models, and a batch generator turns it into reproducible datasets.
       </p>
 
-      <h4>Catching a shortcut</h4>
+      <h4 id="rw-catching-a-shortcut">Catching a shortcut</h4>
       <p>
         I trained a GRU and graph neural network in PyTorch Geometric to decide, for every pair of agents,
         whether they interact under each rule. It scored 0.999 AUC, and so did ranking pairs by distance alone.
@@ -89,7 +95,7 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
         length of history the model sees moved the number.
       </p>
 
-      <h4>When can the rules be recovered at all?</h4>
+      <h4 id="rw-when-can-the-rules-be-recovered-at-all">When can the rules be recovered at all?</h4>
       <p>
         Because the simulator knows every parameter, I turned it into an exact verifier. On clean data the rule
         weights come out of least squares at a residual of 4e-14, so the open question is where recovery breaks.
@@ -98,7 +104,7 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
         the bias by ten to a thousand times. The sampling rate effect was an artifact of finite differencing.
       </p>
 
-      <h4>Can language models rediscover the rule?</h4>
+      <h4 id="rw-can-language-models-rediscover-the-rule">Can language models rediscover the rule?</h4>
       <p>
         Finally I benchmarked frontier models from Anthropic, OpenAI and Google. Each model sees only
         trajectories and writes candidate rules as Python, which run in a sandbox and are fitted and scored by a
@@ -116,16 +122,26 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
         first six registered predictions held and four failed, and the write up reports both.
       </p>
 
-      <h4>Next</h4>
+      <h4 id="rw-next">Next</h4>
       <p>
         A paper on the language model benchmark is in progress, and the simulation is headed to NVIDIA Isaac Sim
         on a GPU.
       </p>
 
-      <ul class="tags">{tools.map((t) => <li>{t}</li>)}</ul>
       <p class="code">
         <a class="pill" href="https://github.com/MustafaNazeer/Boids-Simulation-Research" target="_blank" rel="noopener">Simulation code on GitHub</a>
       </p>
+      </div>
+      <aside class="toc" aria-label="In this write up">
+        <p>In this write up</p>
+        <ul>
+          <li><a href="#rw-a-simulator-that-knows-the-answer">A simulator that knows the answer</a></li>
+          <li><a href="#rw-catching-a-shortcut">Catching a shortcut</a></li>
+          <li><a href="#rw-when-can-the-rules-be-recovered-at-all">When can the rules be recovered at all?</a></li>
+          <li><a href="#rw-can-language-models-rediscover-the-rule">Can language models rediscover the rule?</a></li>
+          <li><a href="#rw-next">Next</a></li>
+        </ul>
+      </aside>
     </article>
   </div>
 </Window>
@@ -146,20 +162,43 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
   }
   .top {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 32px;
     align-items: start;
   }
   .lede p {
-    margin: 0 0 12px;
+    margin: 0 0 16px;
     font-size: 16.5px;
     line-height: 1.65;
+  }
+  .stats {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .stats li {
+    padding-top: 10px;
+    border-top: 1px solid rgba(10, 26, 46, 0.25);
+  }
+  .stats b {
+    display: block;
+    font: 400 30px / 1 var(--font-serif);
+  }
+  .stats span {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #5b5446;
   }
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 20px;
-    margin-top: 16px !important;
+    margin: 14px 0 0 !important;
   }
   .links a {
     font: 500 13px var(--font-mono);
@@ -179,48 +218,46 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
     aspect-ratio: 966 / 500;
     object-fit: cover;
   }
-  .clips {
+  /* The three behavior clips and the poster share one row of equal squares. */
+  .tiles {
     list-style: none;
-    margin: 10px 0 0;
+    margin: 24px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
   }
-  .clips .shot {
+  .tiles .shot {
     border-radius: 8px;
   }
-  .clips video {
+  .tiles video {
     aspect-ratio: 1;
     object-fit: cover;
   }
-  .clips span,
-  .caption {
+  .tiles span {
     display: block;
     margin-top: 6px;
     font: 500 12px var(--font-mono);
     color: #5b5446;
   }
-  .poster-fig {
-    margin: 30px 0 0;
-    display: flex;
-    align-items: flex-end;
-    gap: 20px;
-  }
   .poster {
     display: block;
-    flex: 0 1 620px;
+    aspect-ratio: 1;
     border: 1px solid #c9b48a;
-    border-radius: 4px;
+    border-radius: 8px;
     overflow: hidden;
+    background: #0b2a5b;
   }
   .poster img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.4s ease;
   }
-  .poster-fig .caption {
-    flex: 0 1 260px;
+  .poster:hover img {
+    transform: scale(1.04);
   }
   article {
     margin-top: 36px;
@@ -233,9 +270,44 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
     font: 400 32px / 1.1 var(--font-serif);
   }
   article h4 {
-    margin: 26px 0 8px;
-    font: 500 15px var(--font-mono);
+    margin: 28px 0 8px;
+    font: 400 22px / 1.2 var(--font-serif);
+  }
+  /* The text keeps a comfortable reading width; the contents list sits beside it. */
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 68ch) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: 16px;
+    padding-left: 18px;
+    border-left: 1px solid rgba(10, 26, 46, 0.2);
+  }
+  .toc p {
+    margin: 0 0 10px;
+    font: 500 12px var(--font-mono);
     color: #5b5446;
+  }
+  .toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .toc a {
+    font-size: 15px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  article h4 {
+    scroll-margin-top: 16px;
   }
   article p {
     margin: 0 0 12px;
@@ -249,12 +321,14 @@ const tools = ['Python', 'PyTorch', 'PyTorch Geometric', 'NumPy', 'SciPy'];
     .top {
       grid-template-columns: 1fr;
     }
-    .poster-fig {
-      flex-direction: column;
-      align-items: stretch;
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .poster {
-      flex: none;
+    article {
+      display: block;
+    }
+    .toc {
+      display: none;
     }
   }
 </style>

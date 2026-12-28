@@ -854,6 +854,26 @@ test('the full write up link scrolls to the write up', async ({ page }) => {
   await expect(page).toHaveURL(/\/research(#research-more)?$/);
 });
 
+test('the write up contents list jumps to each part and stays in view', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/research');
+  const toc = page.locator('#research .toc');
+  const links = toc.locator('a');
+  await expect(links).toHaveCount(await page.locator('#research article h4').count());
+  await links.filter({ hasText: 'Can language models rediscover the rule?' }).click();
+  await expect(page.locator('#rw-can-language-models-rediscover-the-rule')).toBeInViewport();
+  await expect(toc).toBeInViewport();
+});
+
+test('research results sit beside the main clip, with the clips and poster in one row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/research');
+  await expect(page.locator('#research .stats li')).toHaveCount(3);
+  const tops = await page.locator('#research .tiles > li').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops).toHaveLength(4);
+  expect(new Set(tops).size).toBe(1);
+});
+
 test('a project clip on screen is playing once the page has loaded', async ({ page }) => {
   await page.goto('/portfolio');
   await page.evaluate(() => new Promise((r) => (document.readyState === 'complete' ? r(0) : addEventListener('load', r, { once: true }))));
